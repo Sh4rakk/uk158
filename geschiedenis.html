@@ -6,8 +6,8 @@
   <title>Geschiedenis van de UK158 – van botter (1912) tot kotter</title>
   <meta name="description" content="De geschiedenis van de UK158: van een houten botter uit 1885 tot de huidige kotter Willem Jacob. Vier generaties Urker vissers van de familie Van Urk.">
   <link rel="canonical" href="https://sh4rakk.github.io/uk158/geschiedenis.html">
-  <meta name="theme-color" content="#08192a">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b5a1c">
+  <link rel="icon" href="img/logo.png" type="image/png">
 
   <!-- Open Graph / delen op social media -->
   <meta property="og:type" content="website">
@@ -16,46 +16,49 @@
   <meta property="og:title" content="Geschiedenis van de UK158 – van botter (1912) tot kotter">
   <meta property="og:description" content="De geschiedenis van de UK158: van een houten botter uit 1885 tot de huidige kotter Willem Jacob. Vier generaties Urker vissers van de familie Van Urk.">
   <meta property="og:url" content="https://sh4rakk.github.io/uk158/geschiedenis.html">
-  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.png">
+  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <script type="module" src="/src/main.js"></script>
 </head>
 <body data-pagina="geschiedenis" x-data>
 <!-- include:layout-boven.html -->
-    <nav aria-label="Kruimelpad" class="mb-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-navy/40">
-      <a href="index.html" class="hover:text-oranje">Home</a> <span aria-hidden="true" class="h-px w-6 bg-navy/20"></span> <span aria-current="page" class="text-navy">Geschiedenis</span>
+    <nav aria-label="Kruimelpad" class="-mt-4 mb-2 flex items-center gap-2 text-sm">
+      <a href="index.html" class="inline-flex min-h-11 items-center font-semibold text-romp underline-offset-4 hover:underline">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Geschiedenis</span>
     </nav>
     <div x-data="{ g: $store.data.geschiedenis }">
-      <p class="label">02 — Sinds 1912</p>
-      <h1 class="mt-2 text-6xl text-navy sm:text-7xl xl:text-8xl">Geschiedenis</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-navy/75" x-html="$store.data.tekst(g.intro)"></p>
+      <h1 class="text-[clamp(min(2.6rem,15cqi),11cqi,5rem)]">Geschiedenis</h1>
+      <p class="mt-5 max-w-[68ch] text-lg leading-relaxed" x-html="$store.data.tekst(g.intro)"></p>
 
-      <h2 class="mt-20 border-b-2 border-navy pb-4 text-5xl text-navy">De schepen door de jaren heen</h2>
-      <ol class="tijdlijn mt-12 space-y-16">
+      <h2 class="mt-16 text-4xl @xl:text-5xl">De schepen door de jaren heen</h2>
+      <ol class="tijdlijn mt-10 space-y-14">
         <template x-for="(schip, i) in g.tijdlijn" :key="i">
-          <li class="onthul relative pl-12" x-intersect.once="$el.classList.add('zichtbaar')">
+          <li class="onthul relative pl-9 @xl:pl-12" x-intersect.once="$el.classList.add('zichtbaar')">
             <span class="tijdlijn__punt" aria-hidden="true"></span>
-            <div class="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+            <div class="grid items-start gap-5 @xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] @xl:gap-8">
               <div>
-                <p class="label" x-text="schip.periode"></p>
-                <h3 class="mt-2 text-4xl text-navy sm:text-5xl" x-text="schip.schip"></h3>
-                <p class="mt-3 text-navy/60">Eigenaar: <span class="font-semibold text-navy" x-text="schip.eigenaar"></span></p>
+                <h3>
+                  <span class="block text-4xl text-romp tabular-nums @3xl:text-5xl" x-text="schip.periode"></span>
+                  <span class="mt-2 block text-2xl" x-text="schip.schip"></span>
+                </h3>
+                <p class="mt-2" x-show="schip.eigenaar">Eigenaar: <strong x-text="schip.eigenaar"></strong></p>
+                <p class="mt-2" x-show="schip.tekst" x-text="schip.tekst"></p>
               </div>
-              <button type="button" class="zoom " @click="$store.lightbox.openen(schip.afbeelding)" :aria-label="'Vergroot afbeelding: ' + schip.afbeelding.alt">
-            <img :src="schip.afbeelding.src" :alt="schip.afbeelding.alt" loading="lazy" width="800" height="500" class="aspect-[8/5] w-full object-cover">
-          </button>
+              <button type="button" class="zoom" @click="$store.lightbox.openen(schip.afbeelding, g.tijdlijn.map(s => s.afbeelding))" :aria-label="'Vergroot afbeelding: ' + schip.afbeelding.alt">
+              <img :src="schip.afbeelding.src" :alt="schip.afbeelding.alt" loading="lazy" width="800" height="500" class="w-full aspect-[8/5] object-cover">
+              <span class="ic-vak" aria-hidden="true"><span class="ic ic--zoom"></span></span>
+            </button>
             </div>
           </li>
         </template>
       </ol>
     </div>
-    <a href="vismethodes.html" class="group mt-16 flex items-center justify-between gap-6 bg-navy p-8 text-white transition hover:bg-oranje sm:p-10">
-      <span><span class="block text-xs font-semibold uppercase tracking-[0.25em] text-white/50 group-hover:text-white/80">Volgende</span>
-      <span class="mt-1 block font-kop text-4xl font-extrabold uppercase sm:text-5xl">Vismethodes</span></span>
-      <span class="text-5xl transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
+    <a href="vismethodes.html" class="donker group mt-16 flex items-center justify-between gap-4 bg-romp p-5 text-white transition-colors hover:bg-diep @xl:p-8">
+      <span><span class="block">Lees verder</span>
+      <span class="mt-1 block font-kop text-[clamp(1.6rem,9cqi,2.25rem)] font-extrabold leading-none">Vismethodes</span></span>
+      <span class="ic ic--pijl text-4xl transition-transform group-hover:translate-x-2" aria-hidden="true"></span>
     </a>
-    <!-- Bij het bereiken van dit punt verschijnt de popup "Wil je meer informatie?" -->
+    <!-- Bij dit punt verschijnt de popup "Wil je meer informatie?" -->
     <div x-data="eindePagina" class="h-px" aria-hidden="true"></div>
 <!-- include:layout-onder.html -->
 </body>

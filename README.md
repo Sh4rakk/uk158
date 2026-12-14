@@ -1,6 +1,6 @@
 # UK158 – website (keuzedeel Frontend Development)
 
-Redesign van de website van de **UK158**, een Urker kotter. De oude site was gemaakt met Mobirise en staat nog in `oud-mobirise/`.
+Redesign van de website van de **UK158**, een Urker kotter. De oude site was gemaakt met Mobirise en is vervangen; je vindt hem nog terug in de git-geschiedenis.
 
 ## Techniek
 
@@ -8,7 +8,7 @@ Redesign van de website van de **UK158**, een Urker kotter. De oude site was gem
 |---|---|---|
 | JS-frontend framework | **Alpine.js** (+ plugins `focus` en `intersect`) | Licht en goed voor interactieve onderdelen zoals dialogs, snackbars en tabs |
 | CSS-framework | **Tailwind CSS v4** | Utility-classes, responsive met `lg:`-breakpoints |
-| CSS-preprocessor | **SASS** (`src/styles/components.scss`) | Variabelen, mixins, nesting, `@each`/`@for`-loops (levert extra punten op) |
+| CSS-preprocessor | **SASS** (`src/styles/components.scss`) | Variabelen, mixins, een functie, nesting en `@each`-loops (levert extra punten op) |
 | Data | **JSON-bestanden** in `src/data/` | Alle teksten, menu, tijdlijn, stappen, begrippen en SEO-punten |
 | Build tool | **Vite** | Snelle dev-server en een geminificeerde build |
 
@@ -55,7 +55,7 @@ De partials worden tijdens het bouwen met een kleine eigen Vite-plugin (`vite.co
 
 ## Afbeeldingen
 
-De foto's van de oude site zaten niet in deze repository. Daarom staan er nu tijdelijke illustraties in `public/img/`. Wil je echte foto's gebruiken? Zet ze in `public/img/` en pas het pad (`"src"`) aan in het JSON-bestand van die pagina. Voor de grote foto in de header vervang je `public/img/hero.svg` (of je past de url aan in `components.scss`).
+De foto's komen van de oude site (branch `gh-pages`) en staan als WebP in `public/img/`. Een foto vervangen? Zet de nieuwe in `public/img/` en pas het pad (`"src"`) aan in het JSON-bestand van die pagina. Met `"passend": true` wordt een tekening op Vismethodes niet bijgesneden. De grote foto in de header (`uk158-haven.webp`) staat in `components.scss` en is gemaakt door Danny Tax.
 
 ## Online zetten (SEO-bonus)
 

@@ -1,25 +1,48 @@
 @import "tailwindcss";
+@source not "../../live";
 
-/* Kleuren en lettertypes, te gebruiken als Tailwind-classes
-   (bijv. bg-navy, text-oranje, font-kop). */
+/* Kleuren van het schip zelf: het groen van de romp en het wit van de
+   boegstrepen. Te gebruiken als Tailwind-classes (bijv. bg-romp, text-diep). */
 @theme {
-  --color-nacht: #040b16;
-  --color-navy: #0a1a30;
-  --color-staal: #132a4a;
-  --color-golf: #1f4f86;
-  --color-mist: #eef2f7;
-  --color-oranje: #ff5a1f;
+  --color-nacht: #04210f;
+  --color-diep: #0a2e17;
+  --color-romp: #0b5a1c;
+  --color-mist: #edf4ec;
+  --color-geel: #f4c430;
 
-  --font-kop: "Big Shoulders Display Variable", Impact, sans-serif;
+  --font-kop: "Rokkitt Variable", Rockwell, Georgia, serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  /* Tooltips mogen de pagina niet breder maken op mobiel */
+  html { scroll-behavior: smooth; scrollbar-gutter: stable; accent-color: var(--color-romp); }
   html, body { overflow-x: clip; }
-  body { @apply bg-nacht text-navy font-sans antialiased; }
-  h1, h2, h3 { @apply font-kop font-extrabold uppercase leading-[0.95] tracking-wide; }
+  body { @apply bg-white text-diep font-sans antialiased; }
+  h1, h2, h3 { @apply font-kop font-extrabold leading-[1.02] text-balance; }
+  ::selection { background: var(--color-romp); color: white; }
+
+  /* Eén focusrand voor de hele site; op donkere vlakken geel. */
+  :focus-visible { outline: 3px solid var(--color-romp); outline-offset: 3px; }
+  .donker :focus-visible { outline-color: var(--color-geel); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
 }
+
+/* Van pagina naar pagina: kop, menu en sidebars blijven staan, de inhoud schuift in. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  nav[aria-label="Hoofdmenu"] { view-transition-name: menu; }
+  #inhoud { view-transition-name: inhoud; }
+  ::view-transition-old(inhoud) { animation: 120ms ease-in both weg; }
+  ::view-transition-new(inhoud) { animation: 420ms cubic-bezier(.16, 1, .3, 1) 60ms both binnen; }
+}
+@keyframes weg { to { opacity: 0; } }
+@keyframes binnen { from { opacity: 0; transform: translateY(24px); } }
+
+/* Op de telefoon iets grotere tekst, goed leesbaar buiten */
+@media (max-width: 1023px) { body { font-size: 1.0625rem; } }
 
 [x-cloak] { display: none !important; }

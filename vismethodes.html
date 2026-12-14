@@ -6,8 +6,8 @@
   <title>Vismethodes van de UK158 – boomkor, puls en quadrig</title>
   <meta name="description" content="Welke vismethodes gebruikt de UK158? Lees over boomkorvisserij, het verbod op pulsvisserij en de quadrig-visserij op langoustines.">
   <link rel="canonical" href="https://sh4rakk.github.io/uk158/vismethodes.html">
-  <meta name="theme-color" content="#08192a">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b5a1c">
+  <link rel="icon" href="img/logo.png" type="image/png">
 
   <!-- Open Graph / delen op social media -->
   <meta property="og:type" content="website">
@@ -16,67 +16,67 @@
   <meta property="og:title" content="Vismethodes van de UK158 – boomkor, puls en quadrig">
   <meta property="og:description" content="Welke vismethodes gebruikt de UK158? Lees over boomkorvisserij, het verbod op pulsvisserij en de quadrig-visserij op langoustines.">
   <meta property="og:url" content="https://sh4rakk.github.io/uk158/vismethodes.html">
-  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.png">
+  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <script type="module" src="/src/main.js"></script>
 </head>
 <body data-pagina="vismethodes" x-data>
 <!-- include:layout-boven.html -->
-    <nav aria-label="Kruimelpad" class="mb-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-navy/40">
-      <a href="index.html" class="hover:text-oranje">Home</a> <span aria-hidden="true" class="h-px w-6 bg-navy/20"></span> <span aria-current="page" class="text-navy">Vismethodes</span>
+    <nav aria-label="Kruimelpad" class="-mt-4 mb-2 flex items-center gap-2 text-sm">
+      <a href="index.html" class="inline-flex min-h-11 items-center font-semibold text-romp underline-offset-4 hover:underline">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Vismethodes</span>
     </nav>
-    <div x-data="{ v: $store.data.vismethodes, actief: 0 }">
-      <p class="label">03 — Op zee</p>
-      <h1 class="mt-2 text-6xl text-navy sm:text-7xl xl:text-8xl">Vismethodes</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-navy/75" x-html="$store.data.tekst(v.intro)"></p>
+    <div x-data="vismethodes">
+      <h1 class="text-[clamp(min(2.6rem,15cqi),11cqi,5rem)]">Vismethodes</h1>
+      <p class="mt-5 max-w-[68ch] text-lg leading-relaxed" x-html="$store.data.tekst(v.intro)"></p>
 
-      <!-- Tabs om tussen de methodes te wisselen -->
-      <div class="mt-14 grid grid-cols-3 border-b-2 border-navy" role="tablist" aria-label="Vismethodes">
+      <!-- Tabs om tussen de methodes te wisselen, ook met de pijltjestoetsen -->
+      <div id="methodes" class="mt-10 grid scroll-mt-20 grid-cols-3 border-b-4 border-romp" role="tablist" aria-label="Vismethodes"
+           @keydown.right.prevent="kies(actief + 1)" @keydown.left.prevent="kies(actief - 1)" @keydown.home.prevent="kies(0)" @keydown.end.prevent="kies(v.methodes.length - 1)">
         <template x-for="(m, i) in v.methodes" :key="m.naam">
-          <button type="button" role="tab" class="relative px-2 py-4 text-left font-kop text-xl font-extrabold uppercase tracking-wide transition sm:px-5 sm:text-3xl"
-                  :class="actief === i ? 'bg-navy text-white' : 'text-navy/40 hover:bg-mist hover:text-navy'"
-                  :aria-selected="actief === i" @click="actief = i">
-            <span class="block text-xs text-oranje" x-text="'0' + (i + 1)"></span>
-            <span x-text="m.naam"></span>
-          </button>
+          <button type="button" role="tab" :id="'tab-' + i" :aria-controls="'paneel-' + i" :aria-selected="actief === i" :tabindex="actief === i ? 0 : -1"
+                  class="min-h-12 px-1 py-2 font-kop text-[clamp(1.05rem,4.6cqi,1.75rem)] font-bold transition-colors"
+                  :class="actief === i ? 'bg-romp text-white' : 'text-romp hover:bg-mist'"
+                  @click="actief = i" x-text="m.naam"></button>
         </template>
       </div>
 
       <template x-for="(m, i) in v.methodes" :key="m.naam">
-        <section x-show="actief === i" x-transition:enter="transition duration-500" x-transition:enter-start="opacity-0 translate-y-3" role="tabpanel" class="grid gap-10 bg-mist p-6 md:grid-cols-2 md:p-10">
+        <section x-show="actief === i" role="tabpanel" :id="'paneel-' + i" :aria-labelledby="'tab-' + i" class="tab-in grid items-start gap-6 bg-mist p-5 @xl:grid-cols-2 @xl:gap-8 @xl:p-8">
           <div>
-            <p class="label" x-text="m.periode"></p>
-            <h2 class="mt-2 text-5xl text-navy" x-text="m.naam"></h2>
-            <p class="mt-5 leading-relaxed text-navy/75" x-html="$store.data.tekst(m.tekst)"></p>
+            <h2 class="text-4xl" x-text="m.naam"></h2>
+            <p class="mt-1 font-semibold" x-text="m.periode"></p>
+            <p class="mt-4 leading-relaxed" x-html="$store.data.tekst(m.tekst)"></p>
           </div>
-          <button type="button" class="zoom " @click="$store.lightbox.openen(m.afbeelding)" :aria-label="'Vergroot afbeelding: ' + m.afbeelding.alt">
-            <img :src="m.afbeelding.src" :alt="m.afbeelding.alt" loading="lazy" width="800" height="500" class="aspect-[8/5] w-full object-cover">
-          </button>
+          <div>
+            <button type="button" class="zoom" @click="$store.lightbox.openen(m.afbeelding, v.methodes.map(x => x.afbeelding))" :aria-label="'Vergroot afbeelding: ' + m.afbeelding.alt">
+              <img :src="m.afbeelding.src" :alt="m.afbeelding.alt" loading="lazy" width="800" height="500" class="w-full" :class="m.afbeelding.passend ? 'h-auto' : 'aspect-[8/5] object-cover'">
+              <span class="ic-vak" aria-hidden="true"><span class="ic ic--zoom"></span></span>
+            </button>
+            <p class="mt-3 text-sm leading-relaxed" x-show="m.toelichting" x-text="m.toelichting"></p>
+          </div>
         </section>
       </template>
 
-      <h2 class="mt-20 border-b-2 border-navy pb-4 text-5xl text-navy">Alle methodes op een rij</h2>
-      <div class="mt-6 overflow-x-auto">
-        <table class="w-full text-left">
-          <thead><tr class="text-xs uppercase tracking-[0.2em] text-navy/50"><th class="py-3 pr-4 font-semibold">Methode</th><th class="py-3 font-semibold">Periode</th></tr></thead>
-          <tbody>
-            <template x-for="(m, i) in v.methodes" :key="m.naam">
-              <tr class="cursor-pointer border-t border-navy/10 transition hover:bg-mist" @click="actief = i; window.scrollTo({ top: 0, behavior: 'smooth' })">
-                <td class="py-4 pr-4 font-kop text-2xl font-extrabold uppercase text-navy" x-text="m.naam"></td>
-                <td class="py-4 text-navy/70" x-text="m.periode"></td>
-              </tr>
-            </template>
-          </tbody>
-        </table>
-      </div>
+      <h2 class="mt-16 text-4xl @xl:text-5xl">Alle methodes op een rij</h2>
+      <table class="mt-5 w-full text-left">
+        <thead><tr><th scope="col" class="py-3 pr-4">Methode</th><th scope="col" class="py-3">Periode</th></tr></thead>
+        <tbody>
+          <template x-for="(m, i) in v.methodes" :key="m.naam">
+            <tr class="border-t border-diep/25">
+              <td class="py-1 pr-4"><button type="button" class="min-h-11 font-kop text-2xl font-bold text-romp underline decoration-2 underline-offset-4 hover:decoration-4" @click="toon(i)" :aria-label="'Bekijk ' + m.naam" x-text="m.naam"></button></td>
+              <td class="py-1" x-text="m.periode"></td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
     </div>
-    <a href="verwerking.html" class="group mt-16 flex items-center justify-between gap-6 bg-navy p-8 text-white transition hover:bg-oranje sm:p-10">
-      <span><span class="block text-xs font-semibold uppercase tracking-[0.25em] text-white/50 group-hover:text-white/80">Volgende</span>
-      <span class="mt-1 block font-kop text-4xl font-extrabold uppercase sm:text-5xl">Verwerking aan boord</span></span>
-      <span class="text-5xl transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
+    <a href="verwerking.html" class="donker group mt-16 flex items-center justify-between gap-4 bg-romp p-5 text-white transition-colors hover:bg-diep @xl:p-8">
+      <span><span class="block">Lees verder</span>
+      <span class="mt-1 block font-kop text-[clamp(1.6rem,9cqi,2.25rem)] font-extrabold leading-none">Verwerking aan boord</span></span>
+      <span class="ic ic--pijl text-4xl transition-transform group-hover:translate-x-2" aria-hidden="true"></span>
     </a>
-    <!-- Bij het bereiken van dit punt verschijnt de popup "Wil je meer informatie?" -->
+    <!-- Bij dit punt verschijnt de popup "Wil je meer informatie?" -->
     <div x-data="eindePagina" class="h-px" aria-hidden="true"></div>
 <!-- include:layout-onder.html -->
 </body>

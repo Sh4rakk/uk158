@@ -6,8 +6,8 @@
   <title>SEO – de 10 belangrijkste kenmerken toegepast op UK158</title>
   <meta name="description" content="Mijn onderzoek naar de 10 belangrijkste SEO-kenmerken, en hoe ik ze heb toegepast op de website van de UK158.">
   <link rel="canonical" href="https://sh4rakk.github.io/uk158/seo.html">
-  <meta name="theme-color" content="#08192a">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b5a1c">
+  <link rel="icon" href="img/logo.png" type="image/png">
 
   <!-- Open Graph / delen op social media -->
   <meta property="og:type" content="website">
@@ -16,49 +16,44 @@
   <meta property="og:title" content="SEO – de 10 belangrijkste kenmerken toegepast op UK158">
   <meta property="og:description" content="Mijn onderzoek naar de 10 belangrijkste SEO-kenmerken, en hoe ik ze heb toegepast op de website van de UK158.">
   <meta property="og:url" content="https://sh4rakk.github.io/uk158/seo.html">
-  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.png">
+  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <script type="module" src="/src/main.js"></script>
 </head>
 <body data-pagina="seo" x-data>
 <!-- include:layout-boven.html -->
-    <nav aria-label="Kruimelpad" class="mb-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-navy/40">
-      <a href="index.html" class="hover:text-oranje">Home</a> <span aria-hidden="true" class="h-px w-6 bg-navy/20"></span> <span aria-current="page" class="text-navy">SEO</span>
+    <nav aria-label="Kruimelpad" class="-mt-4 mb-2 flex items-center gap-2 text-sm">
+      <a href="index.html" class="inline-flex min-h-11 items-center font-semibold text-romp underline-offset-4 hover:underline">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">SEO</span>
     </nav>
     <div x-data="{ s: $store.data.seo, open: 0 }">
-      <p class="label">05 — Onderzoek</p>
-      <h1 class="mt-2 text-6xl text-navy sm:text-7xl xl:text-8xl">SEO top 10</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-navy/75" x-html="$store.data.tekst(s.intro)"></p>
+      <h1 class="text-[clamp(min(2.6rem,15cqi),11cqi,5rem)]">SEO top 10</h1>
+      <p class="mt-5 max-w-[68ch] text-lg leading-relaxed" x-html="$store.data.tekst(s.intro)"></p>
+      <p class="mt-6 font-kop text-2xl font-bold leading-tight text-romp @xl:text-3xl"><span x-text="s.kenmerken.filter(k => k.toegepast).length"></span> van de <span x-text="s.kenmerken.length"></span> kenmerken zijn toegepast op deze website.</p>
 
-      <div class="mt-10 flex items-center gap-6 bg-navy p-6 text-white sm:p-8">
-        <p class="font-kop text-7xl font-extrabold leading-none text-oranje"><span x-text="s.kenmerken.filter(k => k.toegepast).length"></span><span class="text-white/30">/<span x-text="s.kenmerken.length"></span></span></p>
-        <p class="font-kop text-2xl font-extrabold uppercase leading-tight tracking-wide">kenmerken toegepast<br class="hidden sm:block"> op deze website</p>
-      </div>
-
-      <ol class="mt-10 border-t-2 border-navy">
+      <ol class="mt-8 border-t-4 border-romp">
         <template x-for="(k, i) in s.kenmerken" :key="k.titel">
-          <li class="border-b border-navy/15">
+          <li class="border-b border-diep/25">
             <h2>
-              <button type="button" class="group flex w-full items-center gap-5 py-5 text-left transition" @click="open = open === i ? null : i" :aria-expanded="open === i">
-                <span class="w-12 shrink-0 font-kop text-4xl font-extrabold text-oranje" x-text="String(i + 1).padStart(2, '0')"></span>
-                <span class="flex-1 font-kop text-2xl font-extrabold uppercase tracking-wide text-navy transition group-hover:translate-x-1 sm:text-3xl" x-text="k.titel"></span>
-                <span class="hidden px-3 py-1 text-xs font-semibold uppercase tracking-widest sm:inline" :class="k.toegepast ? 'bg-navy text-white' : 'bg-mist text-navy/60'" x-text="k.toegepast ? 'Toegepast' : 'Niet toegepast'"></span>
-                <span class="grid h-9 w-9 shrink-0 place-items-center border-2 border-navy text-xl font-bold text-navy transition group-hover:bg-navy group-hover:text-white" :class="open === i && 'rotate-45 bg-navy text-white'" aria-hidden="true">+</span>
+              <button type="button" class="group flex w-full items-center gap-3 py-4 text-left @xl:gap-5" @click="open = open === i ? null : i" :aria-expanded="open === i" :aria-controls="'seo-' + i">
+                <span class="w-9 shrink-0 text-3xl text-romp tabular-nums" x-text="i + 1"></span>
+                <span class="min-w-0 flex-1 text-xl group-hover:underline @xl:text-2xl" x-text="k.titel"></span>
+                <span class="flex shrink-0 items-center gap-1 font-sans text-sm font-semibold" :class="k.toegepast ? 'text-romp' : 'text-diep'"><span class="ic ic--vink" x-show="k.toegepast" aria-hidden="true"></span><span :class="k.toegepast && 'sr-only @xl:not-sr-only'" x-text="k.toegepast ? 'Toegepast' : 'Niet toegepast'"></span></span>
+                <span class="ic ic--plus text-2xl text-romp transition-transform" :class="open === i && 'rotate-45'" aria-hidden="true"></span>
               </button>
             </h2>
-            <div x-show="open === i" x-transition.opacity class="pb-6 pl-[4.25rem] pr-4 leading-relaxed">
-              <p class="text-navy/75" x-text="k.uitleg"></p>
-              <p class="mt-4 border-l-4 border-oranje bg-mist p-4" x-show="k.toegepast"><strong class="font-kop text-lg uppercase tracking-wide text-navy">Zo heb ik het toegepast:</strong> <span class="text-navy/80" x-text="k.hoe"></span></p>
+            <div x-show="open === i" :id="'seo-' + i" class="tab-in max-w-[68ch] pb-6 leading-relaxed @xl:pl-14">
+              <p x-text="k.uitleg"></p>
+              <p class="mt-4 bg-mist p-4" x-show="k.toegepast"><strong>Zo heb ik het toegepast:</strong> <span x-text="k.hoe"></span></p>
             </div>
           </li>
         </template>
       </ol>
 
-      <h2 class="mt-20 border-b-2 border-navy pb-4 text-5xl text-navy">Wat kan er nog beter?</h2>
-      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-        <template x-for="(p, i) in s.verbeterpunten" :key="p">
-          <li class="flex gap-4 bg-mist p-5"><span class="font-kop text-2xl font-extrabold text-oranje">→</span><span class="text-navy/80" x-text="p"></span></li>
+      <h2 class="mt-16 text-4xl @xl:text-5xl">Wat kan er nog beter?</h2>
+      <ul class="mt-5 max-w-[68ch] list-disc space-y-3 pl-5 leading-relaxed marker:text-romp">
+        <template x-for="p in s.verbeterpunten" :key="p">
+          <li class="pl-1" x-text="p"></li>
         </template>
       </ul>
     </div>

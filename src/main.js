@@ -3,7 +3,7 @@ import focus from '@alpinejs/focus'
 import intersect from '@alpinejs/intersect'
 
 import '@fontsource-variable/inter'
-import '@fontsource-variable/big-shoulders-display'
+import '@fontsource-variable/rokkitt'
 import './styles/main.css'
 import './styles/components.scss'
 
@@ -26,12 +26,15 @@ const iconen = {
 
 const data = { site, home, geschiedenis, vismethodes, verwerking, seo }
 
-// Zet [[begrip]] in een tekst om naar een span met een tooltip (mouseover).
+// Zet [[begrip]] in een tekst om naar een knop met uitleg. De uitleg staat ook
+// verborgen in de pagina, zodat een schermlezer hem kan voorlezen.
+let begripNummer = 0
 function metBegrippen(tekst) {
   return tekst.replace(/\[\[([^\]]+)\]\]/g, (_, woord) => {
     const uitleg = begrippen[woord.toLowerCase()]
     if (!uitleg) return woord
-    return `<span class="begrip" tabindex="0" data-uitleg="${uitleg.replace(/"/g, '&quot;')}">${woord}</span>`
+    const id = `begrip-${++begripNummer}`
+    return `<button type="button" class="begrip" aria-describedby="${id}">${woord}</button><span id="${id}" hidden>${uitleg}</span>`
   })
 }
 
@@ -56,14 +59,16 @@ document.addEventListener('alpine:init', () => {
       this.bericht = bericht
       this.zichtbaar = true
       clearTimeout(this.timer)
-      this.timer = setTimeout(() => (this.zichtbaar = false), 4000)
+      this.timer = setTimeout(() => (this.zichtbaar = false), 6000)
     },
   })
 
   // Welke dialog open is: 'contact', 'inloggen', 'wachtwoord', 'meerInfo' of null.
   Alpine.store('dialog', {
     open: null,
-    openen(naam) {
+    onderwerp: 'Algemene vraag',
+    openen(naam, onderwerp = 'Algemene vraag') {
+      if (naam === 'contact') this.onderwerp = onderwerp
       this.open = naam
     },
     sluiten() {
@@ -71,11 +76,24 @@ document.addEventListener('alpine:init', () => {
     },
   })
 
-  // Afbeelding uitvergroten (lightbox).
+  // Afbeelding uitvergroten (lightbox), met vorige/volgende binnen de reeks.
   Alpine.store('lightbox', {
     afbeelding: null,
-    openen(afbeelding) {
+    reeks: [],
+    openen(afbeelding, reeks = [afbeelding]) {
+      this.reeks = reeks
       this.afbeelding = afbeelding
+    },
+    stap(richting) {
+      if (!this.afbeelding || this.reeks.length < 2) return
+      const i = this.reeks.findIndex((a) => a.src === this.afbeelding.src)
+      this.afbeelding = this.reeks[(i + richting + this.reeks.length) % this.reeks.length]
+    },
+    get bijschrift() {
+      if (!this.afbeelding) return ''
+      if (this.reeks.length < 2) return this.afbeelding.alt
+      const i = this.reeks.findIndex((a) => a.src === this.afbeelding.src)
+      return `${this.afbeelding.alt} (${i + 1} van ${this.reeks.length})`
     },
     sluiten() {
       this.afbeelding = null
@@ -95,76 +113,186 @@ document.addEventListener('alpine:init', () => {
     },
   })
 
-  // Contactformulier in de dialog.
+  // De pagina erachter scrolt niet zolang er een dialog of foto open staat.
+  Alpine.effect(() => {
+    const open = Alpine.store('dialog').open || Alpine.store('lightbox').afbeelding
+    document.documentElement.style.overflow = open ? 'hidden' : ''
+  })
+
+  // Controleert de velden van een formulier. Zet bij elk fout veld een
+  // Nederlandse melding en springt naar het eerste foute veld.
+  const controles = {
+    naam: (w) => (w.trim() ? '' : 'Vul je naam in.'),
+    email: (w) => {
+      if (!w.trim()) return 'Vul je e-mailadres in.'
+      return /^\S+@\S+\.\S+$/.test(w.trim()) ? '' : 'Dit e-mailadres klopt niet, bijvoorbeeld naam@voorbeeld.nl.'
+    },
+    bericht: (w) => (w.trim() ? '' : 'Schrijf je bericht.'),
+    wachtwoord: (w) => (w ? '' : 'Vul een wachtwoord in.'),
+  }
+  const isGoed = (formulier, velden) => {
+    formulier.fouten = Object.fromEntries(velden.map((v) => [v, controles[v](formulier[v])]).filter(([, fout]) => fout))
+    const eerste = velden.find((v) => formulier.fouten[v])
+    if (eerste) formulier.$root.querySelector(`[name="${eerste}"]`).focus()
+    return !eerste
+  }
+
+  // Contactformulier in de dialog. Er is geen backend, dus dat zeggen we eerlijk.
   Alpine.data('contactFormulier', () => ({
     naam: '',
     email: '',
-    onderwerp: 'Algemene vraag',
     bericht: '',
+    fouten: {},
+    init() {
+      this.$watch('$store.dialog.open', () => (this.fouten = {}))
+    },
     versturen() {
-      // Er is geen backend: we doen alsof het bericht verstuurd is.
+      if (!isGoed(this, ['naam', 'email', 'bericht'])) return
       Alpine.store('dialog').sluiten()
-      Alpine.store('snackbar').toon(`Bedankt ${this.naam}, je bericht is verstuurd!`)
+      Alpine.store('snackbar').toon(`Gelukt, bedankt ${this.naam.trim()}! Dit is een demo: je bericht is niet echt verzonden.`)
       this.naam = this.email = this.bericht = ''
-      this.onderwerp = 'Algemene vraag'
+      Alpine.store('dialog').onderwerp = 'Algemene vraag'
     },
   }))
 
   Alpine.data('loginFormulier', () => ({
     naam: '',
     wachtwoord: '',
+    fouten: {},
+    init() {
+      this.$watch('$store.dialog.open', () => (this.fouten = {}))
+    },
     inloggen() {
-      Alpine.store('gebruiker').inloggen(this.naam)
+      if (!isGoed(this, ['naam', 'wachtwoord'])) return
+      Alpine.store('gebruiker').inloggen(this.naam.trim())
       Alpine.store('dialog').sluiten()
-      Alpine.store('snackbar').toon(`Welkom aan boord, ${this.naam}!`)
+      Alpine.store('snackbar').toon(`Welkom aan boord, ${this.naam.trim()}!`)
       this.wachtwoord = ''
     },
   }))
 
   Alpine.data('wachtwoordFormulier', () => ({
     email: '',
+    fouten: {},
+    init() {
+      this.$watch('$store.dialog.open', () => (this.fouten = {}))
+    },
     versturen() {
+      if (!isGoed(this, ['email'])) return
       Alpine.store('dialog').sluiten()
-      Alpine.store('snackbar').toon('Er is een link gestuurd om je wachtwoord te herstellen.')
+      Alpine.store('snackbar').toon('Gelukt! Dit is een demo: er is geen echte link verstuurd.')
       this.email = ''
     },
   }))
 
+  // Tabs op de pagina Vismethodes.
+  Alpine.data('vismethodes', () => ({
+    v: vismethodes,
+    actief: 0,
+    kies(i) {
+      this.actief = (i + this.v.methodes.length) % this.v.methodes.length
+      document.getElementById(`tab-${this.actief}`).focus()
+    },
+    toon(i) {
+      this.kies(i)
+      document.getElementById('methodes').scrollIntoView()
+    },
+  }))
+
   // Popup aan het einde van een informatieve pagina: "Wil je meer informatie?"
-  // Komt één keer per pagina per bezoek in beeld.
+  // Komt één keer per bezoek, pas als de bezoeker even onderaan blijft.
   Alpine.data('eindePagina', () => ({
     init() {
-      const sleutel = `uk158-meerinfo-${pagina}`
-      if (sessionStorage.getItem(sleutel)) return
+      const sleutel = 'uk158-meerinfo'
+      let timer
+      let observer
 
       const toon = () => {
-        if (Alpine.store('dialog').open || Alpine.store('lightbox').afbeelding) return false
+        if (sessionStorage.getItem(sleutel)) return
+        // Niet storen als er al iets open staat: probeer het zo nog eens.
+        if (Alpine.store('dialog').open || Alpine.store('lightbox').afbeelding) {
+          timer = setTimeout(toon, 2000)
+          return
+        }
         sessionStorage.setItem(sleutel, '1')
+        observer?.disconnect()
         Alpine.store('dialog').openen('meerInfo')
-        return true
       }
 
-      // Pas kijken nadat de bezoeker zelf gescrold heeft, anders springt de
-      // popup bij korte pagina's meteen open.
-      const observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting && toon()) observer.disconnect()
-      })
+      observer = new IntersectionObserver(([entry]) => {
+        clearTimeout(timer)
+        if (entry.isIntersecting) timer = setTimeout(toon, 2000)
+        // Ruime marge boven: op een klein scherm is dit punt onderaan al voorbij.
+      }, { rootMargin: '100000px 0px 0px 0px' })
+      // Pas kijken nadat de bezoeker zelf gescrold heeft.
       window.addEventListener('scroll', () => observer.observe(this.$el), { once: true })
 
       // Past de pagina in één scherm? Dan na 20 seconden lezen.
       setTimeout(() => {
-        const scrollbaar = document.documentElement.scrollHeight > window.innerHeight + 50
-        if (!scrollbaar && !sessionStorage.getItem(sleutel)) toon()
+        if (document.documentElement.scrollHeight <= window.innerHeight + 50) toon()
       }, 20000)
     },
   }))
 })
 
-// De volgende pagina in het menu, voor de "lees verder"-knop in de popup.
+// Uitleg bij een begrip: verschijnt bij mouseover, toetsenbordfocus en tikken,
+// en blijft altijd binnen het scherm.
+const vak = document.getElementById('uitleg')
+let verbergTimer
+let actiefBegrip = null
+
+function toonUitleg(knop) {
+  clearTimeout(verbergTimer)
+  vak.textContent = document.getElementById(knop.getAttribute('aria-describedby')).textContent
+  actiefBegrip = knop
+  plaatsUitleg()
+}
+
+function plaatsUitleg() {
+  const k = actiefBegrip.getBoundingClientRect()
+  vak.hidden = k.bottom < 0 || k.top > window.innerHeight
+  if (vak.hidden) return
+  const marge = 12
+  const links = k.left + k.width / 2 - vak.offsetWidth / 2
+  const boven = k.top - vak.offsetHeight - 8
+  vak.style.left = `${Math.max(marge, Math.min(links, document.documentElement.clientWidth - vak.offsetWidth - marge))}px`
+  vak.style.top = `${boven < marge ? k.bottom + 8 : boven}px`
+}
+const verbergUitleg = () => {
+  actiefBegrip = null
+  vak.hidden = true
+}
+
+const begripBij = (e) => e.target.closest?.('.begrip')
+for (const soort of ['pointerover', 'focusin', 'click']) {
+  document.addEventListener(soort, (e) => {
+    if (begripBij(e)) toonUitleg(begripBij(e))
+    else if (vak.contains(e.target)) clearTimeout(verbergTimer)
+    else if (soort === 'click') verbergUitleg()
+  })
+}
+for (const soort of ['pointerout', 'focusout']) {
+  document.addEventListener(soort, (e) => {
+    // Kleine pauze, zodat je met de muis naar de uitleg zelf kunt gaan.
+    if (e.pointerType === 'touch') return
+    if (begripBij(e) || vak.contains(e.target)) {
+      clearTimeout(verbergTimer)
+      verbergTimer = setTimeout(verbergUitleg, 200)
+    }
+  })
+}
+document.addEventListener('keydown', (e) => e.key === 'Escape' && verbergUitleg())
+// Met het toetsenbord scrolt de pagina naar het woord toe: dan schuift de uitleg mee.
+window.addEventListener('scroll', () => {
+  if (actiefBegrip && actiefBegrip === document.activeElement) plaatsUitleg()
+  else verbergUitleg()
+}, { passive: true })
+
+// De volgende informatieve pagina, dezelfde als in het "Lees verder"-blok.
 window.volgendePagina = () => {
-  const menu = site.menu.filter((m) => m.id !== 'seo')
-  const i = menu.findIndex((m) => m.id === document.body.dataset.pagina)
-  return menu[(i + 1) % menu.length]
+  const paginas = site.menu.filter((m) => !['home', 'seo'].includes(m.id))
+  const i = paginas.findIndex((m) => m.id === document.body.dataset.pagina)
+  return paginas[(i + 1) % paginas.length]
 }
 
 window.Alpine = Alpine

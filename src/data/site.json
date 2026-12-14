@@ -16,13 +16,13 @@
       { "label": "Ligplaats", "waarde": "Lauwersoog" },
       { "label": "In de familie sinds", "waarde": "1912" },
       { "label": "Huidige vismethode", "waarde": "Quadrig" },
-      { "label": "Generatie", "waarde": "4e (Jim en Tom)" }
+      { "label": "Volgende generatie", "waarde": "Jim en Tom" }
     ]
   },
   "reclame": [
-    { "icoon": "vis", "titel": "Verse langoustines", "tekst": "Direct van de kotter, op bestelling." },
-    { "icoon": "anker", "titel": "Scheepsbenodigdheden", "tekst": "Netten, touw en onderhoud." },
-    { "icoon": "kaart", "titel": "Bezoek Urk", "tekst": "Vissersdorp met een rijke historie." },
-    { "icoon": "megafoon", "titel": "Hier adverteren?", "tekst": "Neem contact met ons op." }
+    { "icoon": "vis", "titel": "Verse langoustines", "tekst": "Direct van de kotter, op bestelling.", "onderwerp": "Vis bestellen" },
+    { "icoon": "anker", "titel": "Scheeps­benodigd­heden", "tekst": "Netten, touw en onderhoud.", "onderwerp": "Adverteren" },
+    { "icoon": "kaart", "titel": "Bezoek Urk", "tekst": "Vissersdorp met een rijke historie.", "onderwerp": "Algemene vraag" },
+    { "icoon": "megafoon", "titel": "Hier adverteren?", "tekst": "Neem contact met ons op.", "onderwerp": "Adverteren" }
   ]
 }

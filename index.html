@@ -6,8 +6,8 @@
   <title>UK158 – Urker kotter van de familie Van Urk</title>
   <meta name="description" content="De officiële website van de UK158, een Urker kotter. Lees over de geschiedenis sinds 1912, onze vismethodes en hoe de vis aan boord wordt verwerkt.">
   <link rel="canonical" href="https://sh4rakk.github.io/uk158/">
-  <meta name="theme-color" content="#08192a">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b5a1c">
+  <link rel="icon" href="img/logo.png" type="image/png">
 
   <!-- Open Graph / delen op social media -->
   <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
   <meta property="og:title" content="UK158 – Urker kotter van de familie Van Urk">
   <meta property="og:description" content="De officiële website van de UK158, een Urker kotter. Lees over de geschiedenis sinds 1912, onze vismethodes en hoe de vis aan boord wordt verwerkt.">
   <meta property="og:url" content="https://sh4rakk.github.io/uk158/">
-  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.png">
+  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
 {
@@ -25,7 +25,7 @@
   "name": "UK158",
   "description": "Urker kotter van de familie Van Urk, vissend op langoustines met het quadrig-tuig.",
   "url": "https://sh4rakk.github.io/uk158/",
-  "logo": "https://sh4rakk.github.io/uk158/img/logo.svg",
+  "logo": "https://sh4rakk.github.io/uk158/img/logo.png",
   "foundingDate": "1912",
   "address": {
     "@type": "PostalAddress",
@@ -40,51 +40,52 @@
 <!-- include:layout-boven.html -->
     <div x-data="{ home: $store.data.home }">
       <!-- Mobiel: de header is verborgen, dus hier een eigen foto-blok -->
-      <div class="header-hero -mx-5 -mt-10 mb-10 flex min-h-[60vh]! flex-col justify-end px-5 pb-8 text-white sm:-mx-10 sm:px-10 lg:hidden">
-        <p class="label mb-3">Urker kotter · sinds 1912</p>
-        <p class="header-hero__woordmerk text-[6rem]!" aria-hidden="true">UK<span>158</span></p>
+      <div class="header-foto donker -mx-5 -mt-10 mb-8 flex min-h-[46vh]! flex-col justify-end text-white sm:-mx-10 lg:hidden">
+        <p class="header-foto__foto">Foto: Danny Tax</p>
       </div>
 
-      <section class="onthul" x-intersect.once="$el.classList.add('zichtbaar')">
-        <p class="label">Welkom aan boord</p>
-        <h1 class="mt-2 max-w-3xl text-6xl text-navy sm:text-7xl">Vier generaties op de Noordzee</h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-navy/75" x-text="home.hero.ondertitel"></p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="geschiedenis.html" class="knop knop--primair">Ontdek de geschiedenis <span class="pijl" aria-hidden="true">→</span></a>
+      <section>
+        <h1 class="text-[clamp(min(2.6rem,15cqi),11cqi,5rem)]">Vier generaties op de Noordzee</h1>
+        <p class="mt-5 max-w-[60ch] text-lg leading-relaxed" x-html="$store.data.tekst(home.hero.ondertitel)"></p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="geschiedenis.html" class="knop knop--primair">Ontdek de geschiedenis <span class="ic ic--pijl" aria-hidden="true"></span></a>
           <button type="button" class="knop knop--rand" @click="$store.dialog.openen('contact')">Contact</button>
         </div>
       </section>
 
-      <section class="mt-20" aria-labelledby="ontdek-titel">
-        <div class="flex items-end justify-between gap-6 border-b-2 border-navy pb-4">
-          <h2 id="ontdek-titel" class="text-5xl text-navy">Ontdek de UK158</h2>
-          <p class="hidden text-xs font-semibold uppercase tracking-[0.25em] text-navy/40 sm:block">03 onderdelen</p>
-        </div>
-        <div class="mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+      <section class="mt-16" aria-labelledby="ontdek-titel">
+        <h2 id="ontdek-titel" class="text-4xl @xl:text-5xl">Ontdek de UK158</h2>
+        <!-- De eerste kaart is breed, de andere twee staan eronder naast elkaar -->
+        <div class="mt-6 grid gap-x-8 gap-y-10 @xl:grid-cols-2">
           <template x-for="(kaart, i) in home.kaarten" :key="kaart.titel">
-            <article class="onthul group flex flex-col" :class="'vertraging-' + (i + 1)" x-intersect.once="$el.classList.add('zichtbaar')">
-              <button type="button" class="zoom " @click="$store.lightbox.openen(kaart.afbeelding)" :aria-label="'Vergroot afbeelding: ' + kaart.afbeelding.alt">
-            <img :src="kaart.afbeelding.src" :alt="kaart.afbeelding.alt" loading="lazy" width="800" height="500" class="aspect-[8/5] w-full object-cover">
-          </button>
-              <p class="mt-5 font-kop text-lg font-extrabold text-oranje" x-text="'0' + (i + 2)"></p>
-              <h3 class="text-3xl text-navy" x-text="kaart.titel"></h3>
-              <p class="mt-3 flex-1 leading-relaxed text-navy/70" x-html="$store.data.tekst(kaart.tekst)"></p>
-              <a :href="kaart.href" class="link-pijl mt-5">Meer info <span class="pijl" aria-hidden="true">→</span></a>
+            <article :class="i === 0 && '@xl:col-span-2 @xl:grid @xl:grid-cols-[1.25fr_1fr] @xl:items-center @xl:gap-8'">
+              <button type="button" class="zoom" @click="$store.lightbox.openen(kaart.afbeelding, home.kaarten.map(k => k.afbeelding))" :aria-label="'Vergroot afbeelding: ' + kaart.afbeelding.alt">
+              <img :src="kaart.afbeelding.src" :alt="kaart.afbeelding.alt" loading="lazy" width="800" height="500" class="w-full aspect-[8/5] object-cover">
+              <span class="ic-vak" aria-hidden="true"><span class="ic ic--zoom"></span></span>
+            </button>
+              <div>
+                <h3 class="mt-4 text-3xl" :class="i === 0 && '@xl:mt-0 @xl:text-4xl'" x-text="kaart.titel"></h3>
+                <p class="mt-2 leading-relaxed" x-html="$store.data.tekst(kaart.tekst)"></p>
+                <a :href="kaart.href" class="link-pijl mt-2" :aria-label="'Lees meer over ' + kaart.titel">Lees meer <span class="ic ic--pijl" aria-hidden="true"></span></a>
+              </div>
             </article>
           </template>
         </div>
       </section>
 
-      <section class="-mx-5 mt-20 bg-mist px-5 py-14 sm:-mx-10 sm:px-10 lg:-mx-14 lg:px-14" aria-labelledby="nieuws-titel">
-        <p class="label">Laatste berichten</p>
-        <h2 id="nieuws-titel" class="mt-2 text-5xl text-navy">Nieuws van boord</h2>
-        <ul class="mt-8 grid gap-6 xl:grid-cols-3">
-          <template x-for="(item, i) in home.nieuws" :key="item.titel">
-            <li class="onthul border-t-4 border-oranje bg-white p-6 transition hover:-translate-y-1 hover:shadow-xl" :class="'vertraging-' + (i + 1)" x-intersect.once="$el.classList.add('zichtbaar')">
-              <time class="text-xs font-semibold uppercase tracking-[0.2em] text-navy/50" :datetime="item.datum"
-                    x-text="new Date(item.datum).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })"></time>
-              <h3 class="mt-3 text-3xl text-navy" x-text="item.titel"></h3>
-              <p class="mt-3 text-sm leading-relaxed text-navy/70" x-text="item.tekst"></p>
+      <section class="-mx-5 -mb-10 mt-16 bg-mist px-5 py-12 sm:-mx-10 sm:px-10 lg:-mx-8 lg:px-8 xl:-mx-12 xl:-mb-12 xl:px-12" aria-labelledby="nieuws-titel">
+        <h2 id="nieuws-titel" class="text-4xl @xl:text-5xl">Nieuws van boord</h2>
+        <ul class="mt-6">
+          <template x-for="item in home.nieuws" :key="item.titel">
+            <li class="border-t border-diep/25 py-5 @xl:grid @xl:grid-cols-[11rem_1fr] @xl:gap-6">
+              <p class="text-sm">
+                <time :datetime="item.datum" x-text="new Date(item.datum).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })"></time>
+                <span class="mt-1 block w-fit border border-diep/60 px-2 py-0.5 font-semibold" x-show="item.voorbeeld">Voorbeeldbericht</span>
+              </p>
+              <div>
+                <h3 class="mt-2 text-2xl @xl:mt-0" x-text="item.titel"></h3>
+                <p class="mt-1 max-w-[60ch] leading-relaxed" x-text="item.tekst"></p>
+              </div>
             </li>
           </template>
         </ul>

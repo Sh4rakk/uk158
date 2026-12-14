@@ -1,14 +1,15 @@
 {
   "intro": "Als de netten binnen zijn begint het echte werk. Zo gaat de vangst van het dek naar de klant.",
   "stappen": [
-    { "titel": "Storten", "tekst": "De vangst wordt aan dek gestort.", "afbeelding": { "src": "img/vangst.svg", "alt": "De vangst wordt aan dek gestort" } },
-    { "titel": "De vangst", "tekst": "Naast [[langoustines]] zit er ook schol, tarbot, griet en andere [[bijvangst]] in.", "afbeelding": { "src": "img/soorten.svg", "alt": "Langoustines, schol, tarbot en griet" } },
-    { "titel": "Sorteren en strippen", "tekst": "Het meeste werk: alles moet gesorteerd worden en de vis wordt gestript (zie [[strippen]]).", "afbeelding": { "src": "img/sorteren.svg", "alt": "De vis wordt gesorteerd" } },
-    { "titel": "Spoelen", "tekst": "De vis en de kreeftjes worden goed gespoeld.", "afbeelding": { "src": "img/spoelen.svg", "alt": "Vis en kreeftjes worden gespoeld" } },
-    { "titel": "Naar het visruim", "tekst": "Met de lift gaan vis en kreeftjes naar het [[visruim]].", "afbeelding": { "src": "img/visruim.svg", "alt": "De lift naar het visruim" } },
-    { "titel": "Dippen en koelen", "tekst": "De kreeftjes worden gedipt en voorgekoeld.", "afbeelding": { "src": "img/koelen.svg", "alt": "Kreeftjes worden gekoeld" } },
-    { "titel": "Wegen", "tekst": "Daarna wordt alles afgewogen.", "afbeelding": { "src": "img/wegen.svg", "alt": "De vangst wordt gewogen" } },
-    { "titel": "Opslaan", "tekst": "Het meeste wordt opgeslagen in viskisten, maar de klant krijgt het product zoals hij het wil hebben.", "afbeelding": { "src": "img/kisten.svg", "alt": "Viskisten in het ruim" } },
-    { "titel": "Transport", "tekst": "Meestal ligt de kotter in Lauwersoog. Van daar gaat de vis op transport naar Urk.", "afbeelding": { "src": "img/transport.svg", "alt": "Vrachtwagen met vis naar Urk" } }
+    { "titel": "Storten", "tekst": "De vangst wordt aan dek gestort.", "afbeelding": { "src": "img/vangst-storten.webp", "alt": "De vangst wordt aan dek gestort" } },
+    { "titel": "De vangst", "tekst": "Naast [[langoustines]] zit er ook schol, [[tarbot]], [[griet]] en andere [[bijvangst]] in.", "afbeelding": { "src": "img/vangst-soorten.webp", "alt": "Langoustines, schol, tarbot en griet" } },
+    { "titel": "Sorteren en strippen", "tekst": "Het meeste werk: alles moet gesorteerd worden en de vis wordt [[gestript]].", "afbeelding": { "src": "img/sorteren-strippen.webp", "alt": "De vis wordt gesorteerd" } },
+    { "titel": "Spoelen", "tekst": "De vis en de kreeftjes worden goed gespoeld.", "afbeelding": { "src": "img/spoelen.webp", "alt": "Vis en kreeftjes worden gespoeld" } },
+    { "titel": "Naar het visruim", "tekst": "Met de lift gaan vis en kreeftjes naar het [[visruim]].", "afbeelding": { "src": "img/lift-visruim.webp", "alt": "De lift naar het visruim" } },
+    { "titel": "Dippen en koelen", "tekst": "De kreeftjes worden gedipt en voorgekoeld.", "afbeelding": { "src": "img/dippen-koelen.webp", "alt": "Kreeftjes worden gekoeld" } },
+    { "titel": "Wegen", "tekst": "Daarna wordt alles afgewogen.", "afbeelding": { "src": "img/wegen.webp", "alt": "De vangst wordt gewogen" } },
+    { "titel": "Opslaan", "tekst": "Het meeste wordt opgeslagen in viskisten.", "afbeelding": { "src": "img/viskisten.webp", "alt": "Viskisten in het ruim" } },
+    { "titel": "Op maat", "tekst": "De klant krijgt het product zoals hij het wil hebben.", "afbeelding": { "src": "img/op-maat.webp", "alt": "Een doos met netjes gelegde langoustines" } },
+    { "titel": "Transport", "tekst": "Meestal ligt de kotter in Lauwersoog. Van daar gaat de vis op transport naar Urk.", "afbeelding": { "src": "img/transport.webp", "alt": "Vrachtwagen met vis naar Urk" } }
   ]
 }

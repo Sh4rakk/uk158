@@ -6,8 +6,8 @@
   <title>Verwerking aan boord van de UK158 – van vangst tot visruim</title>
   <meta name="description" content="Hoe wordt de vis aan boord van de UK158 verwerkt? Stap voor stap: storten, sorteren, strippen, spoelen, koelen, wegen en transport naar Urk.">
   <link rel="canonical" href="https://sh4rakk.github.io/uk158/verwerking.html">
-  <meta name="theme-color" content="#08192a">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b5a1c">
+  <link rel="icon" href="img/logo.png" type="image/png">
 
   <!-- Open Graph / delen op social media -->
   <meta property="og:type" content="website">
@@ -16,42 +16,44 @@
   <meta property="og:title" content="Verwerking aan boord van de UK158 – van vangst tot visruim">
   <meta property="og:description" content="Hoe wordt de vis aan boord van de UK158 verwerkt? Stap voor stap: storten, sorteren, strippen, spoelen, koelen, wegen en transport naar Urk.">
   <meta property="og:url" content="https://sh4rakk.github.io/uk158/verwerking.html">
-  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.png">
+  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <script type="module" src="/src/main.js"></script>
 </head>
 <body data-pagina="verwerking" x-data>
 <!-- include:layout-boven.html -->
-    <nav aria-label="Kruimelpad" class="mb-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-navy/40">
-      <a href="index.html" class="hover:text-oranje">Home</a> <span aria-hidden="true" class="h-px w-6 bg-navy/20"></span> <span aria-current="page" class="text-navy">Verwerking aan boord</span>
+    <nav aria-label="Kruimelpad" class="-mt-4 mb-2 flex items-center gap-2 text-sm">
+      <a href="index.html" class="inline-flex min-h-11 items-center font-semibold text-romp underline-offset-4 hover:underline">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Verwerking aan boord</span>
     </nav>
     <div x-data="{ v: $store.data.verwerking }">
-      <p class="label">04 — Aan dek</p>
-      <h1 class="mt-2 text-6xl text-navy sm:text-7xl xl:text-8xl">Verwerking aan boord</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-navy/75" x-html="$store.data.tekst(v.intro)"></p>
+      <h1 class="text-[clamp(min(2.6rem,15cqi),11cqi,5rem)]">Verwerking aan boord</h1>
+      <p class="mt-5 max-w-[68ch] text-lg leading-relaxed" x-html="$store.data.tekst(v.intro)"></p>
 
-      <ol class="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 2xl:grid-cols-3">
+      <ol class="mt-12 grid gap-x-8 gap-y-12 @xl:grid-cols-2">
         <template x-for="(stap, i) in v.stappen" :key="stap.titel">
-          <li class="onthul" :class="'vertraging-' + ((i % 3) + 1)" x-intersect.once="$el.classList.add('zichtbaar')">
-            <div class="relative">
-              <button type="button" class="zoom " @click="$store.lightbox.openen(stap.afbeelding)" :aria-label="'Vergroot afbeelding: ' + stap.afbeelding.alt">
-            <img :src="stap.afbeelding.src" :alt="stap.afbeelding.alt" loading="lazy" width="800" height="500" class="aspect-[8/5] w-full object-cover">
-          </button>
-              <span class="pointer-events-none absolute -top-5 left-4 bg-oranje px-3 py-1 font-kop text-3xl font-extrabold text-white" x-text="String(i + 1).padStart(2, '0')"></span>
+          <li>
+            <button type="button" class="zoom" @click="$store.lightbox.openen(stap.afbeelding, v.stappen.map(s => s.afbeelding))" :aria-label="'Vergroot afbeelding: ' + stap.afbeelding.alt">
+              <img :src="stap.afbeelding.src" :alt="stap.afbeelding.alt" loading="lazy" width="800" height="500" class="w-full aspect-[8/5] object-cover">
+              <span class="ic-vak" aria-hidden="true"><span class="ic ic--zoom"></span></span>
+            </button>
+            <div class="mt-4 flex gap-4">
+              <span class="min-w-9 font-kop text-4xl font-extrabold leading-none text-romp tabular-nums" x-text="i + 1"></span>
+              <div>
+                <h2 class="text-3xl" x-text="stap.titel"></h2>
+                <p class="mt-1 leading-relaxed" x-html="$store.data.tekst(stap.tekst)"></p>
+              </div>
             </div>
-            <h2 class="mt-5 text-3xl text-navy" x-text="stap.titel"></h2>
-            <p class="mt-2 leading-relaxed text-navy/70" x-html="$store.data.tekst(stap.tekst)"></p>
           </li>
         </template>
       </ol>
     </div>
-    <a href="geschiedenis.html" class="group mt-16 flex items-center justify-between gap-6 bg-navy p-8 text-white transition hover:bg-oranje sm:p-10">
-      <span><span class="block text-xs font-semibold uppercase tracking-[0.25em] text-white/50 group-hover:text-white/80">Volgende</span>
-      <span class="mt-1 block font-kop text-4xl font-extrabold uppercase sm:text-5xl">Geschiedenis</span></span>
-      <span class="text-5xl transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
+    <a href="geschiedenis.html" class="donker group mt-16 flex items-center justify-between gap-4 bg-romp p-5 text-white transition-colors hover:bg-diep @xl:p-8">
+      <span><span class="block">Lees verder</span>
+      <span class="mt-1 block font-kop text-[clamp(1.6rem,9cqi,2.25rem)] font-extrabold leading-none">Geschiedenis</span></span>
+      <span class="ic ic--pijl text-4xl transition-transform group-hover:translate-x-2" aria-hidden="true"></span>
     </a>
-    <!-- Bij het bereiken van dit punt verschijnt de popup "Wil je meer informatie?" -->
+    <!-- Bij dit punt verschijnt de popup "Wil je meer informatie?" -->
     <div x-data="eindePagina" class="h-px" aria-hidden="true"></div>
 <!-- include:layout-onder.html -->
 </body>

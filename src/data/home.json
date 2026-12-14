@@ -1,32 +1,32 @@
 {
   "hero": {
     "titel": "UK158",
-    "ondertitel": "De officiële website van de UK158: een Urker kotter, vier generaties vissers en het verhaal van de visserij van toen en nu.",
-    "afbeelding": { "src": "img/kotter.svg", "alt": "De UK158 op zee" }
+    "ondertitel": "De officiële website van de UK158: een Urker [[kotter]], vier generaties vissers en het verhaal van de visserij van toen en nu.",
+    "afbeelding": { "src": "img/schip-1993-willem-jacob.webp", "alt": "De UK158 op zee" }
   },
   "kaarten": [
     {
       "titel": "Geschiedenis",
       "tekst": "Van een houten [[botter]] uit 1885 tot de moderne kotter van nu: lees hoe de UK158 door de generaties heen veranderde.",
       "href": "geschiedenis.html",
-      "afbeelding": { "src": "img/botter.svg", "alt": "Een oude houten botter" }
+      "afbeelding": { "src": "img/schip-1912-de-jonge-willem.webp", "alt": "De houten botter UK158 in de haven" }
     },
     {
       "titel": "Vismethodes",
-      "tekst": "[[boomkor]], [[pulsvisserij]] en [[quadrig]]: ontdek hoe de UK158 vist en welke methodes we vroeger gebruikten.",
+      "tekst": "[[Boomkor]], [[pulsvisserij]] en [[quadrig]]: ontdek hoe de UK158 vist en welke methodes we vroeger gebruikten.",
       "href": "vismethodes.html",
-      "afbeelding": { "src": "img/netten.svg", "alt": "Vier netten van het quadrig-tuig" }
+      "afbeelding": { "src": "img/quadrig-netten.webp", "alt": "Vier netten van het quadrig-tuig" }
     },
     {
       "titel": "Verwerking aan boord",
       "tekst": "Van het storten van de vangst tot het [[visruim]]: zo wordt de vis aan boord verwerkt.",
       "href": "verwerking.html",
-      "afbeelding": { "src": "img/vangst.svg", "alt": "De vangst op het dek" }
+      "afbeelding": { "src": "img/sorteren-strippen.webp", "alt": "De bemanning sorteert de vangst" }
     }
   ],
   "nieuws": [
-    { "datum": "2026-11-20", "titel": "Weer volop langoustines", "tekst": "De afgelopen weken waren de vangsten goed. De kreeftjes gaan vanuit Lauwersoog op transport naar Urk." },
-    { "datum": "2026-09-02", "titel": "Onderhoud afgerond", "tekst": "Na twee weken op de helling is de UK158 weer klaar voor het nieuwe seizoen." },
-    { "datum": "2026-06-14", "titel": "Nieuwe generatie aan boord", "tekst": "Jim en Tom draaien steeds meer reizen mee en leren het vak van hun vader." }
+    { "datum": "2026-12-14", "titel": "De website is vernieuwd", "tekst": "Met foto’s van alle schepen sinds 1912 en van het werk aan boord." },
+    { "datum": "2026-11-20", "titel": "Weer volop langoustines", "tekst": "De afgelopen weken waren de vangsten goed. De kreeftjes gaan vanuit Lauwersoog op transport naar Urk.", "voorbeeld": true },
+    { "datum": "2026-09-02", "titel": "Onderhoud afgerond", "tekst": "Na twee weken op de helling is de UK158 weer klaar voor het nieuwe seizoen.", "voorbeeld": true }
   ]
 }
