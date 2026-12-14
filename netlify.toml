@@ -1,0 +1,8 @@
+# Netlify bouwt bij elke push naar main de echte site uit de map live/ (niet de schoolopdracht in de hoofdmap).
+[build]
+  base = "live"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

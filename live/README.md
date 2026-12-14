@@ -22,4 +22,4 @@ Starten: `npm install` en dan `npm run dev`. Bouwen: `npm run build`.
 
 Vindbaarheid: het adres van de site (`https://www.uk158.nl/`) staat op één plek, bovenin `vite.config.js`. Daaruit komen de canonical, de deelgegevens, `robots.txt` en `sitemap.xml`. `public/_redirects` stuurt de oude pagina's van uk158.nl door (werkt op Netlify).
 
-Staat nog niet online. De workflow in `.github/` zet nu alleen de opdrachtversie online.
+Online zetten: Netlify bouwt deze map bij elke push naar `main` (instellingen in `netlify.toml` in de hoofdmap). De workflow in `.github/` is alleen voor de opdrachtversie. De oude site staat in de branch `backup/oude-site-2026-12-14`.
