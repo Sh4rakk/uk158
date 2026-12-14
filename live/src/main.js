@@ -326,12 +326,16 @@ const duikVak = document.querySelector('[data-duik]')
 
 // Dezelfde uitleg als bij de schepen, tot het laatste stuk tekst in beeld komt
 const duikTip = duikVak.querySelector('[data-scrolltip]')
-const duikEinde = duikVak.querySelector('.duik__stuk:last-child')
+const duikStukken = [...duikVak.querySelectorAll('.duik__stuk')]
 let duikWacht = 0
 const volgDuik = () => (duikWacht ||= requestAnimationFrame(() => {
   duikWacht = 0
-  const top = duikVak.getBoundingClientRect().top
-  duikTip.classList.toggle('is-zichtbaar', top < innerHeight * 0.15 && duikEinde.getBoundingClientRect().top > innerHeight * 0.5)
+  const { top, height } = duikVak.getBoundingClientRect()
+  // Op de telefoon staat de tekst vast onderaan: laat het stuk zien dat bij deze diepte hoort
+  const deel = Math.min(1, Math.max(0, -top / Math.max(1, height - duikTip.parentElement.clientHeight)))
+  const nu = Math.round(deel * (duikStukken.length - 1))
+  duikStukken.forEach((s, i) => s.classList.toggle('is-nu', i === nu))
+  duikTip.classList.toggle('is-zichtbaar', top < innerHeight * 0.15 && nu < duikStukken.length - 1)
 }))
 new IntersectionObserver(([e]) => {
   if (e.isIntersecting) addEventListener('scroll', volgDuik, { passive: true })

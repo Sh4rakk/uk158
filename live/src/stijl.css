@@ -353,14 +353,21 @@ button.stap__foto:focus-visible { outline: 3px solid var(--romp); outline-offset
   .hero__acties .knop--licht { display: none; }
   .hero__acties .knop { flex: 1 1 100%; justify-content: center; min-height: 3.5rem; font-size: 1.125rem; }
   .hero p, .inleiding, .nu p, .positie p, .duik p, .familie p { font-size: 1.1875rem; line-height: 1.5; }
-  .hero__foto { object-position: 64% 0; height: 66%; }
+  .hero__foto { object-position: 64% 0; height: calc(100% - 17rem); }
   .hero .hero__credit { left: var(--rand); right: auto; bottom: 1rem; }
-  .hero .pauze { right: 1rem; bottom: .5rem; }
-  .duik .pauze { right: 1rem; bottom: auto; top: 4.25rem; }
+  /* De pauzeknop: alleen het teken. De naam blijft voor schermlezers. */
+  .pauze:not([data-voet-pauze]) { justify-content: center; gap: 0; width: 2.75rem; padding: 0; font-size: 0; background: rgb(4 20 11 / .45); }
+  .hero .pauze { right: 1rem; bottom: .4rem; }
+  .duik .pauze { right: .75rem; bottom: auto; top: 4.1rem; }
   .duik.is-levend .duik__beeld { height: calc(100svh - var(--balk)); }
-  .is-levend .duik__beeld::after { background: linear-gradient(to top, rgb(3 26 16 / .94) 18%, rgb(3 26 16 / .72) 34%, transparent 58%); }
-  .is-levend .duik__tekst { margin-top: calc(var(--balk) - 100svh); }
-  .is-levend .duik__stuk { min-height: calc(100svh - var(--balk)); justify-content: flex-end; padding-bottom: 3.5rem; }
+  .is-levend .duik__beeld::after { background: linear-gradient(to top, rgb(3 26 16 / .94) 10rem, rgb(3 26 16 / .7) 14rem, transparent 19rem); }
+  /* De tekst blijft onderaan staan en wisselt, zodat hij nooit over het tuig schuift */
+  .duik.is-levend { height: calc(4.4 * (100svh - var(--balk))); }
+  .is-levend .duik__tekst { position: sticky; top: 0; display: grid; height: calc(100svh - var(--balk)); margin-top: calc(var(--balk) - 100svh); }
+  .is-levend .duik__stuk { grid-area: 1 / 1; min-height: 0; justify-content: flex-end; padding-bottom: 3.6rem; opacity: 0; transition: opacity .35s; }
+  .is-levend .duik__stuk.is-nu { opacity: 1; transition-delay: .2s; }
+  .is-levend .duik__stuk :is(h2, h3) { max-width: none; font-size: min(1.75rem, 7.2vw); }
+  .is-levend .duik__stuk p { margin-top: .5rem; max-width: none; font-size: 1.0625rem; line-height: 1.45; }
   .duik .scrolltip { bottom: .8rem; font-size: min(1.25rem, 5.2vw); }
   .zee__beeld { height: calc(100svh - var(--balk) - 4rem); max-height: 46rem; }
   .puls__beeld { aspect-ratio: 4 / 5; min-height: 0; max-height: calc(100svh - var(--balk) - 5rem); }
@@ -374,8 +381,13 @@ button.stap__foto:focus-visible { outline: 3px solid var(--romp); outline-offset
   .zee .pauze { right: 1rem; bottom: .75rem; }
   .zee dl { grid-template-columns: 1fr 1fr; }
   .kaart .knop { width: 100%; justify-content: center; }
-  .hero__tekst { padding-bottom: 3.75rem; }
-  .hero::after { background: linear-gradient(to bottom, rgb(4 20 11 / .5), transparent 7rem), linear-gradient(to top, var(--diep) 36%, rgb(7 51 26 / .85) 46%, transparent 64%); }
+  /* De tekst staat onder het schip, niet eroverheen */
+  .hero__tekst { padding-top: 13rem; padding-bottom: 3.6rem; }
+  .hero h1 { max-width: none; font-size: min(2.6rem, 10.6vw); }
+  .hero__naam { margin-bottom: .5rem; font-size: 1.1875rem; }
+  .hero .hero__tekst p { margin-top: .75rem; max-width: none; font-size: 1.0625rem; line-height: 1.4; }
+  .hero__acties { margin-top: 1.1rem; }
+  .hero::after { background: linear-gradient(to bottom, rgb(4 20 11 / .4), transparent 5rem), linear-gradient(to top, var(--diep) 18.5rem, rgb(7 51 26 / .75) 20rem, transparent 23rem); }
   .rond { width: 60px; height: 60px; }
   .vloot { margin-top: 1.5rem; }
 }
@@ -384,9 +396,11 @@ button.stap__foto:focus-visible { outline: 3px solid var(--romp); outline-offset
   .hero__foto { object-position: 56% 0; }
 }
 
-@media (max-width: 719px) and (orientation: portrait) and (max-height: 780px) {
-  .hero__foto { height: 56%; }
-  .hero::after { background: linear-gradient(to bottom, rgb(4 20 11 / .5), transparent 6rem), linear-gradient(to top, var(--diep) 46%, rgb(7 51 26 / .88) 66%, transparent 84%); }
+/* Korte telefoon: de naam staat ook in de zin eronder, dus die ruimte is voor het schip */
+@media (max-width: 719px) and (orientation: portrait) and (max-height: 740px) {
+  .hero__naam { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero__foto { height: calc(100% - 15.25rem); }
+  .hero::after { background: linear-gradient(to bottom, rgb(4 20 11 / .4), transparent 5rem), linear-gradient(to top, var(--diep) 16.25rem, rgb(7 51 26 / .7) 17.5rem, transparent 20rem); }
 }
 
 /* Smal en staand: de kotter blijft bovenaan staan, de stappen schuiven eronder */
