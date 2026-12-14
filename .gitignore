@@ -1,3 +1,12 @@
 node_modules/
 dist/
 .DS_Store
+
+# Hulpmiddelen, horen niet bij de site
+.idea/
+.impeccable/
+.playwright-mcp/
+.taste-skill/
+.claude/skills/
+.claude/agents/
+skills-lock.json

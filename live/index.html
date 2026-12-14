@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>UK158 Willem Jacob – kotter van de familie Van Urk</title>
+  <meta name="description" content="De UK158 Willem Jacob is een kotter uit Urk die op langoustines vist. Bekijk alle schepen sinds 1912, hoe we vissen en wat er met de vangst gebeurt.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:title" content="UK158 Willem Jacob – kotter van de familie Van Urk">
+  <meta property="og:description" content="Al sinds 1912 in de familie. Bekijk de schepen, de visserij en het werk aan boord.">
+  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.jpg">
+  <link rel="icon" type="image/png" href="/img/logo.png">
+  <link rel="preload" as="image" href="/img/uk158-haven-telefoon.webp" media="(max-width: 480px) and (orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="/img/uk158-haven.webp" media="not all and (max-width: 480px) and (orientation: portrait)" fetchpriority="high">
+  <!-- Laadt het script niet (slecht bereik), dan tonen we alle schepen onder elkaar. -->
+  <script>
+    document.documentElement.classList.add('js')
+    var zonder = function () { document.documentElement.classList.remove('js') }
+    addEventListener('error', function (e) { if (e.target.tagName === 'SCRIPT') zonder() }, true)
+    window.wacht = setTimeout(zonder, 8000)
+  </script>
+  <link rel="stylesheet" href="/src/stijl.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="spring" href="#inhoud">Naar de inhoud</a>
+
+  <header class="kop" data-kop>
+    <a class="kop__naam" href="#top">UK158</a>
+    <nav class="kop__menu" aria-label="Hoofdmenu">
+      <a href="#schepen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18l-2.5 5.5h-13zM8 14V9h6v5M11 9V4l5 2.5-5 1"/></svg>Schepen</a>
+      <a href="#vissen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4c0 9 3 16 8 16s8-7 8-16M4 4h16M6 11h12M9 4.5c0 8 1 13 3 15.500M15 4.500c0 8-1 13-3 15.500"/></svg>Vissen</a>
+      <a href="#aan-boord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18l-1.500 11h-15zM3.700 13h16.600M9 8v11M15 8v11"/></svg>Aan boord</a>
+      <a href="#familie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20c0-4 2.500-6 6.500-6s6.500 2 6.500 6M16 5a3 3 0 0 1 0 6M18 14.500c2.300.7 3.500 2.500 3.500 5.500"/></svg>Familie</a>
+    </nav>
+  </header>
+
+  <main id="inhoud">
+    <section class="hero" id="top">
+      <picture><source media="(max-width: 480px) and (orientation: portrait)" srcset="/img/uk158-haven-telefoon.webp" width="720" height="795"><img class="hero__foto" src="/img/uk158-haven.webp" alt="De groene kotter UK158 Willem Jacob vaart met vlaggen en gasten door de haven" width="1200" height="795" fetchpriority="high"></picture>
+      <div class="hero__tekst">
+        <h1>Al sinds 1912 in de familie</h1>
+        <p>De UK158 Willem Jacob is een kotter uit Urk. We vissen het hele jaar op langoustines.</p>
+        <div class="hero__acties">
+          <a class="knop" href="#schepen">Bekijk de schepen</a>
+          <a class="knop knop--licht" href="#vissen">Zo vissen we</a>
+        </div>
+      </div>
+      <p class="hero__credit">Foto: Danny Tax</p>
+      <button type="button" class="pauze" data-pauze aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauze__stop" d="M8 5v14M16 5v14"/><path class="pauze__speel" d="M8 5l11 7-11 7z"/></svg>Stop beweging</button>
+    </section>
+
+    <section class="nu vak" aria-labelledby="nu-titel">
+      <div class="nu__tekst">
+        <h2 id="nu-titel">De UK158 van nu</h2>
+        <p>Met deze Willem Jacob vaart de familie sinds 1993. Urk is de thuishaven, maar meestal ligt de kotter in Lauwersoog. Van daar gaat de vangst met de vrachtwagen naar Urk.</p>
+        <dl>
+          <div><dt>Thuishaven</dt><dd>Urk</dd></div>
+          <div><dt>Ligplaats</dt><dd>Lauwersoog</dd></div>
+          <div><dt>Vangst</dt><dd>Langoustines</dd></div>
+          <div><dt>Vistuig</dt><dd>Quadrig</dd></div>
+        </dl>
+      </div>
+      <div class="nu__foto"><div class="nu__laag"><img src="/img/schip-1993-willem-jacob.webp" alt="De UK158 van boven, varend door wit schuim" width="627" height="418" loading="lazy"></div></div>
+    </section>
+
+    <section class="positie vak" id="positie" aria-labelledby="positie-titel">
+      <div>
+        <h2 id="positie-titel">Waar vaart de UK158?</h2>
+        <p>Schepen zenden hun positie uit. Op de kaart zie je waar de UK158 voor het laatst is gehoord.</p>
+      </div>
+      <div class="kaart" data-kaart>
+        <button type="button" class="knop knop--groen">Toon de kaart</button>
+        <p>De kaart komt van VesselFinder en laadt pas als je hem opent. <a href="https://www.vesselfinder.com/vessels/details/9019420" target="_blank" rel="noopener noreferrer">Bekijk het schip op VesselFinder</a></p>
+      </div>
+    </section>
+
+    <section class="zee" id="zee" aria-labelledby="zee-titel" data-zee>
+      <div class="zee__beeld">
+        <canvas aria-hidden="true"></canvas>
+        <div class="vak zee__kop">
+          <h2 id="zee-titel">Zo is het nu op zee</h2>
+          <p><span data-golven hidden>De golven zijn zo hoog als ze nu echt zijn.</span> Het schip is 24 meter lang.</p>
+        </div>
+        <p class="zee__draai" aria-hidden="true" hidden>Veeg om het schip te draaien</p>
+      <button type="button" class="pauze" data-pauze aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauze__stop" d="M8 5v14M16 5v14"/><path class="pauze__speel" d="M8 5l11 7-11 7z"/></svg>Stop beweging</button>
+      </div>
+      <div class="vak zee__cijfers">
+        <dl>
+          <div><dt>Golfhoogte</dt><dd data-golf>–</dd></div>
+          <div><dt>Wind</dt><dd data-wind>–</dd></div>
+          <div><dt>Zeewater</dt><dd data-water>–</dd></div>
+        </dl>
+        <p><span data-zeetekst role="status">De cijfers worden geladen.</span> Weermodel: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a></p>
+      </div>
+    </section>
+
+    <section class="schepen" id="schepen" aria-labelledby="schepen-titel">
+      <div class="vak">
+        <h2 id="schepen-titel">Van houten botter tot kotter</h2>
+        <p class="inleiding">Zeven schepen sinds 1912. Kies een jaar.</p>
+        <p class="alleen-voorlezen" role="status" data-melding></p>
+        <ol class="vloot" data-vloot aria-label="Schepen per jaar">
+          <li class="schip is-aan">
+            <button type="button" class="schip__jaar" aria-pressed="true" aria-label="1912 – 1947: De jonge Willem">1912</button>
+            <div class="schip__foto"><img src="/img/schip-1912-de-jonge-willem.webp" alt="De houten botter UK158 De jonge Willem in de haven" width="627" height="475" loading="lazy"></div>
+            <div class="schip__tekst"><h3>De jonge Willem</h3><p class="schip__periode">1912 – 1947</p><p>Een houten botter uit 1885 van ongeveer 15 bij 5 meter. Albert van Urk schreef hem in 1912 in als UK158. In 1918 kwam er een Kromhoutmotor van 20 pk in.</p></div>
+          </li>
+          <li class="schip">
+            <button type="button" class="schip__jaar" aria-pressed="false" aria-label="1948 – 1967: De jonge Albert">1948</button>
+            <div class="schip__foto"><img src="/img/schip-1948-de-jonge-albert.webp" alt="De UK158 De jonge Albert op het water" width="627" height="495" loading="lazy"></div>
+            <div class="schip__tekst"><h3>De jonge Albert</h3><p class="schip__periode">1948 – 1967</p><p>In 1947 bestelde Willem van Urk, de zoon van Albert, een nieuw schip. De oude botter ging uit de vaart.</p></div>
+          </li>
+          <li class="schip">
+            <button type="button" class="schip__jaar" aria-pressed="false" aria-label="1966 – 1969: UK76">1966</button>
+            <div class="schip__foto"><img src="/img/schip-1966-uk76.webp" alt="De UK76 op zee" width="627" height="418" loading="lazy"></div>
+            <div class="schip__tekst"><h3>UK76</h3><p class="schip__periode">1966 – 1969</p><p>Een schip onder een ander nummer, van de compagnons J. Kapitein en A. van Urk.</p></div>
+          </li>
+          <li class="schip">
+            <button type="button" class="schip__jaar" aria-pressed="false" aria-label="1969 – 1974: Willem Jacob">1969</button>
+            <div class="schip__foto"><img src="/img/schip-1969-willem-jacob.webp" alt="De UK158 Willem Jacob uit 1969 op zee" width="627" height="626" loading="lazy"></div>
+            <div class="schip__tekst"><h3>Willem Jacob</h3><p class="schip__periode">1969 – 1974</p><p>De eerste UK158 met de naam Willem Jacob, van A. van Urk.</p></div>
+          </li>
+          <li class="schip">
+            <button type="button" class="schip__jaar" aria-pressed="false" aria-label="1974 – 1979: Willem Jacob">1974</button>
+            <div class="schip__foto"><img src="/img/schip-1974-willem-jacob.webp" alt="De UK158 Willem Jacob uit 1974" width="627" height="416" loading="lazy"></div>
+            <div class="schip__tekst"><h3>Willem Jacob</h3><p class="schip__periode">1974 – 1979</p><p>De tweede Willem Jacob van A. van Urk.</p></div>
+          </li>
+          <li class="schip">
+            <button type="button" class="schip__jaar" aria-pressed="false" aria-label="1982 – 1991: Willem Jacob">1982</button>
+            <div class="schip__foto"><img src="/img/schip-1982-willem-jacob.webp" alt="De UK158 Willem Jacob uit 1982 op zee" width="627" height="412" loading="lazy"></div>
+            <div class="schip__tekst"><h3>Willem Jacob</h3><p class="schip__periode">1982 – 1991</p><p>De derde Willem Jacob van A. van Urk.</p></div>
+          </li>
+          <li class="schip">
+            <button type="button" class="schip__jaar" aria-pressed="false" aria-label="1993 – nu: Willem Jacob">1993</button>
+            <div class="schip__foto"><img src="/img/schip-1993-willem-jacob.webp" alt="De huidige groene UK158 van boven, varend door wit schuim" width="627" height="418" loading="lazy"></div>
+            <div class="schip__tekst"><h3>Willem Jacob</h3><p class="schip__periode">1993 – nu</p><p>Het schip van nu, groen met wit. Sinds 2004 vist het met vier netten op langoustines.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="duik" id="vissen" aria-labelledby="vissen-titel" data-duik>
+      <div class="duik__beeld">
+        <img src="/img/duik.webp" alt="Tekening: vier netten naast elkaar op de zeebodem, met kabels naar het schip" width="1600" height="1000" loading="lazy">
+        <canvas aria-hidden="true"></canvas>
+        <button type="button" class="pauze" data-pauze aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauze__stop" d="M8 5v14M16 5v14"/><path class="pauze__speel" d="M8 5l11 7-11 7z"/></svg>Stop beweging</button>
+      </div>
+      <div class="duik__tekst vak">
+        <div class="duik__stuk">
+          <h2 id="vissen-titel">Vier netten tegelijk</h2>
+          <p>Sinds 2004 vissen we met de quadrig. Scroll mee naar de bodem.</p>
+        </div>
+        <div class="duik__stuk">
+          <h3>Langs de kabels omlaag</h3>
+          <p>De kabels lopen van het schip naar de netten. Het schip trekt, de netten volgen.</p>
+        </div>
+        <div class="duik__stuk">
+          <h3>Vier naast elkaar</h3>
+          <p>De vier netten gaan samen over de bodem. Sinds het verbod op pulsvisserij vissen we het hele jaar zo.</p>
+        </div>
+        <div class="duik__stuk">
+          <h3>Langoustines</h3>
+          <p>Daar doen we het voor. Je kent ze misschien als Noorse kreeftjes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="vissen vak" aria-labelledby="vroeger-titel">
+      <h2 id="vroeger-titel">Zo visten we vroeger</h2>
+      <div class="vissen__vroeger">
+        <article>
+          <h3>Boomkor, tot 2010</h3>
+          <p>Aan beide kanten van het schip hing een net aan een stalen boom. Daarmee vingen we vooral tong en schol.</p>
+        </article>
+        <article>
+          <h3>Puls, 2014 tot 2019</h3>
+          <p>Korte stroompulsen lieten de vis van de bodem opschrikken. Het tuig was lichter en kostte minder brandstof. De EU verbood het.</p>
+          <p>Wageningen University &amp; Research rekende uit wat een volledig verbod de Nederlandse pulsvloot zou kosten: 8,7 of 21,5 miljoen euro per jaar, afhankelijk van de vis- en brandstofprijs.</p>
+        </article>
+      </div>
+      <figure class="puls" data-puls>
+        <div class="puls__beeld">
+          <canvas aria-hidden="true"></canvas>
+          <span class="puls__naam" data-naam="-3.6,0.85,0.2" aria-hidden="true" hidden>Pulswing</span>
+          <span class="puls__naam" data-naam="2.5,0.15,-5.6" aria-hidden="true" hidden>Elektroden</span>
+          <span class="puls__naam" data-naam="0,1.05,-11" aria-hidden="true" hidden>Net</span>
+          <button type="button" class="pauze" data-pauze aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauze__stop" d="M8 5v14M16 5v14"/><path class="pauze__speel" d="M8 5l11 7-11 7z"/></svg>Stop beweging</button>
+        </div>
+        <figcaption>Zo werkte de pulswing, vereenvoudigd. Het tuig schuift over de bodem en de elektroden erachter geven korte stroompulsen. De platvis schrikt op en komt in het net.<span class="puls__draai" hidden> Sleep of veeg opzij om het tuig te draaien.</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="boord" id="aan-boord" aria-labelledby="boord-titel">
+      <div class="vak boord__kop">
+        <div>
+          <h2 id="boord-titel">Van dek tot vrachtwagen</h2>
+          <p class="inleiding">Als de netten binnen zijn, begint het echte werk.</p>
+        </div>
+      </div>
+      <div class="reis">
+      <div class="reis__podium">
+      <ol class="rail" tabindex="0" aria-label="Tien stappen van de vangst">
+        <li class="stap">
+          <div class="stap__foto"><img src="/img/vangst-storten.webp" alt="Bak vol langoustines aan dek" width="627" height="470" loading="lazy"></div>
+          <h3><span class="alleen-voorlezen">Stap 1: </span>Storten</h3>
+          <p>De vangst komt uit de netten en gaat in de bak aan dek.</p>
+        </li>
+        <li class="stap">
+          <div class="stap__foto"><img src="/img/vangst-soorten.webp" alt="Langoustines en platvis door elkaar" width="627" height="836" loading="lazy"></div>
+          <h3><span class="alleen-voorlezen">Stap 2: </span>De vangst</h3>
+          <p>Naast langoustines zit er ook schol, tarbot en griet in.</p>
+        </li>
+        <li class="stap">
+          <div class="stap__foto"><img src="/img/sorteren-strippen.webp" alt="Drie bemanningsleden sorteren vis aan een ronde tafel" width="627" height="470" loading="lazy"></div>
+          <h3><span class="alleen-voorlezen">Stap 3: </span>Sorteren en strippen</h3>
+          <p>Het meeste werk. Alles wordt gesorteerd en de ingewanden gaan uit de vis.</p>
+        </li>
+        <li class="stap">
+          <div class="stap__foto"><img src="/img/spoelen.webp" alt="Oranje mand met langoustines onder de kraan" width="627" height="836" loading="lazy"></div>
+          <h3><span class="alleen-voorlezen">Stap 4: </span>Spoelen</h3>
+          <p>De vis en de langoustines worden goed schoongespoeld.</p>
+        </li>
+        <li class="stap">
+          <div class="stap__foto"><img src="/img/lift-visruim.webp" alt="Mand met langoustines bij de lift" width="627" height="470" loading="lazy"></div>
+          <h3><span class="alleen-voorlezen">Stap 5: </span>Naar het visruim</h3>
+          <p>Een lift brengt de manden naar de gekoelde ruimte onderin.</p>
+        </li>
+        <li class="stap">
+          <div class="stap__foto"><img src="/img/dippen-koelen.webp" alt="Bemanningslid zet een mand in een ketel" width="627" height="470" loading="lazy"></div>
+          <h3><span class="alleen-voorlezen">Stap 6: </span>Dippen en koelen</h3>
+          <p>De langoustines worden gedipt en voorgekoeld.</p>
+        </li>
+        <li class="stap">
+          <div class="stap__foto"><img src="/img/wegen.webp" alt="Scherm van de weegschaal met 20,40 kilo" width="627" height="470" loading="lazy"></div>
+          <h3><span class="alleen-voorlezen">Stap 7: </span>Wegen</h3>
+          <p>Daarna gaat alles over de weegschaal.</p>
+        </li>
+        <li class="stap">
+          <div class="stap__foto"><img src="/img/viskisten.webp" alt="Gestapelde oranje en gele viskisten" width="627" height="470" loading="lazy"></div>
+          <h3><span class="alleen-voorlezen">Stap 8: </span>Opslaan</h3>
+          <p>Het meeste gaat in viskisten het ruim in.</p>
+        </li>
+        <li class="stap">
+          <div class="stap__foto"><img src="/img/op-maat.webp" alt="Witte doos met netjes gelegde langoustines" width="627" height="470" loading="lazy"></div>
+          <h3><span class="alleen-voorlezen">Stap 9: </span>Op maat</h3>
+          <p>Wil een klant het anders verpakt? Dat kan ook.</p>
+        </li>
+        <li class="stap">
+          <div class="stap__foto"><img src="/img/transport.webp" alt="Open vrachtwagen met dozen vis" width="627" height="470" loading="lazy"></div>
+          <h3><span class="alleen-voorlezen">Stap 10: </span>Transport</h3>
+          <p>In Lauwersoog staat de vrachtwagen klaar. Die rijdt de vangst naar Urk.</p>
+        </li>
+      </ol>
+      <div class="vak boord__knoppen">
+        <p class="teller"><span data-teller>Stap 1 van 10</span></p>
+        <div class="boord__pijlen">
+          <button type="button" class="rond" data-rail="-1" aria-label="Vorige stap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="rond" data-rail="1" aria-label="Volgende stap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="familie vak" id="familie" aria-labelledby="familie-titel">
+      <img src="/img/nieuwe-generatie.webp" alt="Jim en Tom met een visser op een houten schip, in Urker kleding" width="627" height="420" loading="lazy">
+      <div>
+        <h2 id="familie-titel">Jim en Tom zijn de volgende</h2>
+        <p>Albert begon in 1912. Zijn zoon Willem nam het over, en daarna A. van Urk.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <div class="vak">
+      <p class="voet__nummer" aria-hidden="true"><span>U</span><span>K</span><span>1</span><span>5</span><span>8</span></p>
+      <div class="voet__rij">
+        <p>UK158 Willem Jacob, familie Van Urk, Urk</p>
+        <a href="mailto:tankfokke10@gmail.com" class="maker">Made by Fokke</a>
+        <a href="#top">Terug naar boven</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
