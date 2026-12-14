@@ -1,0 +1,23 @@
+{
+  "intro": "De UK158 heeft in de loop der jaren verschillende vismethodes gebruikt. Hieronder lees je welke, en waarom we zijn overgestapt.",
+  "methodes": [
+    {
+      "naam": "Boomkor",
+      "periode": "tot 2010",
+      "tekst": "Bij de [[boomkor]]visserij sleept de kotter aan beide kanten een net achter zich aan, opengehouden door een stalen boom. Zo vingen we vooral platvis zoals tong en schol.",
+      "afbeelding": { "src": "img/boomkor.svg", "alt": "Een kotter met boomkortuig" }
+    },
+    {
+      "naam": "Pulsvisserij",
+      "periode": "2014 – 2019",
+      "tekst": "Bij [[pulsvisserij]] wordt de vis met korte elektrische pulsen opgeschrikt, waardoor het tuig lichter is en minder brandstof kost. De EU heeft deze methode verboden, wat grote financiële gevolgen had.",
+      "afbeelding": { "src": "img/puls.svg", "alt": "Boomkortuig naast pulstuig" }
+    },
+    {
+      "naam": "Quadrig",
+      "periode": "sinds 2004",
+      "tekst": "[[quadrig]] is de methode om [[langoustines]] te vangen. Zoals de naam al zegt doe je dit met vier netten tegelijk. We vissen er al sinds 2004 mee, en sinds het pulsverbod het hele jaar rond.",
+      "afbeelding": { "src": "img/netten.svg", "alt": "Vier netten van het quadrig-tuig" }
+    }
+  ]
+}

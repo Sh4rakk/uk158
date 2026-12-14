@@ -1,0 +1,166 @@
+  </main>
+
+  <!-- SIDEBAR A: algemene info over de UK158. Desktop links, mobiel onder de content. -->
+  <aside class="donker bg-navy px-6 py-12 text-white sm:px-10 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:px-8" aria-labelledby="info-titel">
+    <div class="lg:sticky lg:top-8">
+      <p class="label">Wie zijn wij</p>
+      <h2 id="info-titel" class="mt-2 text-4xl" x-text="$store.data.site.info.titel"></h2>
+      <p class="mt-4 text-sm leading-relaxed text-white/70" x-html="$store.data.tekst($store.data.site.info.tekst)"></p>
+      <dl class="mt-8 grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-1">
+        <template x-for="feit in $store.data.site.info.feiten" :key="feit.label">
+          <div class="bg-navy py-3 pr-3 last:col-span-2 lg:last:col-span-1 transition-colors hover:bg-staal lg:px-0 lg:hover:px-3 lg:transition-all">
+            <dt class="text-xs uppercase tracking-widest text-white/45" x-text="feit.label"></dt>
+            <dd class="mt-1 font-kop text-2xl font-extrabold uppercase tracking-wide" x-text="feit.waarde"></dd>
+          </div>
+        </template>
+      </dl>
+      <button type="button" class="knop knop--primair mt-8 w-full" @click="$store.dialog.openen('contact')">Stel een vraag <span class="pijl" aria-hidden="true">→</span></button>
+    </div>
+  </aside>
+
+  <!-- SIDEBAR B: reclame-iconen. Alleen op desktop. -->
+  <aside class="hidden bg-staal px-5 py-12 lg:col-start-3 lg:row-span-2 lg:row-start-2 lg:block" aria-label="Advertenties">
+    <p class="mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-white/40">Advertenties</p>
+    <ul class="space-y-3">
+      <template x-for="ad in $store.data.site.reclame" :key="ad.titel">
+        <li>
+          <button type="button" class="group block w-full bg-navy p-4 text-left text-white transition duration-300 hover:-translate-y-1 hover:bg-oranje"
+                  @click="$store.dialog.openen('contact')">
+            <span class="mb-4 grid h-11 w-11 place-items-center bg-oranje text-white transition group-hover:bg-white group-hover:text-oranje">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="$store.data.iconen[ad.icoon]" /></svg>
+            </span>
+            <span class="block font-kop text-xl font-extrabold uppercase leading-none tracking-wide [overflow-wrap:anywhere]" x-text="ad.titel"></span>
+            <span class="mt-2 block text-xs text-white/60 group-hover:text-white/90" x-text="ad.tekst"></span>
+          </button>
+        </li>
+      </template>
+    </ul>
+  </aside>
+
+  <!-- FOOTER: alleen op desktop. -->
+  <footer class="hidden items-center justify-between border-t-4 border-oranje bg-nacht px-10 py-6 text-sm text-white/50 lg:col-span-3 lg:flex">
+    <p>&copy; <span x-text="new Date().getFullYear()"></span> UK158 – familie Van Urk. Alle rechten voorbehouden.</p>
+    <p class="font-kop text-lg font-extrabold uppercase tracking-[0.2em] text-white/30">Urk · Lauwersoog · Noordzee</p>
+  </footer>
+</div>
+
+<!-- ===================== DIALOGS ===================== -->
+
+<!-- Contactformulier -->
+<div class="dialog-achtergrond" x-show="$store.dialog.open === 'contact'" x-cloak x-transition.opacity @keydown.escape.window="$store.dialog.sluiten()">
+  <div class="dialog-paneel max-w-lg" role="dialog" aria-modal="true" aria-labelledby="contact-titel"
+       x-show="$store.dialog.open === 'contact'" x-transition.scale.95 x-trap.noscroll="$store.dialog.open === 'contact'" @click.outside="$store.dialog.sluiten()"
+       x-data="contactFormulier">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h2 id="contact-titel" class="text-4xl">Neem contact op</h2>
+        <p class="mt-2 text-sm text-navy/60">Vragen over de UK158, de vangst of adverteren? Stuur ons een bericht.</p>
+      </div>
+      <button type="button" class="p-1 text-navy/50 hover:bg-mist hover:text-navy" @click="$store.dialog.sluiten()" aria-label="Sluiten">✕</button>
+    </div>
+    <form class="mt-6 space-y-4" @submit.prevent="versturen">
+      <label class="veld-label">Naam
+        <input class="veld" type="text" x-model="naam" required autocomplete="name">
+      </label>
+      <label class="veld-label">E-mailadres
+        <input class="veld" type="email" x-model="email" required autocomplete="email">
+      </label>
+      <label class="veld-label">Onderwerp
+        <select class="veld" x-model="onderwerp">
+          <option>Algemene vraag</option>
+          <option>Vis bestellen</option>
+          <option>Adverteren</option>
+          <option>Geschiedenis van de UK158</option>
+        </select>
+      </label>
+      <label class="veld-label">Bericht
+        <textarea class="veld min-h-28" x-model="bericht" required></textarea>
+      </label>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" class="knop knop--rand" @click="$store.dialog.sluiten()">Annuleren</button>
+        <button type="submit" class="knop knop--primair">Versturen</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Inloggen -->
+<div class="dialog-achtergrond" x-show="$store.dialog.open === 'inloggen'" x-cloak x-transition.opacity @keydown.escape.window="$store.dialog.sluiten()">
+  <div class="dialog-paneel max-w-sm" role="dialog" aria-modal="true" aria-labelledby="inloggen-titel"
+       x-show="$store.dialog.open === 'inloggen'" x-transition.scale.95 x-trap.noscroll="$store.dialog.open === 'inloggen'" @click.outside="$store.dialog.sluiten()"
+       x-data="loginFormulier">
+    <h2 id="inloggen-titel" class="text-4xl">Inloggen</h2>
+    <p class="mt-2 text-sm text-navy/60">Log in om je naam rechtsboven te zien. (Alleen een demo.)</p>
+    <form class="mt-6 space-y-4" @submit.prevent="inloggen">
+      <label class="veld-label">Naam
+        <input class="veld" type="text" x-model="naam" required autocomplete="username">
+      </label>
+      <label class="veld-label">Wachtwoord
+        <input class="veld" type="password" x-model="wachtwoord" required autocomplete="current-password">
+      </label>
+      <button type="button" class="text-sm font-medium text-oranje underline-offset-4 hover:underline" @click="$store.dialog.openen('wachtwoord')">Wachtwoord vergeten?</button>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" class="knop knop--rand" @click="$store.dialog.sluiten()">Annuleren</button>
+        <button type="submit" class="knop knop--primair">Inloggen</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Wachtwoord vergeten -->
+<div class="dialog-achtergrond" x-show="$store.dialog.open === 'wachtwoord'" x-cloak x-transition.opacity @keydown.escape.window="$store.dialog.sluiten()">
+  <div class="dialog-paneel max-w-sm" role="dialog" aria-modal="true" aria-labelledby="wachtwoord-titel"
+       x-show="$store.dialog.open === 'wachtwoord'" x-transition.scale.95 x-trap.noscroll="$store.dialog.open === 'wachtwoord'" @click.outside="$store.dialog.sluiten()"
+       x-data="wachtwoordFormulier">
+    <h2 id="wachtwoord-titel" class="text-4xl">Wachtwoord vergeten</h2>
+    <p class="mt-2 text-sm text-navy/60">Vul je e-mailadres in, dan sturen we je een link.</p>
+    <form class="mt-6 space-y-4" @submit.prevent="versturen">
+      <label class="veld-label">E-mailadres
+        <input class="veld" type="email" x-model="email" required autocomplete="email">
+      </label>
+      <div class="flex justify-between gap-3 pt-2">
+        <button type="button" class="knop knop--rand" @click="$store.dialog.openen('inloggen')">← Terug</button>
+        <button type="submit" class="knop knop--primair">Link versturen</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Popup aan het einde van een pagina -->
+<div class="dialog-achtergrond" x-show="$store.dialog.open === 'meerInfo'" x-cloak x-transition.opacity @keydown.escape.window="$store.dialog.sluiten()">
+  <div class="dialog-paneel max-w-md text-center" role="dialog" aria-modal="true" aria-labelledby="meerinfo-titel"
+       x-show="$store.dialog.open === 'meerInfo'" x-transition.scale.95 x-trap.noscroll="$store.dialog.open === 'meerInfo'" @click.outside="$store.dialog.sluiten()"
+       x-data="{ volgende: volgendePagina() }">
+    <img src="img/logo.svg" alt="" width="56" height="56" class="mx-auto h-14 w-14">
+    <h2 id="meerinfo-titel" class="mt-5 text-4xl">Wil je meer informatie?</h2>
+    <p class="mt-2 text-sm text-navy/70">Je bent aan het einde van deze pagina. Stel je vraag direct aan de bemanning, of lees verder op een andere pagina.</p>
+    <div class="mt-6 flex flex-col gap-3">
+      <button type="button" class="knop knop--primair" @click="$store.dialog.openen('contact')">Ja, ik wil contact opnemen</button>
+      <a class="knop knop--rand" :href="volgende.href">Lees verder: <span x-text="volgende.label"></span> →</a>
+      <button type="button" class="text-sm text-navy/60 hover:text-navy hover:underline" @click="$store.dialog.sluiten()">Nee, bedankt</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox: uitvergrote afbeelding -->
+<div class="dialog-achtergrond cursor-zoom-out bg-nacht/95!" x-show="$store.lightbox.afbeelding" x-cloak x-transition.opacity
+     @click="$store.lightbox.sluiten()" @keydown.escape.window="$store.lightbox.sluiten()" role="dialog" aria-modal="true" aria-label="Uitvergrote afbeelding">
+  <template x-if="$store.lightbox.afbeelding">
+    <figure class="max-w-5xl" x-trap.noscroll="$store.lightbox.afbeelding">
+      <img :src="$store.lightbox.afbeelding.src" :alt="$store.lightbox.afbeelding.alt" class="max-h-[80vh] w-full object-contain shadow-2xl">
+      <figcaption class="mt-3 flex items-center justify-between gap-4 text-white">
+        <span x-text="$store.lightbox.afbeelding.alt"></span>
+        <button type="button" class="knop knop--wit" @click="$store.lightbox.sluiten()">Sluiten ✕</button>
+      </figcaption>
+    </figure>
+  </template>
+</div>
+
+<!-- Snackbar -->
+<div class="snackbar" role="status" aria-live="polite" x-show="$store.snackbar.zichtbaar" x-cloak
+     x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
+     x-transition:leave="transition duration-200 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+  <span class="grid h-8 w-8 shrink-0 place-items-center bg-oranje font-bold text-white">✓</span>
+  <span x-text="$store.snackbar.bericht"></span>
+  <button type="button" class="ml-2 text-sm font-semibold uppercase tracking-wide text-oranje hover:text-white" @click="$store.snackbar.zichtbaar = false">Ok</button>
+</div>

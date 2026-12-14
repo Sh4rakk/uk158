@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEO – de 10 belangrijkste kenmerken toegepast op UK158</title>
+  <meta name="description" content="Mijn onderzoek naar de 10 belangrijkste SEO-kenmerken, en hoe ik ze heb toegepast op de website van de UK158.">
+  <link rel="canonical" href="https://sh4rakk.github.io/uk158/seo.html">
+  <meta name="theme-color" content="#08192a">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+
+  <!-- Open Graph / delen op social media -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="UK158">
+  <meta property="og:title" content="SEO – de 10 belangrijkste kenmerken toegepast op UK158">
+  <meta property="og:description" content="Mijn onderzoek naar de 10 belangrijkste SEO-kenmerken, en hoe ik ze heb toegepast op de website van de UK158.">
+  <meta property="og:url" content="https://sh4rakk.github.io/uk158/seo.html">
+  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body data-pagina="seo" x-data>
+<!-- include:layout-boven.html -->
+    <nav aria-label="Kruimelpad" class="mb-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-navy/40">
+      <a href="index.html" class="hover:text-oranje">Home</a> <span aria-hidden="true" class="h-px w-6 bg-navy/20"></span> <span aria-current="page" class="text-navy">SEO</span>
+    </nav>
+    <div x-data="{ s: $store.data.seo, open: 0 }">
+      <p class="label">05 — Onderzoek</p>
+      <h1 class="mt-2 text-6xl text-navy sm:text-7xl xl:text-8xl">SEO top 10</h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-navy/75" x-html="$store.data.tekst(s.intro)"></p>
+
+      <div class="mt-10 flex items-center gap-6 bg-navy p-6 text-white sm:p-8">
+        <p class="font-kop text-7xl font-extrabold leading-none text-oranje"><span x-text="s.kenmerken.filter(k => k.toegepast).length"></span><span class="text-white/30">/<span x-text="s.kenmerken.length"></span></span></p>
+        <p class="font-kop text-2xl font-extrabold uppercase leading-tight tracking-wide">kenmerken toegepast<br class="hidden sm:block"> op deze website</p>
+      </div>
+
+      <ol class="mt-10 border-t-2 border-navy">
+        <template x-for="(k, i) in s.kenmerken" :key="k.titel">
+          <li class="border-b border-navy/15">
+            <h2>
+              <button type="button" class="group flex w-full items-center gap-5 py-5 text-left transition" @click="open = open === i ? null : i" :aria-expanded="open === i">
+                <span class="w-12 shrink-0 font-kop text-4xl font-extrabold text-oranje" x-text="String(i + 1).padStart(2, '0')"></span>
+                <span class="flex-1 font-kop text-2xl font-extrabold uppercase tracking-wide text-navy transition group-hover:translate-x-1 sm:text-3xl" x-text="k.titel"></span>
+                <span class="hidden px-3 py-1 text-xs font-semibold uppercase tracking-widest sm:inline" :class="k.toegepast ? 'bg-navy text-white' : 'bg-mist text-navy/60'" x-text="k.toegepast ? 'Toegepast' : 'Niet toegepast'"></span>
+                <span class="grid h-9 w-9 shrink-0 place-items-center border-2 border-navy text-xl font-bold text-navy transition group-hover:bg-navy group-hover:text-white" :class="open === i && 'rotate-45 bg-navy text-white'" aria-hidden="true">+</span>
+              </button>
+            </h2>
+            <div x-show="open === i" x-transition.opacity class="pb-6 pl-[4.25rem] pr-4 leading-relaxed">
+              <p class="text-navy/75" x-text="k.uitleg"></p>
+              <p class="mt-4 border-l-4 border-oranje bg-mist p-4" x-show="k.toegepast"><strong class="font-kop text-lg uppercase tracking-wide text-navy">Zo heb ik het toegepast:</strong> <span class="text-navy/80" x-text="k.hoe"></span></p>
+            </div>
+          </li>
+        </template>
+      </ol>
+
+      <h2 class="mt-20 border-b-2 border-navy pb-4 text-5xl text-navy">Wat kan er nog beter?</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <template x-for="(p, i) in s.verbeterpunten" :key="p">
+          <li class="flex gap-4 bg-mist p-5"><span class="font-kop text-2xl font-extrabold text-oranje">→</span><span class="text-navy/80" x-text="p"></span></li>
+        </template>
+      </ul>
+    </div>
+<!-- include:layout-onder.html -->
+</body>
+</html>

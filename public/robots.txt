@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sh4rakk.github.io/uk158/sitemap.xml

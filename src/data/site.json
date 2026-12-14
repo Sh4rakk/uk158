@@ -1,0 +1,28 @@
+{
+  "naam": "UK158",
+  "slogan": "Een Urker kotter met een lange geschiedenis",
+  "menu": [
+    { "id": "home", "label": "Home", "href": "index.html" },
+    { "id": "geschiedenis", "label": "Geschiedenis", "href": "geschiedenis.html" },
+    { "id": "vismethodes", "label": "Vismethodes", "href": "vismethodes.html" },
+    { "id": "verwerking", "label": "Verwerking aan boord", "href": "verwerking.html" },
+    { "id": "seo", "label": "SEO", "href": "seo.html" }
+  ],
+  "info": {
+    "titel": "Over de UK158",
+    "tekst": "De UK158 is een [[kotter]] uit Urk die al sinds 1912 in handen is van de familie Van Urk. Tegenwoordig vist het schip vooral op [[langoustines]] en ligt het meestal in de haven van Lauwersoog.",
+    "feiten": [
+      { "label": "Thuishaven", "waarde": "Urk" },
+      { "label": "Ligplaats", "waarde": "Lauwersoog" },
+      { "label": "In de familie sinds", "waarde": "1912" },
+      { "label": "Huidige vismethode", "waarde": "Quadrig" },
+      { "label": "Generatie", "waarde": "4e (Jim en Tom)" }
+    ]
+  },
+  "reclame": [
+    { "icoon": "vis", "titel": "Verse langoustines", "tekst": "Direct van de kotter, op bestelling." },
+    { "icoon": "anker", "titel": "Scheepsbenodigdheden", "tekst": "Netten, touw en onderhoud." },
+    { "icoon": "kaart", "titel": "Bezoek Urk", "tekst": "Vissersdorp met een rijke historie." },
+    { "icoon": "megafoon", "titel": "Hier adverteren?", "tekst": "Neem contact met ons op." }
+  ]
+}

@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Kleuren en lettertypes, te gebruiken als Tailwind-classes
+   (bijv. bg-navy, text-oranje, font-kop). */
+@theme {
+  --color-nacht: #040b16;
+  --color-navy: #0a1a30;
+  --color-staal: #132a4a;
+  --color-golf: #1f4f86;
+  --color-mist: #eef2f7;
+  --color-oranje: #ff5a1f;
+
+  --font-kop: "Big Shoulders Display Variable", Impact, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  /* Tooltips mogen de pagina niet breder maken op mobiel */
+  html, body { overflow-x: clip; }
+  body { @apply bg-nacht text-navy font-sans antialiased; }
+  h1, h2, h3 { @apply font-kop font-extrabold uppercase leading-[0.95] tracking-wide; }
+}
+
+[x-cloak] { display: none !important; }

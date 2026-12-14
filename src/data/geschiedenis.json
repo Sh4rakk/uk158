@@ -1,0 +1,13 @@
+{
+  "intro": "Van de eerste UK158 is niet zo heel veel bekend. Het was een bestaande houten [[botter]] uit 1885, die in 1912 door Albert van Urk werd ingeschreven in het Visserijregister. De botter was ongeveer 15,00 × 4,85 meter en 35,50 [[brt]]. In 1918 kreeg het schip een 1-cilinder Kromhoutmotor van 20 pk. Voor de oorlog viste men veel op de Nederlandse kust en op de [[zuiderzee]], tijdens de oorlogsjaren ook op het IJsselmeer. In die jaren werd het schip overgeschreven op naam van zoon Willem van Urk. In 1947 bestelde Willem een nieuw schip en werd de botter uit de vaart genomen.",
+  "tijdlijn": [
+    { "schip": "UK158 De jonge Willem", "periode": "1912 – 1947", "eigenaar": "Albert van Urk", "afbeelding": { "src": "img/botter.svg", "alt": "De botter UK158 De jonge Willem" } },
+    { "schip": "UK158 De jonge Albert", "periode": "1948 – 1967", "eigenaar": "Willem van Urk", "afbeelding": { "src": "img/kotter-1948.svg", "alt": "De UK158 De jonge Albert" } },
+    { "schip": "Compagnons UK76", "periode": "1966 – 1969", "eigenaar": "J. Kapitein en A. van Urk", "afbeelding": { "src": "img/kotter-1966.svg", "alt": "De UK76 van de compagnons" } },
+    { "schip": "UK158 Willem Jacob", "periode": "1969 – 1974", "eigenaar": "A. van Urk", "afbeelding": { "src": "img/kotter-1969.svg", "alt": "De UK158 Willem Jacob uit 1969" } },
+    { "schip": "UK158 Willem Jacob", "periode": "1974 – 1979", "eigenaar": "A. van Urk", "afbeelding": { "src": "img/kotter-1974.svg", "alt": "De UK158 Willem Jacob uit 1974" } },
+    { "schip": "UK158 Willem Jacob", "periode": "1982 – 1991", "eigenaar": "A. van Urk", "afbeelding": { "src": "img/kotter-1982.svg", "alt": "De UK158 Willem Jacob uit 1982" } },
+    { "schip": "UK158 Willem Jacob", "periode": "1993 – nu", "eigenaar": "A. van Urk", "afbeelding": { "src": "img/kotter.svg", "alt": "De huidige UK158 Willem Jacob" } },
+    { "schip": "Nieuwe generatie", "periode": "De toekomst", "eigenaar": "Jim en Tom", "afbeelding": { "src": "img/generatie.svg", "alt": "De nieuwe generatie: Jim en Tom" } }
+  ]
+}

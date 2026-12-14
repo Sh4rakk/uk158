@@ -1,0 +1,21 @@
+{
+  "intro": "Voor dit keuzedeel heb ik onderzocht welke onderdelen het belangrijkst zijn om goed gevonden te worden in Google. Hieronder staat mijn top 10. Bij elk punt staat of ik het op deze site heb toegepast, en hoe.",
+  "kenmerken": [
+    { "titel": "Unieke title per pagina", "uitleg": "De <title> is het blauwe kopje in Google. Elke pagina hoort een eigen, beschrijvende titel van ongeveer 50–60 tekens te hebben.", "toegepast": true, "hoe": "Elke pagina heeft een eigen title, bijv. ‘Vismethodes van de UK158 – Boomkor, Puls en Quadrig’." },
+    { "titel": "Meta description", "uitleg": "De korte samenvatting onder de titel in de zoekresultaten. Een goede description zorgt dat meer mensen doorklikken.", "toegepast": true, "hoe": "Elke pagina heeft een eigen meta description van ongeveer 150 tekens." },
+    { "titel": "Semantische HTML en koppen", "uitleg": "Gebruik van header, nav, main, aside en footer en een logische volgorde van koppen (één h1, daarna h2, h3). Zo snapt een zoekmachine de opbouw van de pagina.", "toegepast": true, "hoe": "Alle pagina’s hebben precies één h1 en zijn opgebouwd met semantische elementen." },
+    { "titel": "Mobielvriendelijk (responsive)", "uitleg": "Google kijkt eerst naar de mobiele versie van een site (mobile-first indexing). Een site die slecht werkt op mobiel komt lager te staan.", "toegepast": true, "hoe": "De layout past zich aan: op mobiel staat het menu bovenaan (ingeklapt) en de info onder de content." },
+    { "titel": "Alt-teksten bij afbeeldingen", "uitleg": "Zoekmachines kunnen geen plaatjes zien. Een alt-tekst beschrijft de afbeelding en helpt ook mensen met een schermlezer.", "toegepast": true, "hoe": "Alle afbeeldingen krijgen een beschrijvende alt-tekst uit de JSON-data." },
+    { "titel": "Laadsnelheid", "uitleg": "Snelle pagina’s scoren beter (Core Web Vitals). Kleine bestanden, lazy loading en zo min mogelijk externe bestanden helpen.", "toegepast": true, "hoe": "Vite minificeert CSS en JS, afbeeldingen laden ‘lazy’ en de lettertypes worden lokaal meegeleverd." },
+    { "titel": "Sitemap.xml en robots.txt", "uitleg": "Een sitemap vertelt Google welke pagina’s er zijn; robots.txt vertelt wat er wel en niet geïndexeerd mag worden.", "toegepast": true, "hoe": "Beide bestanden staan in de hoofdmap van de site." },
+    { "titel": "Gestructureerde data (Schema.org)", "uitleg": "Met JSON-LD vertel je Google precies waar de pagina over gaat. Dat kan zorgen voor uitgebreidere zoekresultaten.", "toegepast": true, "hoe": "De homepage bevat JSON-LD die de UK158 beschrijft." },
+    { "titel": "Open Graph / social tags", "uitleg": "Bepalen hoe een link eruitziet als hij gedeeld wordt op WhatsApp, Facebook of LinkedIn. Meer delen betekent meer bezoekers en links.", "toegepast": true, "hoe": "Elke pagina heeft og:title, og:description en og:image." },
+    { "titel": "Goede inhoud en interne links", "uitleg": "Unieke, nuttige tekst met de woorden waar mensen op zoeken (zoals ‘Urker kotter’), en pagina’s die naar elkaar linken.", "toegepast": true, "hoe": "Elke informatieve pagina linkt door naar de volgende pagina en de homepage linkt naar alle onderdelen." }
+  ],
+  "verbeterpunten": [
+    "Echte foto’s comprimeren en als WebP aanbieden.",
+    "De site aanmelden bij Google Search Console.",
+    "Backlinks verzamelen, bijvoorbeeld van Urker websites en visserijorganisaties.",
+    "Regelmatig nieuwsberichten plaatsen, zodat de site actueel blijft."
+  ]
+}

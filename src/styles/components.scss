@@ -1,0 +1,353 @@
+@use "sass:color";
+@use "sass:list";
+
+// Eigen componenten in SASS: variabelen, mixins, nesting en een @each-loop.
+$nacht: #040b16;
+$navy: #0a1a30;
+$staal: #132a4a;
+$mist: #eef2f7;
+$oranje: #ff5a1f;
+$kop: "Big Shoulders Display Variable", Impact, sans-serif;
+$snel: 200ms cubic-bezier(.2, .8, .2, 1);
+
+@mixin focus-ring {
+  outline: 3px solid $oranje;
+  outline-offset: 3px;
+}
+
+@mixin hoofdletters($maat: 0.8rem) {
+  font-family: $kop;
+  font-weight: 800;
+  font-size: $maat;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+// ---- Scroll-animaties (x-intersect zet .zichtbaar) ------------------------
+.onthul {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .8, .2, 1);
+
+  &.zichtbaar {
+    opacity: 1;
+    transform: none;
+  }
+
+  // Vertraging per kind, gegenereerd met een loop
+  @for $i from 1 through 6 {
+    &.vertraging-#{$i} { transition-delay: #{$i * 80}ms; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+// ---- Header met grote foto --------------------------------------------------
+.header-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: $nacht url("/img/hero.svg") center 65% / cover no-repeat;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, rgba($nacht, 0.95), rgba($nacht, 0.1) 55%, rgba($nacht, 0.55)),
+      linear-gradient(to right, rgba($nacht, 0.7), transparent 60%);
+  }
+
+  &__woordmerk {
+    font-family: $kop;
+    font-weight: 900;
+    line-height: 0.8;
+    letter-spacing: 0.02em;
+    color: white;
+    font-size: clamp(5rem, 11vw, 11rem);
+
+    span { color: $oranje; }
+  }
+}
+
+// ---- Begrippen met mouseover-uitleg ---------------------------------------
+.begrip {
+  position: relative;
+  font-weight: 700;
+  color: inherit;
+  background: linear-gradient($oranje, $oranje) 0 100% / 100% 2px no-repeat;
+  cursor: help;
+  transition: background-size $snel, color $snel;
+
+  &::after {
+    content: attr(data-uitleg);
+    position: absolute;
+    z-index: 30;
+    left: 50%;
+    bottom: calc(100% + 12px);
+    width: max-content;
+    max-width: 17rem;
+    padding: 0.75rem 0.9rem;
+    border-left: 3px solid $oranje;
+    background: $nacht;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.45;
+    text-transform: none;
+    letter-spacing: normal;
+    box-shadow: 0 18px 40px -12px rgba($nacht, 0.7);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 6px);
+    transition: opacity $snel, transform $snel;
+  }
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    color: $nacht;
+    background-size: 100% 100%;
+    background-color: transparent;
+    background-image: linear-gradient(rgba($oranje, 0.25), rgba($oranje, 0.25));
+
+    &::after {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+}
+
+// In donkere vlakken (sidebar) de tooltip-tekst wit houden
+.donker .begrip:hover,
+.donker .begrip:focus-visible { color: white; }
+
+// ---- Knoppen ----------------------------------------------------------------
+.knop {
+  @include hoofdletters(1rem);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem 0.8rem;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  transition: color $snel, border-color $snel, transform $snel;
+
+  // Vulling die van links naar rechts inschuift bij hover
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  &:hover::before { transform: scaleX(1); }
+  &:active { transform: scale(0.97); }
+  &:focus-visible { @include focus-ring; }
+
+  .pijl { transition: transform $snel; }
+  &:hover .pijl { transform: translateX(4px); }
+
+  $varianten: (
+    "primair": ($oranje, white, $nacht, white),
+    "wit": (white, $nacht, $oranje, white),
+    "rand": (transparent, $navy, $navy, white),
+    "rand-licht": (transparent, white, white, $nacht),
+  );
+
+  @each $naam, $k in $varianten {
+    &--#{$naam} {
+      background: list.nth($k, 1);
+      color: list.nth($k, 2);
+      @if list.nth($k, 1) == transparent {
+        box-shadow: inset 0 0 0 2px rgba(list.nth($k, 2), 0.35);
+      }
+      &::before { background: list.nth($k, 3); }
+      &:hover { color: list.nth($k, 4); }
+    }
+  }
+}
+
+.link-pijl {
+  @include hoofdletters(1rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: $navy;
+
+  .pijl { transition: transform $snel; }
+  &:hover { color: $oranje; .pijl { transform: translateX(5px); } }
+}
+
+.label {
+  @include hoofdletters(0.85rem);
+  color: $oranje;
+}
+
+// ---- Klikbare afbeeldingen ----------------------------------------------
+.zoom {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: $navy;
+
+  img { transition: transform 700ms cubic-bezier(.2, .8, .2, 1), filter 400ms; }
+
+  &::after {
+    @include hoofdletters(0.8rem);
+    content: "+ Vergroot";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 0.5rem 0.8rem;
+    background: $oranje;
+    color: white;
+    transform: translateY(100%);
+    transition: transform $snel;
+  }
+
+  &:hover,
+  &:focus-visible {
+    img { transform: scale(1.06); filter: saturate(1.15); }
+    &::after { transform: none; }
+  }
+  &:focus-visible { @include focus-ring; }
+}
+
+// ---- Menu -------------------------------------------------------------------
+.menu-link {
+  @include hoofdletters(1.15rem);
+  position: relative;
+  color: rgba(white, 0.7);
+  transition: color $snel, background-color $snel;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: $oranje;
+    transform: scaleX(0);
+    transition: transform 300ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  &:hover { color: white; &::after { transform: scaleX(0.35); } }
+
+  &[aria-current="page"] {
+    color: white;
+    background: rgba(white, 0.06);
+    &::after { transform: scaleX(1); }
+  }
+}
+
+// ---- Tijdlijn (geschiedenis) --------------------------------------------
+.tijdlijn {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0.55rem;
+    width: 2px;
+    background: linear-gradient(to bottom, $oranje, rgba($navy, 0.15));
+  }
+
+  &__punt {
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    background: white;
+    border: 4px solid $oranje;
+    transform: rotate(45deg);
+  }
+}
+
+// ---- Snackbar ---------------------------------------------------------------
+.snackbar {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 1rem 1.2rem;
+  border-left: 4px solid $oranje;
+  background: $nacht;
+  color: white;
+  box-shadow: 0 24px 50px -15px rgba($nacht, 0.8);
+  transform: translateX(-50%);
+}
+
+// ---- Dialogs ----------------------------------------------------------------
+.dialog-achtergrond {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba($nacht, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+.dialog-paneel {
+  width: 100%;
+  border-top: 6px solid $oranje;
+  background: white;
+  padding: 2rem;
+  box-shadow: 0 40px 80px -20px rgba($nacht, 0.9);
+}
+
+.veld-label {
+  @include hoofdletters(0.85rem);
+  display: block;
+  color: $navy;
+}
+
+.veld {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  border: 0;
+  border-bottom: 2px solid rgba($navy, 0.2);
+  background: $mist;
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: border-color $snel, background-color $snel;
+
+  &:focus {
+    outline: none;
+    border-color: $oranje;
+    background: color.adjust($mist, $lightness: 2%);
+  }
+
+  &:user-invalid { border-color: #d6283c; }
+}
+
+// Header is op de homepage hoger dan op de andere pagina's
+.header-hero { min-height: 24rem; }
+[data-pagina="home"] .header-hero { min-height: 82vh; }

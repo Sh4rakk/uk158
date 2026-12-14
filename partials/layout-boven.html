@@ -1,0 +1,74 @@
+<a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2">Naar de inhoud</a>
+
+<div class="min-h-screen lg:grid lg:grid-cols-[18rem_minmax(0,1fr)_13rem] lg:grid-rows-[auto_auto_1fr_auto]">
+
+  <!-- HEADER: alleen op desktop. Grote foto, logo links, rechts de naam van de ingelogde gebruiker. -->
+  <header class="header-hero hidden flex-col justify-between text-white lg:col-span-3 lg:flex">
+    <div class="flex items-center justify-between px-10 py-6">
+      <a href="index.html" class="group flex items-center gap-3" aria-label="UK158 – naar de homepage">
+        <img src="img/logo.svg" alt="" width="44" height="44" class="h-11 w-11 transition-transform duration-500 group-hover:rotate-[-10deg]">
+        <span class="font-kop text-2xl font-extrabold uppercase tracking-[0.2em]">UK158</span>
+      </a>
+
+      <div class="flex items-center gap-4">
+        <button type="button" class="knop knop--rand-licht" @click="$store.dialog.openen('contact')">Contact</button>
+
+        <template x-if="$store.gebruiker.naam">
+          <div class="flex items-center gap-3 border-l border-white/20 pl-4">
+            <span class="grid h-11 w-11 place-items-center bg-oranje font-kop text-2xl font-extrabold uppercase" x-text="$store.gebruiker.naam.charAt(0)"></span>
+            <span class="leading-tight">
+              <span class="block text-xs uppercase tracking-widest text-white/50">Ingelogd als</span>
+              <span class="block font-semibold" x-text="$store.gebruiker.naam"></span>
+            </span>
+            <button type="button" class="ml-1 text-xs uppercase tracking-widest text-white/50 hover:text-oranje" @click="$store.gebruiker.uitloggen(); $store.snackbar.toon('Je bent uitgelogd.')">Uitloggen</button>
+          </div>
+        </template>
+        <template x-if="!$store.gebruiker.naam">
+          <button type="button" class="knop knop--primair" @click="$store.dialog.openen('inloggen')">Inloggen</button>
+        </template>
+      </div>
+    </div>
+
+    <div class="flex items-end justify-between gap-10 px-10 pb-10">
+      <div>
+        <p class="label mb-4">Urker kotter · sinds 1912</p>
+        <p class="header-hero__woordmerk" aria-hidden="true">UK<span>158</span></p>
+      </div>
+      <p class="mb-3 max-w-xs border-l-2 border-oranje pl-4 text-sm leading-relaxed text-white/75" x-text="$store.data.site.slogan"></p>
+    </div>
+  </header>
+
+  <!-- MENU: desktop uitgevuld over de breedte, mobiel bovenaan en ingeklapt. -->
+  <nav class="sticky top-0 z-40 bg-navy text-white shadow-xl shadow-nacht/30 lg:col-start-2 lg:row-start-2" x-data="{ open: false }" aria-label="Hoofdmenu">
+    <div class="flex items-center justify-between px-5 py-3 lg:hidden">
+      <a href="index.html" class="flex items-center gap-2 font-kop text-2xl font-extrabold uppercase tracking-[0.15em]">
+        <img src="img/logo.svg" alt="" width="34" height="34" class="h-8 w-8"> UK158
+      </a>
+      <button type="button" class="grid h-11 w-11 place-items-center bg-white/5 hover:bg-oranje" @click="open = !open" :aria-expanded="open" aria-controls="menu-lijst">
+        <span class="sr-only">Menu openen of sluiten</span>
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+          <path x-show="!open" d="M4 7h16M4 12h16M4 17h10" />
+          <path x-show="open" x-cloak d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <ul id="menu-lijst" class="flex-col pb-4 lg:flex lg:flex-row lg:pb-0" :class="open ? 'flex' : 'hidden'">
+      <template x-for="(item, i) in $store.data.site.menu" :key="item.id">
+        <li class="border-t border-white/5 lg:flex-1 lg:border-t-0 lg:border-r lg:last:border-r-0">
+          <a :href="item.href" class="menu-link flex items-baseline gap-3 whitespace-nowrap px-5 py-4 lg:justify-center lg:px-3 lg:py-5"
+             :aria-current="item.id === $store.data.pagina ? 'page' : null">
+            <span class="text-xs text-oranje" x-text="'0' + (i + 1)"></span><span x-text="item.label"></span>
+          </a>
+        </li>
+      </template>
+      <li class="mt-2 flex flex-wrap items-center gap-3 border-t border-white/10 px-5 pt-5 lg:hidden">
+        <button type="button" class="knop knop--primair" @click="open = false; $store.dialog.openen('contact')">Contact</button>
+        <button type="button" class="knop knop--rand-licht" x-show="!$store.gebruiker.naam" @click="open = false; $store.dialog.openen('inloggen')">Inloggen</button>
+        <span class="text-sm text-white/60" x-show="$store.gebruiker.naam" x-cloak>Ingelogd als <strong class="text-white" x-text="$store.gebruiker.naam"></strong></span>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- CONTENT -->
+  <main id="inhoud" class="min-w-0 bg-white px-5 py-10 sm:px-10 lg:col-start-2 lg:row-start-3 lg:px-14 lg:py-14">
