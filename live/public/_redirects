@@ -1,0 +1,7 @@
+# Oude pagina's van uk158.nl, zodat links en zoekresultaten blijven werken (Netlify)
+/page1       /#schepen    301
+/page1.html  /#schepen    301
+/page2       /#vissen     301
+/page2.html  /#vissen     301
+/page3       /#aan-boord  301
+/page3.html  /#aan-boord  301

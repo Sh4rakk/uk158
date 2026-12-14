@@ -1,7 +1,10 @@
-// De pulswing in 3D, vereenvoudigd. Het tuig schuift over de bodem; de elektroden
-// erachter geven korte stroompulsen. De platvis ervoor schrikt op en komt in het net.
+// De pulswing en de boomkor in 3D, vereenvoudigd. Het tuig schuift over de bodem. Bij de
+// pulswing geven elektroden korte stroompulsen; bij de boomkor slepen er wekkerkettingen.
+// De platvis schrikt op en komt in het net. Beide delen alles behalve het tuig zelf:
+// in de shaders is KOR 1 bij de boomkor en 0 bij de pulswing.
 // Eén eenheid is ongeveer een meter. Het tuig staat stil, de bodem schuift eronderdoor.
 import { programmas, adem, lus, camera, rooster, scherpte } from './gl.js'
+import { bouwer } from './tuig.js'
 
 const VAART = 1.4 // meter per seconde over de bodem
 const BREED = 6.1 // halve breedte van de wing
@@ -10,10 +13,16 @@ const VAN = -1.0 // begin van de elektroden op de bodem
 const TOT = -7.6 // einde
 const TEL = 1.4 // seconden tussen twee pulsen: ruim onder drie flitsen per seconde
 const VISSEN = 90
+const KETTINGEN = [1.3, 2.5, 3.7, 4.9] // hoe ver elke wekkerketting naar achteren hangt
+const PEES = 6 // en de onderkant van het net
 
 const GEDEELD = `
   uniform mat4 kijk; uniform vec3 oog; uniform float t;
   const float VAART = ${VAART.toFixed(2)}, BREED = ${BREED.toFixed(2)}, VAN = ${VAN.toFixed(2)}, TOT = ${TOT.toFixed(2)};
+  // Waar een ketting of de onderpees ligt: een boog tussen de twee sloffen, 'diep' meter naar achteren
+  float boog(float x, float diep) { float a = clamp(x / BREED, -1., 1.); return -.35 - diep * (1. - a * a); }
+  // Hier schrikt de vis op
+  float schrik(float x) { return KOR == 1 ? boog(x, ${KETTINGEN[0].toFixed(2)}) : VAN; }
   float hak(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float ruis(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
     return mix(mix(hak(i), hak(i + vec2(1, 0)), f.x), mix(hak(i + vec2(0, 1)), hak(i + 1.), f.x), f.y); }
@@ -30,7 +39,7 @@ const GEDEELD = `
   float wijd(float v) { return mix(BREED - .1, .5, pow(smoothstep(.4, 1., v), .55)); }
   float vlek(vec2 p) { float a = ruis(p + t * .35), b = ruis(p * 1.3 - t * .28 + 5.); return pow(1. - abs(a - b), 9.); }
   // Sterkte van de puls: snel aan, langzaam uit. Eén keer per ${TEL} seconde.
-  float puls() { float f = fract(t / ${TEL.toFixed(2)}); return smoothstep(0., .05, f) * exp(-f * 6.5); }
+  float puls() { if (KOR == 1) return 0.; float f = fract(t / ${TEL.toFixed(2)}); return smoothstep(0., .05, f) * exp(-f * 6.5); }
   // Hoe dicht een plek bij een elektrode ligt (0 ver, 1 erop)
   float veld(vec3 p) {
     float binnen = step(abs(p.x), BREED - .1) * smoothstep(VAN + .6, VAN - .2, p.z) * smoothstep(TOT - .6, TOT + .2, p.z);
@@ -59,8 +68,13 @@ const BODEM = [GEDEELD + `
     vec3 k = mix(vec3(.25, .31, .21), vec3(.50, .52, .35), wolk(b * .2) * .7 + rib * .25);
     k *= .82 + .3 * ruis(b * 8.);
     // Waar het tuig net langs is gegaan: een lichte streep van de sloffen
-    float spoor = 0.; for (int i = -1; i < 2; i++) spoor = max(spoor, smoothstep(.45, .1, abs(plek.x - float(i) * BREED)) * step(plek.z, -.6));
+    float spoor = 0.; for (int i = -1; i < 2; i++) if (KOR == 1 ? i != 0 : i == 0) spoor = max(spoor, smoothstep(.45, .1, abs(plek.x - float(i) * BREED)) * step(plek.z, KOR == 1 ? -.6 : 2.2));
     k *= 1. - .22 * spoor;
+    // De kettingen woelen de bodem over de hele breedte los
+    if (KOR == 1) {
+      float los = smoothstep(BREED, BREED - .3, abs(plek.x)) * smoothstep(.1, -.4, plek.z - boog(plek.x, ${KETTINGEN[0].toFixed(2)}));
+      k = mix(k, vec3(.36, .37, .26) * (.6 + .7 * ruis(vec2(b.x * 5., b.y * .7))), los * .6);
+    }
     k *= .62 + .38 * n.y;
     k += vec3(.28, .40, .26) * (vlek(plek.xz * .6) * .6 + vlek(plek.xz * 1.2 + 9.) * .4) * .4;
     // Schaduw onder de wing en het net
@@ -101,13 +115,14 @@ const VIS = [GEDEELD + `
     float maat = .75 + .5 * r.z;
     float binnen = step(abs(x0), BREED - .35);
     // Opschrikken zodra de elektroden erboven komen
-    float op = binnen * smoothstep(VAN + .2, VAN - 1.6, z);
-    float net = binnen * smoothstep(VAN, -15., z);
+    float van = schrik(x0);
+    float op = binnen * smoothstep(van + .2, van - 1.6, z);
+    float net = binnen * smoothstep(van, -15., z);
     float hw = wijd(clamp((-.45 - z) / 15.5, 0., 1.));
-    float x = mix(x0, x0 / BREED * hw * .8, smoothstep(VAN, VAN - 4., z) * binnen);
+    float x = mix(x0, x0 / BREED * hw * .8, smoothstep(van, van - 4., z) * binnen);
     float y = .05 + op * (.18 + .45 * r.w + .12 * sin(t * 3. + i)) * (1. - .55 * net);
     float draai = mix(r2.x * 6.283, 3.1416 + (r2.y - .5) * .6, smoothstep(0., .5, op));
-    float rol = op * sin(t * 13. + i * 2.) * .5 * exp(-max(0., VAN - .8 - z) * .45);
+    float rol = op * sin(t * 13. + i * 2.) * .5 * exp(-max(0., van - .8 - z) * .45);
     float kantel = op * (.25 + .15 * sin(t * 2. + i));
     vec3 v = vec3(c.x * .24, 0, c.y * .34) * maat;
     v.y = v.x * sin(rol); v.x *= cos(rol);
@@ -148,12 +163,14 @@ const NET = [GEDEELD + `
   float maas(vec2 g) { vec2 f = fwidth(g), l = abs(fract(g) - .5);
     vec2 s = smoothstep(vec2(.5) - .05 - f * 1.1, vec2(.5) - .02, l); return mix(max(s.x, s.y), .2, smoothstep(.3, .75, max(f.x, f.y))); }
   void main() {
+    // Bij de boomkor begint de onderkant van het net pas bij de pees
+    if (KOR == 1 && plek.z > boog(plek.x, ${PEES.toFixed(2)}) && plek.y < .5) discard;
     float a = maas(vec2(w.x * 44., w.y * 30.));
     vec3 k = mix(vec3(.45, .74, .55), vec3(.80, .94, .80), vlek(plek.xz * .5) * .8) * .95;
     // De kuil achteraan zit vol
     float vol = smoothstep(.86, .93, w.y);
     k = mix(k, vec3(.40, .33, .22) * (.7 + .5 * ruis(w * vec2(30., 60.))), vol);
-    kleur = vec4(mist(k, plek), max(a * .55, .03 + vol * .9));
+    kleur = vec4(mist(k, plek), max(a * (KOR == 1 ? mix(.32, .55, smoothstep(.3, .5, w.y)) : .55), .03 + vol * .9));
   }`]
 
 // Gloed op de geleiders en zwevende deeltjes
@@ -161,7 +178,15 @@ const STIP = [GEDEELD + `
   uniform int soort; uniform float hoog; out float alfa; out vec3 plek;
   void main() {
     float i = float(gl_VertexID); float m;
-    if (soort == 0) {
+    if (soort == 2) {
+      // Opgewerveld zand achter de kettingen: kort, laag en steeds op een andere plek
+      uvec4 z = uvec4(gl_VertexID, gl_VertexID + 7919, gl_VertexID + 15401, gl_VertexID + 27011) * 2654435761u; z ^= z >> 15; z *= 2246822519u; z ^= z >> 13; vec4 r = vec4(z >> 8) / 16777216.;
+      float f = fract(t * .28 + r.w), x = (r.x * 2. - 1.) * BREED;
+      float rand = step(.72, r.y); // een deel komt van de sloffen
+      x = mix(x, sign(x) * BREED, rand);
+      plek = vec3(x + (r.z - .5) * f, .12 + f * (.35 + .5 * r.z), mix(boog(x, 1.3 + 3.6 * fract(r.z * 7.)), -.5, rand) - f * 3.6);
+      alfa = smoothstep(0., .15, f) * (1. - f) * .5; m = .7 + 1.5 * f;
+    } else if (soort == 0) {
       float lijn = float(gl_VertexID % ${LIJNEN}), stuk = float(gl_VertexID / ${LIJNEN});
       plek = vec3(lijn - ${((LIJNEN - 1) / 2).toFixed(1)}, .1, VAN - .25 - stuk * 1.15);
       alfa = puls(); m = .55;
@@ -178,55 +203,73 @@ const STIP = [GEDEELD + `
   uniform int soort; in float alfa; in vec3 plek; out vec4 kleur;
   void main() { vec2 c = gl_PointCoord * 2. - 1.; float d = dot(c, c); if (d > 1.) discard;
     if (soort == 0) kleur = vec4(vec3(.45, .9, 1.) * alfa * pow(1. - d, 2.5) * .55, 0.);
+    else if (soort == 2) { float a = alfa * pow(1. - d, 1.5); kleur = vec4(mist(vec3(.42, .44, .31), plek) * a, a); }
     else kleur = vec4(mist(vec3(.75, .92, .80), plek) * alfa * (1. - d), 0.); }`]
 
 // ---- Het tuig als driehoeken: p, n, kleur, soort --------------------------------
-function bouwTuig() {
-  const uit = []
-  const zet = (p, n, k, s) => uit.push(p[0], p[1], p[2], n[0], n[1], n[2], k[0], k[1], k[2], s)
-  const vier = (a, b, c, d, n, k, s) => { for (const p of [a, b, c, a, c, d]) zet(p, n, k, s) }
-  const blok = (x0, x1, y0, y1, z0, z1, k, s = 0) => {
-    const P = (x, y, z) => [x ? x1 : x0, y ? y1 : y0, z ? z1 : z0]
-    vier(P(0, 0, 0), P(0, 0, 1), P(0, 1, 1), P(0, 1, 0), [-1, 0, 0], k, s)
-    vier(P(1, 0, 0), P(1, 1, 0), P(1, 1, 1), P(1, 0, 1), [1, 0, 0], k, s)
-    vier(P(0, 0, 0), P(1, 0, 0), P(1, 0, 1), P(0, 0, 1), [0, -1, 0], k, s)
-    vier(P(0, 1, 0), P(0, 1, 1), P(1, 1, 1), P(1, 1, 0), [0, 1, 0], k, s)
-    vier(P(0, 0, 0), P(0, 1, 0), P(1, 1, 0), P(1, 0, 0), [0, 0, -1], k, s)
-    vier(P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1), [0, 0, 1], k, s)
-  }
-  const buis = (a, b, r, k, s = 3, n = 8) => {
-    const as = b.map((v, i) => v - a[i])
-    const l = Math.hypot(...as)
-    const e = as.map((v) => v / l)
-    const h = Math.abs(e[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]
-    const u = [h[1] * e[2] - h[2] * e[1], h[2] * e[0] - h[0] * e[2], h[0] * e[1] - h[1] * e[0]]
-    const ul = Math.hypot(...u)
-    u.forEach((v, i) => (u[i] = v / ul))
-    const w = [e[1] * u[2] - e[2] * u[1], e[2] * u[0] - e[0] * u[2], e[0] * u[1] - e[1] * u[0]]
-    const R = (i) => u.map((v, j) => v * Math.cos((i / n) * Math.PI * 2) + w[j] * Math.sin((i / n) * Math.PI * 2))
-    const P = (c, d) => c.map((v, j) => v + d[j] * r)
-    for (let i = 0; i < n; i++) {
-      const [f, g] = [R(i), R(i + 1)]
-      for (const [p, m] of [[P(a, f), f], [P(b, f), f], [P(b, g), g], [P(a, f), f], [P(b, g), g], [P(a, g), g]]) zet(p, m, k, s)
-    }
-  }
+function bouwTuig(kor) {
+  const { uit, blok, buis, plaat } = bouwer()
   const GEEL = [0.86, 0.5, 0.12]
   const STAAL = [0.42, 0.45, 0.45]
   const KOPER = [0.78, 0.5, 0.28]
   const ZWART = [0.06, 0.07, 0.07]
 
-  // De wing: een vleugel over de volle breedte, met een ronde voorkant
-  blok(-BREED, BREED, 0.52, 0.68, -0.45, 0.32, GEEL)
-  buis([-BREED, 0.6, 0.32], [BREED, 0.6, 0.32], 0.1, GEEL, 0, 10)
-  blok(-BREED, BREED, 0.56, 0.64, -0.62, -0.45, GEEL)
-  // Slof in het midden en aan de uiteinden: die raken de bodem
-  for (const x of [-BREED, 0, BREED]) {
-    blok(x - 0.18, x + 0.18, 0.02, 0.6, -0.55, 0.55, STAAL, 3)
-    buis([x, 0.1, 0.55], [x, 0.45, 0.85], 0.12, STAAL)
+  if (kor) {
+    const ROEST = [0.74, 0.62, 0.5]
+    const ORANJE = [0.85, 0.3, 0.1]
+    // De boom: een zware stalen buis, aan elk eind op een slof
+    buis([-BREED, 0.95, 0.1], [BREED, 0.95, 0.1], 0.17, GEEL, 0, 14)
+    for (const x of [-4, -2, 0, 2, 4]) buis([x - 0.12, 0.95, 0.1], [x + 0.12, 0.95, 0.1], 0.21, STAAL, 3, 14)
+    for (const k of [-1, 1]) {
+      const x = k * BREED
+      blok(x - 0.3, x + 0.3, 0.02, 0.12, -0.85, 0.75, STAAL, 3)
+      blok(x - 0.06, x + 0.06, 0.1, 1.1, -0.7, 0.45, GEEL)
+      buis([x - 0.3, 0.1, 0.75], [x + 0.3, 0.1, 0.75], 0.09, STAAL)
+      buis([x, 0.95, 0.3], [0, 2.9, 6.6], 0.04, STAAL, 3, 6)
+    }
+    buis([0, 0.95, 0.3], [0, 2.9, 6.6], 0.04, STAAL, 3, 6)
+    buis([0, 2.9, 6.6], [0, 8, 18], 0.045, STAAL)
+    // Wekkerkettingen: schakels om en om plat en rechtop, in een boog over de bodem
+    const boog = (x, diep) => -0.35 - diep * (1 - (x / BREED) ** 2)
+    const langs = (diep, stap, doe) => {
+      let x = -BREED
+      let i = 0
+      while (x < BREED) {
+        const helling = (2 * diep * x) / BREED ** 2
+        const x2 = Math.min(BREED, x + stap / Math.hypot(1, helling))
+        doe([x, boog(x, diep)], [x2, boog(x2, diep)], i++)
+        x = x2
+      }
+    }
+    for (const diep of KETTINGEN) {
+      langs(diep, 0.36, ([x, z], [x2, z2], i) => {
+        const l = Math.hypot(x2 - x, z2 - z) || 1
+        const dik = 0.085
+        const [nx, nz] = [(-(z2 - z) / l) * dik, ((x2 - x) / l) * dik]
+        for (const k of [-1, 1]) {
+          if (i % 2) buis([x + nx * k, 0.12, z + nz * k], [x2 + nx * k, 0.12, z2 + nz * k], 0.045, ROEST, 3, 6)
+          else buis([x, 0.12 + dik * k, z], [x2, 0.12 + dik * k, z2], 0.045, ROEST, 3, 6)
+        }
+      })
+    }
+    // De onderpees met klossen, waar het net aan vastzit
+    langs(PEES, 0.34, ([x, z], [x2, z2], i) => buis([x, 0.12, z], [x2, 0.12, z2], i % 2 ? 0.06 : 0.12, i % 2 ? ZWART : ORANJE, 0, 8))
+    return new Float32Array(uit)
   }
-  // Kabels naar het schip
-  buis([0, 0.7, 0.6], [0, 7.5, 18], 0.035, STAAL)
-  for (const k of [-1, 1]) buis([k * BREED, 0.65, 0.3], [0, 2.6, 6.2], 0.025, STAAL, 3, 6)
+
+  // De wing, naar de foto van de UK158: een blauwe vleugel die vlak boven de bodem zweeft.
+  // Er zitten geen sloffen onder; alleen de neus in het midden voelt de bodem.
+  const BLAUW = [0.1, 0.17, 0.42]
+  blok(-BREED, BREED, 0.5, 0.66, -0.45, 0.3, BLAUW)
+  buis([-BREED, 0.58, 0.3], [BREED, 0.58, 0.3], 0.09, BLAUW, 0, 10)
+  blok(-BREED, BREED, 0.54, 0.62, -0.7, -0.45, BLAUW)
+  for (const k of [-1, 1]) plaat([k * BREED, 0.6, -0.1], [0.03, 0, 0], [0, 0.16, 0], [0, 0, 0.6], BLAUW)
+  plaat([0, 0.46, 1.35], [0.2, 0, 0], [0, 0.11, 0.03], [0, -0.23, 1.15], BLAUW)
+  plaat([0, 0.16, 2.45], [0.16, 0, 0], [0, 0.1, 0.02], [0, -0.04, 0.28], STAAL, 3)
+  // Kettingen naar de vislijn, en de vislijn naar de boom van het schip
+  for (const x of [-BREED * 0.8, BREED * 0.8]) buis([x, 0.66, 0.1], [0, 3, 7], 0.045, ZWART, 3, 6)
+  buis([0, 0.6, 1.6], [0, 3, 7], 0.035, ZWART, 3, 6)
+  buis([0, 3, 7], [0, 8, 18], 0.05, STAAL)
   // Elektroden: geleider en isolatie om en om, in de lengte over de bodem
   for (let i = 0; i < LIJNEN; i++) {
     const x = i - (LIJNEN - 1) / 2
@@ -244,12 +287,15 @@ function bouwTuig() {
   return new Float32Array(uit)
 }
 
-export async function puls(vak, doek) {
+export const puls = (vak, doek) => tuigbeeld(vak, doek, false)
+export const boomkor = (vak, doek) => tuigbeeld(vak, doek, true)
+
+async function tuigbeeld(vak, doek, kor) {
   const gl = doek.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'low-power' })
   if (!gl) return null
-  const shaders = programmas(gl, [ACHTER, BODEM, TUIG, VIS, NET, STIP])
+  const shaders = programmas(gl, [ACHTER, BODEM, TUIG, VIS, NET, STIP].map((p) => p.map((bron) => `#define KOR ${kor ? 1 : 0}\n${bron}`)))
   shaders.catch(() => {}) // de fout komt hieronder bij 'await shaders'
-  const tuig = bouwTuig()
+  const tuig = bouwTuig(kor)
   await adem()
   const bodem = rooster(gl, 150, 150)
   const net = rooster(gl, 56, 72)
@@ -332,12 +378,12 @@ export async function puls(vak, doek) {
     zet(pNet)
     gl.bindVertexArray(net[0])
     gl.drawElements(gl.TRIANGLES, net[1], gl.UNSIGNED_SHORT, 0)
-    // Gloed en deeltjes tellen op bij wat er al staat
-    gl.blendFunc(gl.ONE, gl.ONE)
+    // Gloed en deeltjes (alfa 0) tellen op bij wat er al staat; het zand dekt ook af
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     u = zet(pStip)
     gl.uniform1f(u.hoog, doek.height / ty / 2)
     gl.bindVertexArray(leeg)
-    for (const [soort, aantal] of [[0, geleiders], [1, 260]]) {
+    for (const [soort, aantal] of [kor ? [2, 420] : [0, geleiders], [1, 260]]) {
       gl.uniform1i(u.soort, soort)
       gl.drawArrays(gl.POINTS, 0, aantal)
     }

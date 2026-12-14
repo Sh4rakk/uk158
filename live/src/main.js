@@ -1,3 +1,5 @@
+import { doorsnede } from './doorsnede.js'
+
 clearTimeout(window.wacht)
 document.documentElement.classList.add('js')
 
@@ -80,14 +82,79 @@ function kies(i) {
   opruimen = setTimeout(() => schepen.forEach((s) => s.classList.remove('was-aan')), 850)
 }
 
+const meld = () => { melding.textContent = [...schepen[nu].querySelectorAll('h3, .schip__periode')].map((e) => e.textContent).join(', ') }
+
+// Op een groot scherm blijft het deel staan en bladert scrollen door de jaren.
+// De voorwaarde moet gelijk zijn aan die bij '--baan' in stijl.css.
+const vast = matchMedia('(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)')
+const schepenVak = document.querySelector('#schepen')
+const schepenInhoud = schepenVak.querySelector('.vak')
+const scrolltip = schepenVak.querySelector('[data-scrolltip]')
+let onderweg = null // een gekozen jaar waar de pagina nog naartoe scrolt
+
+// Hoe ver je door de jaren bent (0 tot 1), en hoeveel pixels dat hele stuk is
+function voortgang() {
+  const baan = parseFloat(getComputedStyle(schepenVak, '::after').height)
+  const begin = schepenVak.getBoundingClientRect().top + parseFloat(getComputedStyle(schepenVak).paddingTop)
+  return { baan, deel: (parseFloat(getComputedStyle(schepenInhoud).top) - begin) / baan }
+}
+
+function volgScroll() {
+  if (!vast.matches) return
+  const { deel } = voortgang()
+  const jaar = Math.min(schepen.length - 1, Math.max(0, Math.floor(deel * schepen.length)))
+  // De uitleg staat er zolang de pagina stilstaat en er nog schepen komen.
+  scrolltip.classList.toggle('is-zichtbaar', deel >= 0 && jaar < schepen.length - 1)
+  if (onderweg !== null && jaar !== onderweg) return
+  onderweg = null
+  kies(jaar)
+}
+
+// Kies een jaar met een klik of toets, en zet de pagina op de plek die daarbij hoort.
+function gaNaarJaar(i) {
+  if (vast.matches) {
+    const { baan, deel } = voortgang()
+    const staatVast = deel >= 0 && deel <= 1
+    onderweg = i
+    scrollBy({ top: ((i + 0.5) / schepen.length - deel) * baan, behavior: staatVast ? 'instant' : 'smooth' })
+  }
+  kies(i)
+}
+
+let scrollWacht = 0
+const opJarenScroll = () => (scrollWacht ||= requestAnimationFrame(() => { scrollWacht = 0; volgScroll() }))
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) addEventListener('scroll', opJarenScroll, { passive: true })
+  else removeEventListener('scroll', opJarenScroll)
+  opJarenScroll()
+}).observe(schepenVak)
+// Wie zelf verder scrolt, onderbreekt het scrollen naar een gekozen jaar.
+for (const soort of ['wheel', 'touchmove']) addEventListener(soort, () => (onderweg = null), { passive: true })
+vast.addEventListener('change', () => { onderweg = null; opJarenScroll() })
+
+// Op de telefoon: een knop op de foto naar het volgende schip
+schepen.slice(0, -1).forEach((s, i) => {
+  const knop = document.createElement('button')
+  knop.type = 'button'
+  knop.className = 'knop schip__volgende'
+  knop.textContent = `Volgende: ${jaren[i + 1].textContent} →`
+  knop.addEventListener('click', () => {
+    kies(i + 1)
+    meld()
+    // De knop verdwijnt met de oude foto, dus de focus gaat mee naar het nieuwe schip.
+    ;(schepen[i + 1].querySelector('.schip__volgende') ?? jaren[i + 1]).focus({ preventScroll: true })
+  })
+  s.querySelector('.schip__foto').append(knop)
+})
+
 jaren.forEach((j, i) => {
-  j.addEventListener('click', () => kies(i))
+  j.addEventListener('click', () => gaNaarJaar(i))
   j.addEventListener('keydown', (e) => {
     const stap = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]
     if (!stap || !jaren[i + stap]) return
     e.preventDefault()
-    jaren[i + stap].focus()
-    kies(i + stap)
+    jaren[i + stap].focus({ preventScroll: true })
+    gaNaarJaar(i + stap)
   })
 })
 
@@ -103,67 +170,15 @@ vloot.addEventListener('touchend', (e) => {
   const y = e.changedTouches[0].clientY - begin.clientY
   if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) {
     kies(nu + (x < 0 ? 1 : -1))
-    melding.textContent = [...schepen[nu].querySelectorAll('h3, .schip__periode')].map((e) => e.textContent).join(', ')
+    meld()
   }
 })
 
-// ---- Aan boord: een strook foto's met teller en pijlen --------------------
-const rail = document.querySelector('.rail')
-const haltes = [...rail.children]
-const pijlen = [...document.querySelectorAll('[data-rail]')]
-const teller = document.querySelector('[data-teller]')
+// ---- Aan boord: de stappen langs de opengewerkte kotter ----------------------
+const lijst = document.querySelector('[data-stappen]')
+const haltes = [...lijst.children]
 const stappen = haltes.length
-
-// Waar de strook staat als stap i vooraan ligt (de delen beginnen iets verder, dus niet gelijk verdeeld).
-const plekVan = (i) => haltes[i].offsetLeft - haltes[0].offsetLeft
-const einde = () => rail.scrollWidth - rail.clientWidth
-
-// Welke stappen helemaal in beeld zijn (met een paar pixels speling)
-function inBeeld() {
-  const r = rail.getBoundingClientRect()
-  const zij = parseFloat(getComputedStyle(rail).paddingLeft)
-  const links = r.left + zij - 8
-  const rechts = r.right - zij + 8
-  const ja = haltes.map((h) => { const b = h.getBoundingClientRect(); return b.left >= links && b.right <= rechts })
-  const eerste = Math.max(0, ja.indexOf(true))
-  const laatste = Math.max(eerste, ja.lastIndexOf(true))
-  return [eerste, rail.scrollLeft > einde() - 5 ? stappen - 1 : laatste]
-}
-
-// Snel achter elkaar tikken telt door, ook als de strook nog beweegt.
-let doel = null
-let doelTimer
-const klaar = () => (doel = null)
-function ga(i) {
-  doel = Math.min(stappen - 1, Math.max(0, i))
-  clearTimeout(doelTimer)
-  doelTimer = setTimeout(klaar, 1400)
-  rail.scrollTo({ left: Math.min(einde(), plekVan(doel)), behavior: rustig.matches ? 'auto' : 'smooth' })
-}
-pijlen.forEach((p) => p.addEventListener('click', () => {
-  if (p.getAttribute('aria-disabled') === 'true') return
-  const [eerste] = inBeeld()
-  ga((doel ?? eerste) + Number(p.dataset.rail))
-}))
-rail.addEventListener('pointerdown', klaar)
-rail.addEventListener('wheel', klaar, { passive: true })
-rail.addEventListener('keydown', klaar)
-
-let railBeeld = 0
-function zetRail() {
-  railBeeld = 0
-  const [eerste, laatste] = inBeeld()
-  toonStap(eerste, laatste)
-  pijlen[0].setAttribute('aria-disabled', rail.scrollLeft < 5)
-  pijlen[1].setAttribute('aria-disabled', rail.scrollLeft > einde() - 5)
-}
-function toonStap(eerste, laatste) {
-  teller.textContent = eerste === laatste ? `Stap ${eerste + 1} van ${stappen}` : `Stap ${eerste + 1}–${laatste + 1} van ${stappen}`
-}
-const opRail = () => (railBeeld ||= requestAnimationFrame(zetRail))
-rail.addEventListener('scroll', opRail, { passive: true })
-addEventListener('resize', opRail)
-zetRail()
+doorsnede(document.querySelector('[data-doorsnede]'), haltes, rustig)
 
 // Klik op een foto: hij gaat groot open, met de tekst erbij. Pijltjes en Esc werken ook.
 const groot = document.createElement('dialog')
@@ -182,6 +197,7 @@ groot.innerHTML = `
   <button type="button" class="rond groot__pijl groot__pijl--terug" data-groot="-1" aria-label="Vorige stap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   <button type="button" class="rond groot__pijl groot__pijl--door" data-groot="1" aria-label="Volgende stap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`
 document.body.append(groot)
+const naamVan = (h) => h.querySelector('h3').lastChild.textContent
 let grootNu = 0
 let grootVan = null // de knop die hem opende, daar gaat de focus weer heen
 function toonGroot(i) {
@@ -194,7 +210,7 @@ function toonGroot(i) {
   foto.width = img.width
   foto.height = img.height
   groot.querySelector('.groot__teller').textContent = `Stap ${grootNu + 1} van ${stappen}`
-  groot.querySelector('h3').textContent = h.querySelector('h3').textContent.replace(/^Stap \d+:\s*/, '')
+  groot.querySelector('h3').textContent = naamVan(h)
   groot.querySelector('.groot__uitleg').textContent = h.querySelector('p').textContent
 }
 haltes.forEach((h, i) => {
@@ -202,7 +218,7 @@ haltes.forEach((h, i) => {
   const knop = document.createElement('button')
   knop.type = 'button'
   knop.className = 'stap__foto'
-  knop.setAttribute('aria-label', `Vergroot foto: ${h.querySelector('h3').textContent.replace(/^Stap \d+:\s*/, '')}`)
+  knop.setAttribute('aria-label', `Vergroot foto: ${naamVan(h)}`)
   knop.append(...vak.childNodes)
   vak.replaceWith(knop)
   knop.addEventListener('click', () => {
@@ -220,18 +236,18 @@ groot.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') toonGroot(grootNu - 1)
   else if (e.key === 'ArrowRight') toonGroot(grootNu + 1)
 })
-// Na het sluiten staat de strook bij de foto die je als laatste zag
+// Na het sluiten ga je verder bij de foto die je als laatste zag
 groot.addEventListener('close', () => {
-  grootVan?.focus({ preventScroll: true })
-  const [eerste, laatste] = inBeeld()
-  if (grootNu < eerste || grootNu > laatste) ga(grootNu)
+  const knop = haltes[grootNu].querySelector('.stap__foto')
+  knop.focus({ preventScroll: true })
+  if (knop !== grootVan) haltes[grootNu].scrollIntoView({ behavior: 'instant' })
 })
 
 
 // Haal de foto's van een deel alvast op als het dichtbij komt, zodat je bij
 // slecht bereik geen lege vakken ziet. Niet als databesparing aan staat.
 if (!navigator.connection?.saveData) {
-  for (const deel of [vloot, rail]) {
+  for (const deel of [vloot, lijst]) {
     const op = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       deel.querySelectorAll('img').forEach((i) => (i.loading = 'eager'))
@@ -246,6 +262,7 @@ if (!navigator.connection?.saveData) {
 const zee = document.querySelector('.nu__foto')
 const nummer = document.querySelector('.voet__nummer')
 let stop = []
+let stil = false // de knop 'Stop beweging'
 
 function zetBeweging() {
   stop.forEach((s) => s())
@@ -286,6 +303,16 @@ function zetBeweging() {
   }, { threshold: 0.2 })
   rijs.observe(nummer)
   stop.push(() => rijs.disconnect())
+  // Het schip vaart één keer binnen als de zee boven de voet in beeld komt.
+  const schip = document.querySelector('[data-vaart]')
+  let invaart = null
+  const binnen = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return
+    binnen.disconnect()
+    if (!stil) invaart = schip.animate({ transform: ['translateX(-75vw)', 'none'] }, { duration: 4800, easing: 'cubic-bezier(.2, .6, .3, 1)' })
+  }, { threshold: 0.5 })
+  binnen.observe(schip.parentElement)
+  stop.push(() => { binnen.disconnect(); invaart?.cancel() })
 }
 rustig.addEventListener('change', zetBeweging)
 zetBeweging()
@@ -293,15 +320,33 @@ zetBeweging()
 // ---- Levende beelden: de havenfoto en de duik ------------------------------
 // Ze laden pas na de rest, en niet bij databesparing of 'minder beweging'.
 const pauzes = [...document.querySelectorAll('[data-pauze]')]
+const voet = document.querySelector('[data-voet]')
+new IntersectionObserver(([e]) => voet.classList.toggle('is-in-beeld', e.isIntersecting)).observe(voet)
 const duikVak = document.querySelector('[data-duik]')
+
+// Dezelfde uitleg als bij de schepen, tot het laatste stuk tekst in beeld komt
+const duikTip = duikVak.querySelector('[data-scrolltip]')
+const duikEinde = duikVak.querySelector('.duik__stuk:last-child')
+let duikWacht = 0
+const volgDuik = () => (duikWacht ||= requestAnimationFrame(() => {
+  duikWacht = 0
+  const top = duikVak.getBoundingClientRect().top
+  duikTip.classList.toggle('is-zichtbaar', top < innerHeight * 0.15 && duikEinde.getBoundingClientRect().top > innerHeight * 0.5)
+}))
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) addEventListener('scroll', volgDuik, { passive: true })
+  else removeEventListener('scroll', volgDuik)
+  volgDuik()
+}).observe(duikVak)
+
 const zeeVak = document.querySelector('[data-zee]')
-const pulsVak = document.querySelector('[data-puls]')
+// De boomkor en de pulswing: zelfde soort beeld, ander tuig
+const tuigVakken = [...document.querySelectorAll('[data-tuig]')]
 let zeeBeeld = null
 let zeeNu = null
 const spaar = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType ?? '')
 let beelden = []
 let wachters = []
-let stil = false
 let ronde = 0
 
 function toon(beeld, doek, knop) {
@@ -327,12 +372,16 @@ function zetBeelden() {
   zeeVak.classList.remove('is-foto')
   zetGolftekst()
   pauzes.forEach((p) => (p.hidden = true))
+  // De golven in de voet zijn gewone CSS en hebben geen WebGL nodig.
+  voet.querySelector('[data-voet-pauze]').hidden = rustig.matches
   duikVak.classList.remove('is-levend')
-  pulsVak.classList.remove('is-stil')
-  pulsVak.querySelector('.puls__draai').hidden = true
+  tuigVakken.forEach((v) => {
+    v.classList.remove('is-stil')
+    v.querySelector('.puls__draai').hidden = true
+  })
   if (rustig.matches || spaar || !window.WebGL2RenderingContext) {
     zeeVak.classList.add('is-foto')
-    pulsVak.classList.add('is-stil')
+    tuigVakken.forEach((v) => v.classList.add('is-stil'))
     return
   }
 
@@ -362,9 +411,11 @@ function zetBeelden() {
     zeeVak.querySelector('.zee__draai').hidden = false
   })
 
-  straks(pulsVak, () => import('./puls.js').then((m) => m.puls), () => pulsVak.classList.add('is-stil'), () => {
-    pulsVak.querySelector('.puls__draai').hidden = false
-  })
+  for (const v of tuigVakken) {
+    straks(v, () => import('./puls.js').then((m) => m[v.dataset.tuig]), () => v.classList.add('is-stil'), () => {
+      v.querySelector('.puls__draai').hidden = false
+    })
+  }
 
   function straks(vak, haal, mis, klaar) {
     const bijna = new IntersectionObserver(([e]) => {
@@ -399,6 +450,7 @@ function zetBeelden() {
 pauzes.forEach((p) => p.addEventListener('click', () => {
   stil = !stil
   beelden.forEach((b) => b.beweeg(!stil))
+  voet.classList.toggle('is-stil', stil)
   pauzes.forEach((q) => {
     q.setAttribute('aria-pressed', stil)
   })
@@ -454,3 +506,20 @@ kaart.querySelector('button').addEventListener('click', () => {
   kaart.querySelector('button').replaceWith(venster)
   venster.focus()
 })
+
+// ---- Voet: het mailadres kopiëren, voor wie geen mailprogramma heeft ---------
+const kopieer = document.querySelector('[data-kopieer]')
+if (navigator.clipboard) {
+  const tekst = kopieer.textContent
+  const melding = document.querySelector('[data-kopieer-melding]')
+  let terug = 0
+  kopieer.hidden = false
+  kopieer.addEventListener('click', async () => {
+    let gelukt = true
+    try { await navigator.clipboard.writeText(kopieer.dataset.kopieer) } catch { gelukt = false }
+    kopieer.textContent = gelukt ? 'Gekopieerd' : 'Kopiëren lukt niet'
+    melding.textContent = gelukt ? 'Het mailadres is gekopieerd' : 'Kopiëren is niet gelukt'
+    clearTimeout(terug)
+    terug = setTimeout(() => { kopieer.textContent = tekst; melding.textContent = '' }, 3000)
+  })
+}

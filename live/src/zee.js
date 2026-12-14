@@ -36,7 +36,8 @@ const WATER = [GEDEELD + `
     plek = p; gl_Position = kijk * vec4(p, 1);
   }`, GEDEELD + `
   uniform sampler2D beeld; uniform vec2 scherm; in vec3 plek; in vec2 w; out vec4 kleur;
-  float lijn(float z) { float s = clamp((z + 11.6) / 21.8, 0., 1.); return 3.1 * (1. - pow(max(0., (s - .38) / .62), 1.75)) * (.84 + .16 * smoothstep(0., .3, s)); }
+  float lijn(float z) { float s = clamp((z + 11.6) / 21.8, 0., 1.); float u = max(0., 1. - s / .1);
+    return 3.1 * (1. - pow(max(0., (s - .38) / .62), 2.9)) * (.87 + .13 * smoothstep(0., .3, s)) * pow(max(0., 1. - u * u * u), 1. / 3.); }
   void main() {
     float ver = length(plek - oog), breed = lijn(plek.z), langs = step(-11.5, plek.z) * step(plek.z, 10.);
     if (langs > .5 && plek.z < 8. && abs(plek.x) < breed - .55) discard;

@@ -8,18 +8,41 @@ const ZWART = [0.07, 0.075, 0.08], STAAL = [0.46, 0.48, 0.48], ORANJE = [0.95, 0
 // Soort materiaal voor de shader
 const VERF = 0, ROMP = 1, RUIT = 2, VLOER = 3, WANT = 4
 
+const WAPEN = 113 // midden van het wapen in de schildering, in beeldpunten
+
 const trap = (a, b, v) => { const f = Math.min(1, Math.max(0, (v - a) / (b - a))); return f * f * (3 - 2 * f) }
 const TAU = Math.PI * 2
 
 // Bovenkant van de verschansing: hoog aan de boeg, laagste punt midscheeps
 export const dekhoogte = (s) => 2.22 + 2.55 * Math.pow(Math.max(0, (s - 0.44) / 0.56), 1.55) + 0.12 * Math.pow(1 - s, 3)
-export function romp(s, v, kant, uit = 0) {
+// Achterkant in bovenaanzicht: breed, met ronde hoeken (0 op de spiegel, 1 vanaf 2 meter daarvoor)
+const hek = (s) => { const u = Math.max(0, 1 - s / 0.1); return Math.cbrt(1 - u * u * u) }
+function vorm(s, v, kant) {
   const top = dekhoogte(s)
   const y = -2.2 + v * (top + 2.2)
-  const dek = 3.4 * (1 - Math.pow(Math.max(0, (s - 0.52) / 0.48), 2.35)) * (0.91 + 0.09 * trap(0, 0.22, s))
-  const lijn = 3.15 * (1 - Math.pow(Math.max(0, (s - 0.38) / 0.62), 1.75)) * (0.85 + 0.15 * trap(0, 0.3, s))
-  const b = y < 0 ? lijn * Math.sqrt(Math.max(0, 1 - Math.pow(-y / 2.2, 3.2))) : lijn + (dek - lijn) * Math.pow(y / top, 0.9)
-  return [kant * (b + uit), y, -11.6 + s * 21.6 + Math.pow(s, 5) * (y / 4.8) * 2.35]
+  // Aan dek is de boeg vol en rond, op de waterlijn loopt hij scherp toe
+  const dek = 3.4 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, (s - 0.42) / 0.58), 3))) * (0.93 + 0.07 * trap(0, 0.22, s)) * hek(s)
+  // Deze lijn staat ook in de watershader van zee.js (functie 'lijn')
+  const lijn = 3.15 * (1 - Math.pow(Math.max(0, (s - 0.38) / 0.62), 2.9)) * (0.88 + 0.12 * trap(0, 0.3, s)) * hek(s)
+  const diep = 1.3 + 0.9 * trap(0, 0.3, s) // de bodem loopt achter omhoog
+  const b = y < 0 ? lijn * Math.sqrt(Math.max(0, 1 - Math.pow(Math.min(1, -y / diep), 3.2))) : lijn + (dek - lijn) * Math.pow(y / top, 0.8)
+  const onder = y < 0 ? -y * 0.5 * Math.max(0, 1 - s / 0.2) : 0
+  return [kant * b, y, -11.6 + s * 21.6 + Math.pow(s, 5) * (y / 4.8) * 2.35 + onder]
+}
+// Richting naar buiten, recht op de romp in bovenaanzicht
+function buiten(s, v, kant) {
+  const e = 0.004 * Math.min(1, s * 12, (1 - s) * 12) + 1e-6
+  const d = min(vorm(Math.min(1, s + e), v, kant), vorm(Math.max(0, s - e), v, kant))
+  const l = Math.hypot(d[0], d[2]) || 1
+  return [(kant * d[2]) / l, 0, (-kant * d[0]) / l]
+}
+// Punt op de romp: s van achter (0) naar voor (1), v van kiel (0) naar rand (1), 'uit' meters naar buiten
+export function romp(s, v, kant, uit = 0) {
+  const p = vorm(s, v, kant)
+  if (!uit) return p
+  const n = buiten(s, v, kant)
+  const x = p[0] + n[0] * uit
+  return [x * kant < 0 ? 0 : x, p[1], p[2] + n[2] * uit] // nooit voorbij het midden
 }
 const bijZ = (z) => { // welke s hoort bij deze plek langs het schip, op dekhoogte
   let [a, b] = [0, 1]
@@ -99,35 +122,45 @@ export function bouwSchip() {
   }
 
   // ---- Romp -------------------------------------------------------------------
-  const NS = 72, NV = 22
+  const NV = 22
   const normaal = (s, v, kant) => {
-    const [g, h] = [Math.min(s, 0.985), Math.min(Math.max(v, 0.05), 0.985)]
-    const n = norm(kruis(min(romp(g + 0.012, h, kant), romp(g - 0.012, h, kant)), min(romp(g, h + 0.012, kant), romp(g, h - 0.012, kant))))
-    return n[0] * kant < 0 ? n.map((x) => -x) : n
+    const h = Math.min(Math.max(v, 0.05), 0.985)
+    const e = 0.012 * Math.min(1, s * 12, (1 - s) * 12) + 1e-6
+    const n = norm(kruis(min(romp(Math.min(1, s + e), h, kant), romp(Math.max(0, s - e), h, kant)), min(romp(s, h + 0.012, kant), romp(s, h - 0.012, kant))))
+    return dot(n, buiten(s, h, kant)) < 0 ? n.map((x) => -x) : n
   }
-  const S = (i) => 1 - Math.pow(1 - i / NS, 1.6)
+  // Plakken langs het schip: dicht op elkaar waar de romp rond loopt, met een naad precies bij de bak
   const BAKS = bijZ(1.75) // hier begint de bak
-  const vloer = (s) => {
-    const y = s > BAKS ? dekhoogte(s) - 0.42 : 1.12
-    const p = romp(s, (y + 2.2) / (dekhoogte(s) + 2.2), 1)
-    return [Math.max(0, p[0] - 0.12), y, p[2]]
+  const plakken = [...Array.from({ length: 16 }, (_, i) => 0.1 * Math.pow(i / 16, 3)), ...Array.from({ length: 81 }, (_, i) => 1 - 0.9 * Math.pow(1 - i / 80, 1.9))]
+  plakken[plakken.reduce((b, s, i) => (Math.abs(s - BAKS) < Math.abs(plakken[b] - BAKS) ? i : b), 0)] = BAKS
+  // De bak: een dek boven de romp, met een wit, schuin oplopend vlak eromheen
+  const BAKDEK = 0.55
+  const vloer = (s, bak = s >= BAKS) => {
+    if (bak) { const p = romp(s, 1, 1, -0.8); return [p[0], dekhoogte(s) + BAKDEK, p[2]] }
+    return romp(s, 3.32 / (dekhoogte(s) + 2.2), 1, -0.12)
   }
-  for (let i = 0; i < NS; i++) {
-    const [s, r] = [S(i), S(i + 1)]
+  for (let i = 0; i < plakken.length - 1; i++) {
+    const [s, r] = [plakken[i], plakken[i + 1]]
+    const bak = s >= BAKS
     for (const kant of [-1, 1]) {
       for (let j = 0; j < NV; j++) {
         const [a, b] = [j / NV, (j + 1) / NV]
         glad([romp(s, a, kant), romp(r, a, kant), romp(r, b, kant), romp(s, b, kant)], [normaal(s, a, kant), normaal(r, a, kant), normaal(r, b, kant), normaal(s, b, kant)], GROEN, ROMP)
       }
-      // Binnenkant van de verschansing, en de brede rand erbovenop
-      const bak = s > BAKS
+      // Binnenkant van de verschansing (op de bak: het schuine witte vlak), en de brede rand erbovenop
       const [p, q] = [romp(s, 1, kant, -0.1), romp(r, 1, kant, -0.1)]
-      const [g, h] = [vloer(s), vloer(r)]
-      vier(p, q, [h[0] * kant, h[1], h[2]], [g[0] * kant, g[1], g[2]], bak ? WIT : [0.80, 0.60, 0.28], VERF, [p[0] * 9, p[1], p[2]])
+      const [g, h] = [vloer(s, bak), vloer(r, bak)].map((f) => [f[0] * kant, f[1], f[2]])
+      if (bak) { // bol: halverwege al bijna op hoogte
+        const half = (a, b) => [(a[0] + b[0]) / 2, a[1] + (b[1] - a[1]) * 0.72, (a[2] + b[2]) / 2]
+        const [k, l] = [half(p, g), half(q, h)]
+        vier(p, q, l, k, WIT, VERF, [0, -50, p[2]])
+        vier(k, l, h, g, WIT, VERF, [0, -50, p[2]])
+      } else vier(p, q, h, g, [0.80, 0.60, 0.28], VERF, [p[0] * 9, p[1], p[2] - 9 * Math.max(0, 0.1 - s) * 50])
       const [u, w] = [romp(s, 1, kant, 0.05), romp(r, 1, kant, 0.05)]
       const op = (v) => [v[0], v[1] + 0.07, v[2]]
-      vier(op(p), op(q), op(w), op(u), bak ? WIT : GROEN, VERF, [0, -50, p[2]])
-      vier(op(u), op(w), w, u, bak ? WIT : GROEN, VERF, [0, p[1], p[2]])
+      const rand = bak ? ZWART : GROEN
+      vier(op(p), op(q), op(w), op(u), rand, VERF, [0, -50, p[2]])
+      vier(op(u), op(w), w, u, rand, VERF, [0, p[1], Math.min(6, Math.max(-9, p[2]))])
       vier(op(p), op(q), q, p, WIT, VERF, [p[0] * 9, p[1], p[2]])
       // Stootrand langs de romp, tot aan de schildering
       if (s < 0.53) {
@@ -135,31 +168,42 @@ export function bouwSchip() {
         buis(romp(s, y(s), kant, 0.01), romp(Math.min(r, 0.97), y(Math.min(r, 0.97)), kant, 0.01), 0.075, GROEN, 0.075, 8)
       }
       // Spuigaten waar het water van dek loopt
-      if (!bak && i % 5 === 2) { const c = (t, h) => romp(t, (h + 2.2) / (dekhoogte(t) + 2.2), kant, 0.015); vier(c(s, 1.33), c(r, 1.33), c(r, 1.5), c(s, 1.5), ZWART, VERF, [0, 1.4, c(s, 1.4)[2]]) }
+      if (s > 0.1 && !bak && i % 5 === 2) { const c = (t, h) => romp(t, (h + 2.2) / (dekhoogte(t) + 2.2), kant, 0.015); vier(c(s, 1.33), c(r, 1.33), c(r, 1.5), c(s, 1.5), ZWART, VERF, [0, 1.4, c(s, 1.4)[2]]) }
     }
-    const [g, h] = [vloer(s), vloer(r)]
-    if (s > BAKS === r > BAKS) vier([-g[0], g[1], g[2]], [-h[0], h[1], h[2]], h, g, s > BAKS ? BAK : DEK, VLOER, [0, -50, g[2]])
+    const [g, h] = [vloer(s, bak), vloer(r, bak)]
+    vier([-g[0], g[1], g[2]], [-h[0], h[1], h[2]], h, g, bak ? BAK : DEK, VLOER, [0, -50, g[2]])
   }
-  for (let j = 0; j < NV; j++) { // platte achterkant
-    const [a, b] = [romp(0, j / NV, 1), romp(0, (j + 1) / NV, 1)]
-    vier([-a[0], a[1], a[2]], [-b[0], b[1], b[2]], b, a, GROEN, ROMP, [0, 1, 0])
-  }
-  { const g = vloer(BAKS + 0.003) // schot onder de bak, met deur
-    vier([-g[0], 1.1, g[2]], [g[0], 1.1, g[2]], g, [-g[0], g[1], g[2]], WIT, VERF, [0, 2, 9])
-    blok(-1.9, -1.1, 1.15, g[1] - 0.25, g[2] - 0.06, g[2] + 0.02, GEEL)
-    blok(0.9, 1.7, 1.15, g[1] - 0.25, g[2] - 0.06, g[2] + 0.02, GEEL) }
+  { const [g, e] = [vloer(BAKS, true), romp(BAKS, 1, 1, -0.1)] // schot onder de bak, met deuren
+    const l = romp(BAKS, 3.3 / (dekhoogte(BAKS) + 2.2), 1, -0.1)
+    vier([-l[0], 1.1, e[2]], [l[0], 1.1, e[2]], e, [-e[0], e[1], e[2]], WIT, VERF, [0, 2, 9])
+    vier([-e[0], e[1], e[2]], e, g, [-g[0], g[1], g[2]], WIT, VERF, [0, 2, 9])
+    blok(-1.9, -1.1, 1.15, 2.95, e[2] - 0.06, e[2] + 0.02, GEEL)
+    blok(0.9, 1.7, 1.15, 2.95, e[2] - 0.06, e[2] + 0.02, GEEL) }
 
-  // Schildering op de boeg: het nummer, de naam, de strepen en het wapen
-  for (const kant of [-1, 1]) for (let i = 0; i < 40; i++) for (let j = 0; j < 8; j++) {
-    const [a, b, c, d] = [i / 40, (i + 1) / 40, j / 8, (j + 1) / 8]
+  // Afstand langs de romp vanaf de voorsteven, zodat de letters om de ronde boeg heen niet uitrekken
+  const langs = [[0, 1]]
+  for (let i = 1, p = romp(1, 0.8, 1); i <= 400; i++) { const s = 1 - 0.56 * Math.pow(i / 400, 2), q = romp(s, 0.8, 1); langs.push([langs[i - 1][0] + Math.hypot(...min(q, p)), s]); p = q }
+  const opAfstand = (m) => {
+    const i = Math.min(langs.length - 1, Math.max(1, langs.findIndex((l) => l[0] >= m)))
+    const [a, b] = [langs[i - 1], langs[i]]
+    return a[1] + (b[1] - a[1]) * ((m - a[0]) / (b[0] - a[0]))
+  }
+  // Schildering op de boeg: het nummer, de naam, de strepen en het wapen. Het midden van het
+  // wapen (WAPEN in de tekening) zit precies op de voorsteven, half op elke kant.
+  const PM = 98 // beeldpunten per meter
+  for (const kant of [-1, 1]) for (let i = 0; i < 72; i++) for (let j = 0; j < 10; j++) {
+    const [a, b, c, d] = [i / 72, (i + 1) / 72, j / 10, (j + 1) / 10]
     for (const n of [0, 1, 2, 0, 2, 3]) {
       const [x, y] = [[a, c], [b, c], [b, d], [a, d]][n]
-      const [s, v] = [0.975 - x * 0.43, 0.505 + y * 0.45]
-      punten.push(...romp(s, v, kant, 0.03), ...normaal(s, v, kant), 2, 2, 2, x, 1 - y)
+      const s = opAfstand((x * (1024 - WAPEN)) / PM), v = 0.505 + y * 0.45
+      punten.push(...romp(s, v, kant, 0.035), ...normaal(s, v, kant), 2, 2, 2, (WAPEN + x * (1024 - WAPEN)) / 1024, 1 - y)
     }
   }
-  // Anker in de boeg
-  for (const k of [-1, 1]) { const p = romp(0.955, 0.63, k, 0.07); bol(p, 0.2, ZWART, 1, VERF, 10); blok(p[0] - 0.06, p[0] + 0.06, p[1] - 0.55, p[1], p[2] - 0.1, p[2] + 0.1, STAAL) }
+  // Ankerkluis: een vierkante nis, alleen aan stuurboord
+  { const P = (m, v, d) => romp(opAfstand(m), v, -1, d)
+    const [A, B, C, D] = [[1.3, 0.6], [2.15, 0.6], [2.15, 0.73], [1.3, 0.73]]
+    vier(P(...A, 0.03), P(...B, 0.03), P(...C, 0.03), P(...D, 0.03), ZWART, VERF, [0, 2, 0])
+    for (const [a, b] of [[A, B], [B, C], [C, D], [D, A]]) buis(P(...a, 0.03), P(...b, 0.03), 0.045, GROEN, 0.045, 8) }
 
   // ---- Dekhuis en stuurhuis ------------------------------------------------------
   // Wand rond een plattegrond; ramen per zijde
@@ -307,30 +351,38 @@ export function bouwSchip() {
 
   // ---- Bak: reling, lier, bolders, luik ---------------------------------------------------
   for (const k of [-1, 1]) {
-    const rel = (s, h) => { const p = romp(s, 1, k, -0.08); return [p[0], p[1] + h, p[2]] }
-    const [van, tot, n] = [BAKS + 0.01, 0.992, 13]
+    const rel = (s, h) => { const p = vloer(s, true); return [p[0] * k * 0.97, p[1] + h, p[2] - 0.05] }
+    const [van, tot, n] = [BAKS + 0.005, 1, 16]
     for (let i = 0; i < n; i++) {
-      const [a, b] = [i, i + 1].map((v) => van + (tot - van) * (v / n))
+      const [a, b] = [i, i + 1].map((v) => tot - (tot - van) * Math.pow(1 - v / n, 1.9))
       for (const h of [0.42, 0.75, 1.1]) trek(rel(a, h), rel(b, h), REL, h === 1.1 ? 0.035 : 0.024)
       trek(rel(a, 0), rel(a, 1.1), REL, 0.034)
     }
-    trek(rel(tot, 1.1), [0, dekhoogte(1) + 1.1, romp(1, 1, k)[2]], REL, 0.035)
-    for (const z of [8.6, 4.2]) { const p = vloer(bijZ(z)); for (const d of [-0.2, 0.2]) buis([(p[0] - 0.55) * k, p[1], z + d], [(p[0] - 0.55) * k, p[1] + 0.45, z + d], 0.1, ZWART, 0.1, 12) }
+    for (const z of [8.2, 4.2]) { const p = vloer(bijZ(z)); for (const d of [-0.2, 0.2]) buis([(p[0] - 0.45) * k, p[1], z + d], [(p[0] - 0.45) * k, p[1] + 0.4, z + d], 0.1, ZWART, 0.1, 12) }
     // Rode kappen aan de achterkant van de bak
     blok(1.75 * k, 2.75 * k, 2.4, 3.75, 1.2, 2.0, ROOD, { r: 0.12 })
   }
-  { const y = vloer(bijZ(5.5))[1]
-    blok(-1.15, 1.15, y, y + 0.28, 4.9, 6.3, STAAL)
-    buis([-0.95, y + 0.75, 5.6], [0.95, y + 0.75, 5.6], 0.42, STAAL, 0.42, 20)
-    for (const x of [-1, -0.05, 0.95]) buis([x, y + 0.75, 5.6], [x + 0.08, y + 0.75, 5.6], 0.62, ROOD, 0.62, 24)
-    blok(-0.6, 0.6, vloer(bijZ(8.2))[1], vloer(bijZ(8.2))[1] + 0.35, 7.7, 8.8, WIT, { r: 0.08 })
-    buis([0, vloer(bijZ(10))[1], 10], [0, vloer(bijZ(10))[1] + 0.9, 10], 0.14, WIT, 0.12, 14) }
+  { // Bijna leeg dek: twee lage luiken, een golfbreker in V-vorm en een boldertje voorop
+    const y = (z) => vloer(bijZ(z))[1]
+    for (const k of [-1, 1]) {
+      blok(0.35 * k, 1.15 * k, y(4.6), y(4.6) + 0.3, 4.2, 5.0, BAK)
+      buis([0, y(8.4) + 0.12, 8.4], [1.75 * k, y(7.2) + 0.12, 7.2], 0.13, BAK, 0.13, 10)
+    }
+    buis([0, y(9.9) - 0.05, 9.9], [0, y(9.9) + 0.45, 9.9], 0.13, WIT, 0.12, 14) }
 
   // ---- Werkdek en achterdek ------------------------------------------------------------------
   blok(-1.1, 1.1, 1.12, 1.95, 0.85, 1.6, STAAL)
   for (const k of [-1, 1]) { // okergele verschansing met ronde gaten, achterop
-    blok(2.72 * k, 2.86 * k, 2.2, 3.0, -11.2, -8.1, GEEL)
-    for (let i = 0; i < 4; i++) { const z = -10.75 + i * 0.78; buis([2.7 * k, 2.62, z], [2.885 * k, 2.62, z], 0.2, ZWART, 0.2, 18) }
+    const P = (s, y, d) => { const p = romp(s, 1, k, d); return [p[0], y, p[2]] }
+    const eind = bijZ(-8.1)
+    for (let i = 0; i < 26; i++) {
+      const [s, r] = [i, i + 1].map((v) => eind * Math.pow(v / 26, 2.6))
+      const onder = dekhoogte(s)
+      vier(P(s, onder, -0.02), P(r, onder, -0.02), P(r, 3, -0.02), P(s, 3, -0.02), GEEL, VERF, [0, 2.6, -8.5])
+      vier(P(s, onder, -0.14), P(r, onder, -0.14), P(r, 3, -0.14), P(s, 3, -0.14), GEEL)
+      vier(P(s, 3, -0.02), P(r, 3, -0.02), P(r, 3, -0.14), P(s, 3, -0.14), GEEL, VERF, [0, -50, -10])
+    }
+    for (let i = 0; i < 4; i++) { const s = bijZ(-10.5 + i * 0.66); buis(P(s, 2.66, -0.16), P(s, 2.66, 0.01), 0.19, ZWART, 0.19, 18) }
     // Galg en nettentrommel
     buis([2.1 * k, 1.1, -8.85], [1.95 * k, 5.9, -9.35], 0.17, GEEL, 0.15, 14)
     buis([2.1 * k, 1.1, -10.9], [1.95 * k, 5.75, -9.5], 0.12, GEEL, 0.11)
@@ -343,7 +395,6 @@ export function bouwSchip() {
   blok(-2.25, 2.25, 5.75, 6.1, -9.6, -9.2, GEEL)
   buis([-1.62, 3.6, -9.9], [1.62, 3.6, -9.9], 1.02, NET, 1.02, 28, WANT)
   for (let i = 0; i < 7; i++) buis([-1.4 + i * 0.44, 3.6, -9.9], [-1.15 + i * 0.44, 3.6, -9.9], 1.07 + (i % 3) * 0.04, i % 2 ? NET : [0.10, 0.30, 0.18], 1.07 + (i % 2) * 0.05, 24, WANT)
-  { const p = romp(0, 1, 1); blok(-p[0] + 0.3, p[0] - 0.3, 2.1, 2.55, -11.65, -11.5, GEEL) }
   // Kisten aan dek en een bemanningslid in oliegoed
   for (let i = 0; i < 3; i++) for (let j = 0; j < 2 + (i % 2); j++) blok(-1.9 + i * 0.75, -1.25 + i * 0.75, 1.13 + j * 0.3, 1.41 + j * 0.3, -11.1, -10.55, i % 2 ? [0.85, 0.63, 0.10] : ORANJE)
   for (const [x, z] of [[2.78, 1.05]]) {
@@ -374,6 +425,8 @@ export function schildering(bak = false) {
     c.lineTo(150, 51 + i * 21)
     c.fill()
   }
+  c.save()
+  if (bak) { c.translate(WAPEN * 2, 0); c.scale(-1, 1) } // het wapen loopt door over de voorsteven, dus niet spiegelen
   c.beginPath() // wapen
   c.moveTo(78, 28); c.lineTo(148, 28); c.lineTo(146, 84); c.lineTo(113, 114); c.lineTo(80, 84)
   c.closePath()
@@ -391,6 +444,7 @@ export function schildering(bak = false) {
   c.ellipse(111, 64, 18, 6, 0, 0, 7)
   c.moveTo(126, 64); c.lineTo(138, 57); c.lineTo(138, 71)
   c.fill()
+  c.restore()
   c.save()
   c.translate(565, 52)
   if (bak) c.scale(-1, 1)

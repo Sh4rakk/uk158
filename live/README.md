@@ -4,7 +4,9 @@ De echte website van de UK158. Staat los van de schoolopdracht in de map hierbov
 
 - `index.html`: alle teksten en foto's
 - `src/stijl.css`: vormgeving
-- `src/main.js`: menu, schepen per jaar, de strook "Aan boord", de weercijfers en het starten van de bewegende beelden (met de bibliotheek `motion`)
+- `src/doorsnede.js`: de opengewerkte kotter bij "Van dek tot vrachtwagen": het beeld en de mand volgen de stappen (de tekening staat in `index.html`)
+- `src/tuig.js`: onderdelen van vistuig, gebruikt door de duik, de boomkor en de pulswing
+- `src/main.js`: menu, schepen per jaar, de stappen "Aan boord", de weercijfers en het starten van de bewegende beelden (met de bibliotheek `motion`)
 - `src/schip.js`: het 3D-model van de UK158, opgebouwd uit maten in meters
 - `src/zee.js`: het schip op de golven; `src/duik.js`: de netten onder water; `src/haven.js`: beweging in de foto's
 - `src/gl.js`: gedeeld gereedschap voor die beelden (WebGL2, zonder extra bibliotheek)
@@ -17,5 +19,7 @@ Van buiten komen alleen:
 - de kaart van VesselFinder, pas na een tik op de knop
 
 Starten: `npm install` en dan `npm run dev`. Bouwen: `npm run build`.
+
+Vindbaarheid: het adres van de site (`https://www.uk158.nl/`) staat op één plek, bovenin `vite.config.js`. Daaruit komen de canonical, de deelgegevens, `robots.txt` en `sitemap.xml`. `public/_redirects` stuurt de oude pagina's van uk158.nl door (werkt op Netlify).
 
 Staat nog niet online. De workflow in `.github/` zet nu alleen de opdrachtversie online.

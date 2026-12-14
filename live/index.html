@@ -3,15 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>UK158 Willem Jacob – kotter van de familie Van Urk</title>
-  <meta name="description" content="De UK158 Willem Jacob is een kotter uit Urk die op langoustines vist. Bekijk alle schepen sinds 1912, hoe we vissen en wat er met de vangst gebeurt.">
+  <title>UK158 Willem Jacob | Kotter uit Urk, sinds 1912 in de familie</title>
+  <meta name="description" content="De officiële website van de UK158 Willem Jacob, een viskotter uit Urk. Bekijk alle schepen sinds 1912, hoe we op langoustines vissen en waar het schip nu vaart.">
+  <!-- %SITE% is het adres van de site en staat in vite.config.js -->
+  <link rel="canonical" href="%SITE%">
+  <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
-  <meta property="og:title" content="UK158 Willem Jacob – kotter van de familie Van Urk">
-  <meta property="og:description" content="Al sinds 1912 in de familie. Bekijk de schepen, de visserij en het werk aan boord.">
-  <meta property="og:image" content="https://sh4rakk.github.io/uk158/img/og-uk158.jpg">
-  <link rel="icon" type="image/png" href="/img/logo.png">
+  <meta property="og:site_name" content="UK158 Willem Jacob">
+  <meta property="og:url" content="%SITE%">
+  <meta property="og:title" content="UK158 Willem Jacob, al sinds 1912 in de familie">
+  <meta property="og:description" content="Bekijk de schepen, de visserij op langoustines en het werk aan boord van deze Urker kotter.">
+  <meta property="og:image" content="%SITE%img/og-uk158.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="De groene kotter UK158 Willem Jacob vaart met vlaggen en gasten door de haven">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/icoon-192.png">
+  <link rel="apple-touch-icon" href="/img/icoon-192.png">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "%SITE%#site",
+   "url": "%SITE%",
+   "name": "UK158 Willem Jacob",
+   "alternateName": [
+    "UK158",
+    "UK-158"
+   ],
+   "inLanguage": "nl-NL"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "%SITE%#pagina",
+   "url": "%SITE%",
+   "name": "UK158 Willem Jacob | Kotter uit Urk, sinds 1912 in de familie",
+   "description": "De officiële website van de UK158 Willem Jacob, een viskotter uit Urk. Bekijk alle schepen sinds 1912, hoe we op langoustines vissen en waar het schip nu vaart.",
+   "inLanguage": "nl-NL",
+   "isPartOf": {
+    "@id": "%SITE%#site"
+   },
+   "about": {
+    "@id": "%SITE%#schip"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "%SITE%img/uk158-haven.webp",
+    "width": 2000,
+    "height": 1325,
+    "creditText": "Danny Tax"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "%SITE%#familie",
+   "name": "UK158 Willem Jacob",
+   "url": "%SITE%",
+   "logo": "%SITE%img/logo.png",
+   "description": "Visserijbedrijf van de familie Van Urk uit Urk. Vist met de quadrig op langoustines.",
+   "foundingDate": "1912",
+   "founder": {
+    "@type": "Person",
+    "name": "Albert van Urk"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Urk",
+    "addressRegion": "Flevoland",
+    "addressCountry": "NL"
+   }
+  },
+  {
+   "@type": "Vehicle",
+   "@id": "%SITE%#schip",
+   "name": "UK158 Willem Jacob",
+   "alternateName": "UK-158",
+   "vehicleConfiguration": "Viskotter",
+   "description": "Groene viskotter uit Urk, in de vaart sinds 1993. Vist met vier netten (quadrig) op langoustines.",
+   "productionDate": "1993",
+   "color": "Groen",
+   "width": {
+    "@type": "QuantitativeValue",
+    "value": 7,
+    "unitCode": "MTR"
+   },
+   "identifier": [
+    {
+     "@type": "PropertyValue",
+     "propertyID": "IMO",
+     "value": "9019420"
+    },
+    {
+     "@type": "PropertyValue",
+     "propertyID": "Visserijnummer",
+     "value": "UK158"
+    }
+   ],
+   "image": [
+    "%SITE%img/uk158-haven.webp",
+    "%SITE%img/schip-1993-willem-jacob.webp"
+   ],
+   "owner": {
+    "@id": "%SITE%#familie"
+   },
+   "sameAs": "https://www.vesselfinder.com/vessels/details/9019420",
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "Lengte",
+     "value": 24,
+     "unitCode": "MTR"
+    }
+   ]
+  }
+ ]
+}
+  </script>
   <link rel="preload" as="image" href="/img/uk158-haven-telefoon.webp" media="(max-width: 480px) and (orientation: portrait)" fetchpriority="high">
   <link rel="preload" as="image" href="/img/uk158-haven.webp" media="not all and (max-width: 480px) and (orientation: portrait)" fetchpriority="high">
   <!-- Laadt het script niet (slecht bereik), dan tonen we alle schepen onder elkaar. -->
@@ -39,10 +150,10 @@
 
   <main id="inhoud">
     <section class="hero" id="top">
-      <picture><source media="(max-width: 480px) and (orientation: portrait)" srcset="/img/uk158-haven-telefoon.webp" width="720" height="795"><img class="hero__foto" src="/img/uk158-haven.webp" alt="De groene kotter UK158 Willem Jacob vaart met vlaggen en gasten door de haven" width="1200" height="795" fetchpriority="high"></picture>
+      <picture><source media="(max-width: 480px) and (orientation: portrait)" srcset="/img/uk158-haven-telefoon.webp" width="1200" height="1325"><img class="hero__foto" src="/img/uk158-haven.webp" alt="De groene kotter UK158 Willem Jacob vaart met vlaggen en gasten door de haven" width="2000" height="1325" fetchpriority="high"></picture>
       <div class="hero__tekst">
-        <h1>Al sinds 1912 in de familie</h1>
-        <p>De UK158 Willem Jacob is een kotter uit Urk. We vissen het hele jaar op langoustines.</p>
+        <h1><span class="hero__naam">UK158 Willem Jacob</span> Al sinds 1912 in de familie</h1>
+        <p>De UK158 Willem Jacob is een kotter uit Urk. We vissen het hele jaar op langoustines op de Noordzee.</p>
         <div class="hero__acties">
           <a class="knop" href="#schepen">Bekijk de schepen</a>
           <a class="knop knop--licht" href="#vissen">Zo vissen we</a>
@@ -61,6 +172,8 @@
           <div><dt>Ligplaats</dt><dd>Lauwersoog</dd></div>
           <div><dt>Vangst</dt><dd>Langoustines</dd></div>
           <div><dt>Vistuig</dt><dd>Quadrig</dd></div>
+          <div><dt>Bouwjaar</dt><dd>1993</dd></div>
+          <div><dt>Afmetingen</dt><dd>24 bij 7 meter</dd></div>
         </dl>
       </div>
       <div class="nu__foto"><div class="nu__laag"><img src="/img/schip-1993-willem-jacob.webp" alt="De UK158 van boven, varend door wit schuim" width="627" height="418" loading="lazy"></div></div>
@@ -100,7 +213,7 @@
     <section class="schepen" id="schepen" aria-labelledby="schepen-titel">
       <div class="vak">
         <h2 id="schepen-titel">Van houten botter tot kotter</h2>
-        <p class="inleiding">Zeven schepen sinds 1912. Kies een jaar.</p>
+        <p class="inleiding">Zeven schepen sinds 1912. <span class="bij-scrollen">Scroll verder of kies een jaar.</span><span class="zonder-scrollen">Kies een jaar.</span></p>
         <p class="alleen-voorlezen" role="status" data-melding></p>
         <ol class="vloot" data-vloot aria-label="Schepen per jaar">
           <li class="schip is-aan">
@@ -139,23 +252,25 @@
             <div class="schip__tekst"><h3>Willem Jacob</h3><p class="schip__periode">1993 – nu</p><p>Het schip van nu, groen met wit. Sinds 2004 vist het met vier netten op langoustines.</p></div>
           </li>
         </ol>
+        <p class="scrolltip" data-scrolltip aria-hidden="true"><span>Blijf scrollen voor meer schepen</span><svg viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></p>
       </div>
     </section>
 
     <section class="duik" id="vissen" aria-labelledby="vissen-titel" data-duik>
       <div class="duik__beeld">
-        <img src="/img/duik.webp" alt="Tekening: vier netten naast elkaar op de zeebodem, met kabels naar het schip" width="1600" height="1000" loading="lazy">
+        <img src="/img/duik.webp" alt="Tekening van de quadrig: vier netten op de zeebodem, met een scheerbord aan elke buitenkant en een klomp in het midden" width="1600" height="1000" loading="lazy">
         <canvas aria-hidden="true"></canvas>
         <button type="button" class="pauze" data-pauze aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauze__stop" d="M8 5v14M16 5v14"/><path class="pauze__speel" d="M8 5l11 7-11 7z"/></svg>Stop beweging</button>
+        <p class="scrolltip" data-scrolltip aria-hidden="true"><span>Blijf scrollen om verder te gaan</span><svg viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></p>
       </div>
       <div class="duik__tekst vak">
         <div class="duik__stuk">
           <h2 id="vissen-titel">Vier netten tegelijk</h2>
-          <p>Sinds 2004 vissen we met de quadrig. Scroll mee naar de bodem.</p>
+          <p>Sinds 2004 vissen we met de quadrig: vier netten naast elkaar achter één schip. Scroll mee naar de bodem.</p>
         </div>
         <div class="duik__stuk">
           <h3>Langs de kabels omlaag</h3>
-          <p>De kabels lopen van het schip naar de netten. Het schip trekt, de netten volgen.</p>
+          <p>Drie stalen vislijnen lopen van het schip naar de bodem. De buitenste twee trekken elk een scheerbord, dat de netten opzij openhoudt. De middelste trekt de klomp, een zware rol die alles aan de grond houdt.</p>
         </div>
         <div class="duik__stuk">
           <h3>Vier naast elkaar</h3>
@@ -170,115 +285,232 @@
 
     <section class="vissen vak" aria-labelledby="vroeger-titel">
       <h2 id="vroeger-titel">Zo visten we vroeger</h2>
-      <div class="vissen__vroeger">
-        <article>
+      <article class="tuig">
+        <div class="tuig__tekst">
           <h3>Boomkor, tot 2010</h3>
-          <p>Aan beide kanten van het schip hing een net aan een stalen boom. Daarmee vingen we vooral tong en schol.</p>
-        </article>
-        <article>
-          <h3>Puls, 2014 tot 2019</h3>
-          <p>Korte stroompulsen lieten de vis van de bodem opschrikken. Het tuig was lichter en kostte minder brandstof. De EU verbood het.</p>
-          <p>Wageningen University &amp; Research rekende uit wat een volledig verbod de Nederlandse pulsvloot zou kosten: 8,7 of 21,5 miljoen euro per jaar, afhankelijk van de vis- en brandstofprijs.</p>
-        </article>
-      </div>
-      <figure class="puls" data-puls>
-        <div class="puls__beeld">
-          <canvas aria-hidden="true"></canvas>
-          <span class="puls__naam" data-naam="-3.6,0.85,0.2" aria-hidden="true" hidden>Pulswing</span>
-          <span class="puls__naam" data-naam="2.5,0.15,-5.6" aria-hidden="true" hidden>Elektroden</span>
-          <span class="puls__naam" data-naam="0,1.05,-11" aria-hidden="true" hidden>Net</span>
-          <button type="button" class="pauze" data-pauze aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauze__stop" d="M8 5v14M16 5v14"/><path class="pauze__speel" d="M8 5l11 7-11 7z"/></svg>Stop beweging</button>
+          <p>Aan beide kanten van het schip hing een net aan een stalen boom. Daarmee vingen we vooral tong en schol. Die platvis ligt ingegraven in het zand, dus moet je hem eerst laten schrikken.</p>
         </div>
-        <figcaption>Zo werkte de pulswing, vereenvoudigd. Het tuig schuift over de bodem en de elektroden erachter geven korte stroompulsen. De platvis schrikt op en komt in het net.<span class="puls__draai" hidden> Sleep of veeg opzij om het tuig te draaien.</span></figcaption>
-      </figure>
+        <figure class="puls" data-tuig="boomkor">
+          <div class="puls__beeld">
+            <canvas aria-hidden="true"></canvas>
+            <span class="puls__naam" data-naam="-3,1.25,0.1" aria-hidden="true" hidden>Boom</span>
+            <span class="puls__naam" data-naam="6.1,1.2,-0.1" aria-hidden="true" hidden>Slof</span>
+            <span class="puls__naam" data-naam="2.2,0.3,-3.6" aria-hidden="true" hidden>Wekkerkettingen</span>
+            <span class="puls__naam" data-naam="0,1.05,-11" aria-hidden="true" hidden>Net</span>
+            <button type="button" class="pauze" data-pauze aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauze__stop" d="M8 5v14M16 5v14"/><path class="pauze__speel" d="M8 5l11 7-11 7z"/></svg>Stop beweging</button>
+          </div>
+          <figcaption>Zo werkte de boomkor, vereenvoudigd. De sloffen glijden over de bodem en houden de boom omhoog. De kettingen erachter woelen het zand los. De platvis schrikt op en komt in het net.<span class="puls__draai" hidden> Sleep of veeg opzij om het tuig te draaien.</span></figcaption>
+        </figure>
+      </article>
+      <article class="tuig">
+        <div class="tuig__tekst">
+          <h3>Puls, 2014 tot 2019</h3>
+          <p>Korte stroompulsen namen de plaats in van de zware kettingen. Het tuig was lichter en kostte minder brandstof. De EU verbood het.</p>
+          <p>Wageningen University &amp; Research rekende uit wat een volledig verbod de Nederlandse pulsvloot zou kosten: 8,7 of 21,5 miljoen euro per jaar, afhankelijk van de vis- en brandstofprijs.</p>
+        </div>
+        <figure class="puls" data-tuig="puls">
+          <div class="puls__beeld">
+            <canvas aria-hidden="true"></canvas>
+            <span class="puls__naam" data-naam="-3.6,0.85,0.2" aria-hidden="true" hidden>Pulswing</span>
+            <span class="puls__naam" data-naam="2.5,0.15,-5.6" aria-hidden="true" hidden>Elektroden</span>
+            <span class="puls__naam" data-naam="0,1.05,-11" aria-hidden="true" hidden>Net</span>
+            <button type="button" class="pauze" data-pauze aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauze__stop" d="M8 5v14M16 5v14"/><path class="pauze__speel" d="M8 5l11 7-11 7z"/></svg>Stop beweging</button>
+          </div>
+          <figcaption>Zo werkte de pulswing, vereenvoudigd. Het tuig schuift over de bodem en de elektroden erachter geven korte stroompulsen. De platvis schrikt op en komt in het net.<span class="puls__draai" hidden> Sleep of veeg opzij om het tuig te draaien.</span></figcaption>
+        </figure>
+      </article>
     </section>
 
     <section class="boord" id="aan-boord" aria-labelledby="boord-titel">
       <div class="vak boord__kop">
         <div>
           <h2 id="boord-titel">Van dek tot vrachtwagen</h2>
-          <p class="inleiding">Als de netten binnen zijn, begint het echte werk.</p>
+          <p class="inleiding">Als de netten binnen zijn, begint het echte werk. Reis mee met de mand langoustines, van het dek tot op de kade.</p>
         </div>
       </div>
-      <div class="reis">
-      <div class="reis__podium">
-      <ol class="rail" tabindex="0" aria-label="Tien stappen van de vangst">
-        <li class="stap">
+      <div class="vak reis">
+        <figure class="reis__schip" data-doorsnede>
+          <svg viewBox="130 150 800 560" aria-hidden="true">
+            <defs>
+              <pattern id="kreeft" width="11" height="8" patternUnits="userSpaceOnUse"><rect width="11" height="8" fill="#d5623a"/><path d="M1 3q3-3 6 0M5 7q3-2.5 5.5-.5" fill="none" stroke="#f3a57c" stroke-width="1.5" stroke-linecap="round"/><path d="M8 2l2-1M2 6.5l2 .5" stroke="#8f3217" stroke-linecap="round"/></pattern>
+              <linearGradient id="lucht" x2="0" y2="1"><stop stop-color="#b9d8dc"/><stop offset="1" stop-color="#e6f1ea"/></linearGradient>
+              <linearGradient id="diepte" x2="0" y2="1"><stop stop-color="#2c8071"/><stop offset="1" stop-color="#0b3d35"/></linearGradient>
+              <g id="man"><path d="M-7-25h6V0h-8v-3zM1-25h6v22l2 3H1z" fill="#e3b62c"/><path d="M-9-44q0-5 5-5h8q5 0 5 5l-1 21h-16z" fill="#ee5426"/><path d="M-8.5-34h17" stroke="#f4e04a" stroke-width="3"/><circle cy="-54" r="6.5" fill="#24302d"/><path d="M1-58q5 1 5 5t-5 4z" fill="#eab692"/><path d="M1-42l7 9 9 1" fill="none" stroke="#ee5426" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="-32" r="3.2" fill="#1f7a4b"/></g>
+              <g id="kist"><path d="M0-13h30l-2 13H2z"/><path d="M1-13q7-6 14-4 9-3 14 4z" style="fill:url(#kreeft)"/><path d="M0-13h30M9-6h12" stroke="#000" stroke-opacity=".28" stroke-width="2"/></g>
+            </defs>
+            <g>
+              <rect x="-1500" y="-900" width="4600" height="1520" fill="url(#lucht)"/>
+              <rect x="-1500" y="600" width="4600" height="1300" fill="url(#diepte)"/>
+              <!-- Kade met vrachtwagen -->
+              <path d="M925 573h2200v1400H925z" fill="#8d938c"/><path d="M925 573h2200v12H925z" fill="#b9beb4"/><path d="M940 585v400M1010 585v400M1080 585v400M1150 585v400" stroke="#7c827b" stroke-width="3"/>
+              <path d="M950 573v-13q0-7 8-7t8 7v13z" fill="#2b3330"/>
+              <g data-kamer="4">
+                <path d="M1010 432h318v116h-318z" fill="#f7f8f4"/><path d="M1010 440h150v98h-150z" fill="#586460"/><path d="M1010 440h150l-14 10h-136zM1010 538h150l-14-8h-136z" fill="#414c48"/>
+                <path d="M1010 548h318v8h-318z" fill="#39423f"/><path d="M1336 462h42q12 0 15 12l8 34v48h-65z" fill="#0f6a2c"/><path d="M1360 472h16q8 0 10 8l6 24h-32z" fill="#20312f"/><path d="M1180 480h130M1180 490h90" stroke="#0f6a2c" stroke-width="5"/>
+                <g fill="#1d2422"><circle cx="1215" cy="559" r="14"/><circle cx="1249" cy="559" r="14"/><circle cx="1283" cy="559" r="14"/><circle cx="1366" cy="559" r="14"/></g><g fill="#a9b0ab"><circle cx="1215" cy="559" r="5"/><circle cx="1249" cy="559" r="5"/><circle cx="1283" cy="559" r="5"/><circle cx="1366" cy="559" r="5"/></g>
+                <path d="M1030 532h80v6h-80z" fill="#1c5c9c"/>
+                <g fill="#fff" stroke="#b9c3bd"><path d="M1034 519h24v13h-24zM1059 519h24v13h-24zM1084 519h24v13h-24zM1059 506h24v13h-24z"/></g>
+                <use href="#man" transform="translate(1150 573) scale(-1 1)"/>
+              </g>
+              <!-- Water achter het schip -->
+              <path class="golf" d="M-1500 600q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0q20-7 40 0t40 0V606H-1500z" fill="#bfe0d6" opacity=".55"/>
+              <!-- Masten en bomen -->
+              <g fill="none" stroke-linecap="round"><path d="M384 236L232 462M464 226L764 148M464 238L764 154M764 186L770 480M232 186L180 450M232 186L384 232" stroke="#39423f" stroke-width="1.5"/><path d="M432 92v100" stroke="#eef1ee" stroke-width="7"/><path d="M418 130h34M424 160h20" stroke="#eef1ee" stroke-width="4"/><path d="M398 478L392 232M450 478L452 232" stroke="#d6a54a" stroke-width="13"/><path d="M380 232h84" stroke="#d6a54a" stroke-width="20"/><path d="M396 360h56M300 478l94-150" stroke="#d6a54a" stroke-width="7"/><path d="M476 466L762 154" stroke="#d6a54a" stroke-width="11"/><path d="M388 222v-24h78v24M414 222v-24M440 222v-24" stroke="#d6a54a" stroke-width="3"/></g>
+              <circle cx="764" cy="152" r="10" fill="#8f2019"/><circle cx="478" cy="466" r="10" fill="#8f2019"/><path d="M764 160v22" stroke="#39423f" stroke-width="1.5"/><circle cx="764" cy="186" r="8" fill="#8f2019"/>
+              <!-- Stuurhuis -->
+              <path d="M622 382l10-96h26l10 96z" fill="#c8382a"/><path d="M608 322h74M614 300h62" stroke="#c8382a" stroke-width="5"/><circle cx="645" cy="270" r="11" fill="#fff"/>
+              <path d="M566 498V392q0-8 8-8h186q8 0 9 8l8 106z" fill="#f6f7f3"/><path d="M560 384h216v8H560z" fill="#e3e8e1"/><path d="M566 448h206" stroke="#c8382a" stroke-width="3"/>
+              <g fill="#1d2f2e"><rect x="573" y="402" width="31" height="30" rx="5"/><rect x="610" y="402" width="31" height="30" rx="5"/><rect x="647" y="402" width="31" height="30" rx="5"/><rect x="684" y="402" width="26" height="30" rx="5"/><rect x="716" y="402" width="26" height="30" rx="5"/></g>
+              <path d="M570 498h208v60H570z" fill="#d9a94e"/><g fill="#1d2f2e" stroke="#b98a34" stroke-width="3"><circle cx="680" cy="520" r="8"/><circle cx="708" cy="520" r="8"/><circle cx="736" cy="520" r="8"/><circle cx="764" cy="520" r="8"/></g><rect x="590" y="506" width="26" height="52" rx="3" fill="#b98a34"/>
+              <path d="M786 532v-70h-24l4-14h50v10h-16v74z" fill="#d6a54a"/><path d="M784 500h92v32M830 500v32M784 516h92" fill="none" stroke="#f6f7f3" stroke-width="3"/>
+              <!-- Romp, opengewerkt -->
+              <path d="M157 452q70 14 283 32v82h124v-31q160 12 321 0v50q0 28-36 34l-26 30H300q-62-4-86-96-34-50-57-101z" fill="#0c7a33"/>
+              <path d="M222 600h661q-6 15-34 19l-26 30H300q-52-4-78-49z" fill="#8f2019"/>
+              <path d="M157 452q70 14 283 32" fill="none" stroke="#f6f7f3" stroke-width="5"/><path d="M180 452v-26h250v48M215 426v30M255 426v34M295 426v38M335 426v41M385 426v46" fill="none" stroke="#f6f7f3" stroke-width="3"/>
+              <path d="M172 474l26 6 12 26-14-4z" fill="#1b4d8f" stroke="#fff" stroke-width="2"/>
+              <path d="M440 504h132v56H440z" fill="#0a5526"/><path d="M440 504q62 24 124 31" fill="none" stroke="#2f9a50" stroke-width="4"/>
+              <!-- Schroef en roer -->
+              <path d="M800 612h76v18h-18l-8 8h-50z" fill="#8f2019"/><path d="M822 634h30v34h-30z" fill="#6f1711"/><path d="M836 636v30" stroke="#caa24a" stroke-width="5"/><path d="M856 626h14v44h-14z" fill="#8f2019"/>
+              <!-- 1: aan dek -->
+              <g data-kamer="1">
+                <path d="M440 560h132v7H440z" fill="#8a5a34"/>
+                <path d="M476 534q18-13 38-9 22-5 40 9v12h-78z" fill="url(#kreeft)"/><g fill="#e6e4da" stroke="#a9a597"><path d="M492 530q6-5 13-1l4-3v7l-4-2q-7 3-13-1zM528 533q7-6 14-1l4-3v8l-4-3q-7 3-14-1z"/></g>
+                <path d="M470 536h90l-4 24h-82z" fill="#a9b3b0"/><path d="M470 536h90M486 541l-2 15M515 541v15M544 541l2 15" stroke="#7d8784" stroke-width="2.5"/>
+                <path d="M478 552L424 510" stroke="#7d8784" stroke-width="8"/><path d="M478 552L424 510" stroke="#dfe5e2" stroke-width="3" stroke-dasharray="3 4"/>
+              </g>
+              <!-- 2: binnen, onder de bak -->
+              <path d="M212 484l216 12v71H242q-20-37-30-83z" fill="#1c302b"/>
+              <g data-kamer="2">
+                <path d="M212 484l216 12v64H238q-16-34-26-76z" fill="#f3f1e7"/><path d="M238 560h190v7H242z" fill="#707a76"/><path d="M232 490h60M330 496h60" stroke="#fff" stroke-width="5"/><path d="M232 493h60M330 499h60" stroke="#e9d98c" stroke-width="2"/>
+                <use href="#man" transform="translate(386 560) scale(-1 1)"/><use href="#man" transform="translate(318 560) scale(1 1)"/>
+                <path d="M322 536h62l-5 9h-52zM346 545h14v15h-14z" fill="#97a29f"/><path d="M326 536q12-9 27-6 14-4 27 6z" fill="url(#kreeft)"/>
+                <path d="M276 496v22h-10v6" fill="none" stroke="#7d8784" stroke-width="4"/><path class="straal" d="M263 526v20M267 526v20M271 526v20" stroke="#5aa9c4" stroke-width="1.8" stroke-dasharray="5 3"/>
+              </g>
+              <!-- 3: visruim -->
+              <path d="M400 500h26v74h270v66H400z" fill="#1c302b"/>
+              <g data-kamer="3">
+                <path d="M400 574h296v66H400z" fill="#e4eef0"/><path d="M400 574h296v5H400z" fill="#b7c9cd"/><g stroke="#c6d6d9" stroke-width="2"><path d="M520 579v61M580 579v61M640 579v61"/></g>
+                <path d="M400 500h26v140h-26z" fill="#cfd9d8"/><path d="M403 500v140M423 500v140" stroke="#7d8784" stroke-width="3"/><path d="M413 500v136" stroke="#7d8784" stroke-dasharray="4 3"/>
+                <use href="#man" transform="translate(444 640) scale(1 1)"/>
+                <g fill="#a9b3b0"><path d="M464 606h28v34h-28zM496 606h28v34h-28z"/></g><path d="M464 606h28M496 606h28M464 616h28M496 616h28" stroke="#7d8784" stroke-width="2.5"/>
+                <path d="M536 634h32v6h-32zM564 600h3v36h-3z" fill="#7d8784"/><rect x="549" y="587" width="28" height="18" rx="2" fill="#2d5c7d"/><text x="563" y="599" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">20,40</text>
+                <use href="#kist" x="584" y="640" fill="#e2512a"/><use href="#kist" x="584" y="626" fill="#f0c22e"/><use href="#kist" x="616" y="640" fill="#e2512a"/><use href="#kist" x="616" y="626" fill="#e2512a"/><use href="#kist" x="600" y="612" fill="#f0c22e"/>
+                <path d="M654 622h38v4h-38zM657 626h3v14h-3zM686 626h3v14h-3z" fill="#7d8784"/>
+              </g>
+              <path d="M708 576h104v58H708z" fill="#153c2a"/><path d="M722 634v-30h14v-9h44v9h14v30zM794 618h28" fill="#2f6a4c" stroke="#2f6a4c" stroke-width="5"/>
+              <!-- De mand die met je meereist -->
+              <g class="mand" data-mand>
+                <g data-als="mand"><path d="M-10-15q5-6 10-5 6-2 10 5z" fill="url(#kreeft)"/><path d="M-12-15h24L8 0H-8z" fill="#f2581d"/><path d="M-12-15h24M-9-9H9M-8-5H8" stroke="#b83a0c" stroke-width="1.6"/></g>
+                <g data-als="doos"><path d="M-14-11h28V0h-28z" fill="#fff" stroke="#aab5af"/><path d="M-12-11q6-5 12-3 6-2 12 3z" fill="url(#kreeft)"/></g>
+              </g>
+            </g>
+          </svg>
+          <figcaption class="reis__waar"><span data-waar>De UK158, opengewerkt</span><span class="reis__teller" data-teller>10 stappen</span></figcaption>
+          <p class="scrolltip" data-scrolltip aria-hidden="true"><span>Blijf scrollen om verder te gaan</span><svg viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></p>
+          <div class="reis__balk" aria-hidden="true"><i data-balk></i></div>
+        </figure>
+        <ol class="stappen" data-stappen>
+        <li class="stap" data-plek="Aan dek">
           <div class="stap__foto"><img src="/img/vangst-storten.webp" alt="Bak vol langoustines aan dek" width="627" height="470" loading="lazy"></div>
-          <h3><span class="alleen-voorlezen">Stap 1: </span>Storten</h3>
+          <h3><span class="stap__nr"><span class="alleen-voorlezen">Stap </span>1<span class="alleen-voorlezen">: </span></span>Storten</h3>
           <p>De vangst komt uit de netten en gaat in de bak aan dek.</p>
         </li>
-        <li class="stap">
+        <li class="stap" data-plek="Aan dek">
           <div class="stap__foto"><img src="/img/vangst-soorten.webp" alt="Langoustines en platvis door elkaar" width="627" height="836" loading="lazy"></div>
-          <h3><span class="alleen-voorlezen">Stap 2: </span>De vangst</h3>
+          <h3><span class="stap__nr"><span class="alleen-voorlezen">Stap </span>2<span class="alleen-voorlezen">: </span></span>De vangst</h3>
           <p>Naast langoustines zit er ook schol, tarbot en griet in.</p>
         </li>
-        <li class="stap">
+        <li class="stap" data-plek="Binnen">
           <div class="stap__foto"><img src="/img/sorteren-strippen.webp" alt="Drie bemanningsleden sorteren vis aan een ronde tafel" width="627" height="470" loading="lazy"></div>
-          <h3><span class="alleen-voorlezen">Stap 3: </span>Sorteren en strippen</h3>
+          <h3><span class="stap__nr"><span class="alleen-voorlezen">Stap </span>3<span class="alleen-voorlezen">: </span></span>Sorteren en strippen</h3>
           <p>Het meeste werk. Alles wordt gesorteerd en de ingewanden gaan uit de vis.</p>
         </li>
-        <li class="stap">
+        <li class="stap" data-plek="Binnen">
           <div class="stap__foto"><img src="/img/spoelen.webp" alt="Oranje mand met langoustines onder de kraan" width="627" height="836" loading="lazy"></div>
-          <h3><span class="alleen-voorlezen">Stap 4: </span>Spoelen</h3>
+          <h3><span class="stap__nr"><span class="alleen-voorlezen">Stap </span>4<span class="alleen-voorlezen">: </span></span>Spoelen</h3>
           <p>De vis en de langoustines worden goed schoongespoeld.</p>
         </li>
-        <li class="stap">
+        <li class="stap" data-plek="In het visruim">
           <div class="stap__foto"><img src="/img/lift-visruim.webp" alt="Mand met langoustines bij de lift" width="627" height="470" loading="lazy"></div>
-          <h3><span class="alleen-voorlezen">Stap 5: </span>Naar het visruim</h3>
+          <h3><span class="stap__nr"><span class="alleen-voorlezen">Stap </span>5<span class="alleen-voorlezen">: </span></span>Naar het visruim</h3>
           <p>Een lift brengt de manden naar de gekoelde ruimte onderin.</p>
         </li>
-        <li class="stap">
+        <li class="stap" data-plek="In het visruim">
           <div class="stap__foto"><img src="/img/dippen-koelen.webp" alt="Bemanningslid zet een mand in een ketel" width="627" height="470" loading="lazy"></div>
-          <h3><span class="alleen-voorlezen">Stap 6: </span>Dippen en koelen</h3>
+          <h3><span class="stap__nr"><span class="alleen-voorlezen">Stap </span>6<span class="alleen-voorlezen">: </span></span>Dippen en koelen</h3>
           <p>De langoustines worden gedipt en voorgekoeld.</p>
         </li>
-        <li class="stap">
+        <li class="stap" data-plek="In het visruim">
           <div class="stap__foto"><img src="/img/wegen.webp" alt="Scherm van de weegschaal met 20,40 kilo" width="627" height="470" loading="lazy"></div>
-          <h3><span class="alleen-voorlezen">Stap 7: </span>Wegen</h3>
+          <h3><span class="stap__nr"><span class="alleen-voorlezen">Stap </span>7<span class="alleen-voorlezen">: </span></span>Wegen</h3>
           <p>Daarna gaat alles over de weegschaal.</p>
         </li>
-        <li class="stap">
+        <li class="stap" data-plek="In het visruim">
           <div class="stap__foto"><img src="/img/viskisten.webp" alt="Gestapelde oranje en gele viskisten" width="627" height="470" loading="lazy"></div>
-          <h3><span class="alleen-voorlezen">Stap 8: </span>Opslaan</h3>
+          <h3><span class="stap__nr"><span class="alleen-voorlezen">Stap </span>8<span class="alleen-voorlezen">: </span></span>Opslaan</h3>
           <p>Het meeste gaat in viskisten het ruim in.</p>
         </li>
-        <li class="stap">
+        <li class="stap" data-plek="In het visruim">
           <div class="stap__foto"><img src="/img/op-maat.webp" alt="Witte doos met netjes gelegde langoustines" width="627" height="470" loading="lazy"></div>
-          <h3><span class="alleen-voorlezen">Stap 9: </span>Op maat</h3>
+          <h3><span class="stap__nr"><span class="alleen-voorlezen">Stap </span>9<span class="alleen-voorlezen">: </span></span>Op maat</h3>
           <p>Wil een klant het anders verpakt? Dat kan ook.</p>
         </li>
-        <li class="stap">
+        <li class="stap" data-plek="Op de kade">
           <div class="stap__foto"><img src="/img/transport.webp" alt="Open vrachtwagen met dozen vis" width="627" height="470" loading="lazy"></div>
-          <h3><span class="alleen-voorlezen">Stap 10: </span>Transport</h3>
+          <h3><span class="stap__nr"><span class="alleen-voorlezen">Stap </span>10<span class="alleen-voorlezen">: </span></span>Transport</h3>
           <p>In Lauwersoog staat de vrachtwagen klaar. Die rijdt de vangst naar Urk.</p>
         </li>
       </ol>
-      <div class="vak boord__knoppen">
-        <p class="teller"><span data-teller>Stap 1 van 10</span></p>
-        <div class="boord__pijlen">
-          <button type="button" class="rond" data-rail="-1" aria-label="Vorige stap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <button type="button" class="rond" data-rail="1" aria-label="Volgende stap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-      </div>
       </div>
     </section>
 
     <section class="familie vak" id="familie" aria-labelledby="familie-titel">
-      <img src="/img/nieuwe-generatie.webp" alt="Jim en Tom met een visser op een houten schip, in Urker kleding" width="627" height="420" loading="lazy">
+      <img src="/img/nieuwe-generatie.webp" alt="Jim en Tom met Jacob op een houten schip, in Urker kleding" width="627" height="420" loading="lazy">
       <div>
-        <h2 id="familie-titel">Jim en Tom zijn de volgende</h2>
-        <p>Albert begon in 1912. Zijn zoon Willem nam het over, en daarna A. van Urk.</p>
+        <h2 id="familie-titel">De nieuwe generatie</h2>
+        <p>Albert begon in 1912. Zijn zoon Willem nam het over, en daarna A. van Urk. Nu is Jacob de schipper.</p>
       </div>
     </section>
   </main>
 
-  <footer class="voet">
+  <footer class="voet" data-voet>
+    <div class="voet__zee" aria-hidden="true">
+      <div class="voet__golf voet__golf--achter"></div>
+      <div class="voet__vaart" data-vaart>
+        <svg class="voet__schip" viewBox="0 0 360 240">
+          <g fill="none" stroke="#5d6b62" stroke-width="1.5"><path d="M150 52 44 158M150 52 228 34M228 74 336 146M150 52 222 78"/></g>
+          <path fill="#c8201f" d="M118 120 124 76h12l6 44z"/><circle cx="130" cy="69" r="8" fill="#dfe7e1"/>
+          <path fill="#22302a" d="M84 100h9v20h-9z"/>
+          <path fill="#e3b550" d="M40 154h150v16H40zM213 78h8v88h-8zM236 78h8v86h-8zM206 72h46v7h-46zM219 108h20v5h-20zM219 136h20v5h-20z"/>
+          <path stroke="#9db0a4" stroke-width="4" d="M229 72V28"/><path stroke="#9db0a4" stroke-width="4" d="M216 28h26"/>
+          <path fill="#fff" stroke="#b9c8bd" d="M70 120h118v34H70z"/><path fill="#c8201f" d="M66 116h126v5H66z"/>
+          <path fill="#22302a" d="M78 127h14v11H78zM97 127h14v11H97zM116 127h14v11h-14zM135 127h14v11h-14zM154 127h14v11h-14zM172 127h12v11h-12z"/>
+          <path stroke="#e3b550" stroke-width="7" stroke-linecap="round" d="M200 164 150 54"/><circle cx="150" cy="52" r="7" fill="#c8201f"/>
+          <path fill="none" stroke="#8fa397" stroke-width="2" d="M252 152l88-18M262 163v-13M284 158v-13M306 153v-13M328 148v-12"/>
+          <path fill="#12853a" d="M14 166h196c50-2 98-9 136-20l-27 76H24z"/><path fill="#8e2420" d="M22 210h301l-10 30H26z"/>
+          <path fill="none" stroke="#fff" stroke-width="3" d="M212 165c48-2 96-9 133-19"/>
+          <text x="208" y="194" fill="#fff" font-size="23" font-weight="800">UK-158</text>
+        </svg>
+      </div>
+      <div class="voet__golf voet__golf--voor"></div>
+    </div>
     <div class="vak">
+      <div class="voet__contact">
+        <h2>Vraag over het schip?</h2>
+        <div>
+          <p>Stuur gerust een mail. Je bericht komt aan bij Fokke, de maker van deze site.</p>
+          <div class="voet__knoppen">
+            <a class="knop" href="mailto:tankfokke10@gmail.com?subject=Vraag%20over%20de%20UK158">Stuur een mail</a>
+            <button type="button" class="knop knop--licht" data-kopieer="tankfokke10@gmail.com" hidden>Kopieer het adres</button>
+          </div>
+          <p class="voet__adres">tankfokke10@gmail.com</p>
+          <p class="alleen-voorlezen" role="status" data-kopieer-melding></p>
+        </div>
+      </div>
       <p class="voet__nummer" aria-hidden="true"><span>U</span><span>K</span><span>1</span><span>5</span><span>8</span></p>
       <div class="voet__rij">
         <p>UK158 Willem Jacob, familie Van Urk, Urk</p>
+        <button type="button" class="pauze" data-pauze data-voet-pauze aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauze__stop" d="M8 5v14M16 5v14"/><path class="pauze__speel" d="M8 5l11 7-11 7z"/></svg>Stop beweging</button>
         <a href="mailto:tankfokke10@gmail.com" class="maker">Made by Fokke</a>
         <a href="#top">Terug naar boven</a>
       </div>

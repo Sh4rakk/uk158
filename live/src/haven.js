@@ -15,7 +15,7 @@ const HAVEN = {
 }
 // Van boven: het schuim waaiert vanaf de boeg naar achteren en opzij.
 const LUCHT = {
-  masker: 'img/lucht-masker.webp', maat: [627, 418], draai: [320, 190], rol: [0.008, 0.004], deining: 1.6, tempo: 0.2,
+  masker: 'img/lucht-masker.webp', maat: [627, 418], draai: [320, 204], rol: [0.008, 0.004], deining: 1.6, tempo: 0.2,
   stroom: `(vec2(-.42, -.62) + vec2(sign(zij), sign(zij) * -.25) * smoothstep(0., 90., abs(zij)) * .55) * 30.`, dichtbij: '.42',
 }
 export const haven = (foto) => leef(foto, HAVEN)
@@ -24,8 +24,12 @@ export const lucht = (foto) => leef(foto, LUCHT)
 async function leef(foto, plaat) {
   const [beeld, masker] = await Promise.all([laad(foto.currentSrc), laad(new URL(plaat.masker, document.baseURI).href)])
   const doek = document.createElement('canvas')
-  doek.width = beeld.naturalWidth
-  doek.height = beeld.naturalHeight
+  // Niet meer beeldpunten tekenen dan het scherm laat zien, maar ook niet minder dan 0,6 keer de foto
+  const [bw, bh] = [beeld.naturalWidth, beeld.naturalHeight]
+  const past = Math.max(foto.clientWidth / bw, foto.clientHeight / bh) * Math.min(devicePixelRatio, 2)
+  const schaal = Math.min(1, Math.max(0.6, past))
+  doek.width = Math.round(bw * schaal)
+  doek.height = Math.round(bh * schaal)
   doek.className = `${foto.className} levend`
   doek.setAttribute('aria-hidden', 'true')
   const gl = doek.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' })
@@ -81,8 +85,8 @@ async function leef(foto, plaat) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
     gl.uniform1i(u[naam], i)
   })
-  // De telefoonfoto begint op 320 px en is 720 px breed.
-  gl.uniform2f(u.snede, ...(plaat === HAVEN && beeld.naturalWidth < 1000 ? [320, 720] : [0, plaat.maat[0]]))
+  // De telefoonfoto staat rechtop: die begint op 320 van de 1200 en is 720 breed.
+  gl.uniform2f(u.snede, ...(plaat === HAVEN && bw < bh ? [320, 720] : [0, plaat.maat[0]]))
   gl.viewport(0, 0, doek.width, doek.height)
   const teken = (t) => {
     gl.uniform1f(u.t, t)

@@ -51,6 +51,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(4 20 11 / .55), transparent 9rem), linear-gradient(75deg, rgb(4 20 11 / .88) 5%, rgb(4 20 11 / .5) 35%, transparent 60%); }
 .hero__tekst { position: relative; z-index: 1; width: 100%; max-width: 90rem; margin-inline: auto; padding: 7rem var(--rand) clamp(2.5rem, 6vw, 5rem); }
 .hero h1 { max-width: 8.5ch; }
+.hero__naam { display: block; max-width: none; margin-bottom: .9rem; font-size: clamp(1.25rem, 2vw, 1.75rem); font-stretch: 105%; letter-spacing: -.015em; line-height: 1.2; white-space: nowrap; }
 .hero p { margin-top: 1.5rem; max-width: 34ch; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.45; }
 .hero__acties { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 
@@ -116,6 +117,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .schip__foto, .schip__tekst { visibility: hidden; }
 .is-aan .schip__foto, .is-aan .schip__tekst, .was-aan .schip__foto, .was-aan .schip__tekst { visibility: visible; }
 .schip__foto { position: relative; touch-action: pan-y pinch-zoom; }
+.schip__volgende { display: none; position: absolute; right: .75rem; bottom: .75rem; min-height: 3rem; padding: .5rem 1.25rem; box-shadow: 0 2px 14px rgb(4 20 11 / .35); font-variant-numeric: tabular-nums; }
 .schip__periode { font-weight: 600; color: #b9dcbb; font-variant-numeric: tabular-nums; }
 .schip__tekst p + p { margin-top: .6rem; max-width: 44ch; }
 .schip__jaar { font-weight: 700; font-stretch: 112%; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -136,6 +138,33 @@ p { max-width: 62ch; text-wrap: pretty; }
   .schip__tekst { top: calc(var(--foto) * .75 + 1.5rem); }
 }
 
+
+/* Op een groot scherm blijft dit deel staan terwijl je door de jaren scrolt (zie 'vast' in main.js).
+   De voorwaarde hieronder en die in main.js moeten gelijk blijven. */
+.bij-scrollen, .scrolltip { display: none; }
+@media (min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .js .schepen {
+    --baan: 290svh;
+    /* Onderin blijft 3rem vrij voor de uitleg */
+    --foto: clamp(22rem, min(47vw, (100svh - 21.25rem) * 1.33), 42rem);
+    --boven: max(5.25rem, (100svh + 1.4rem - var(--foto) * .75 - 12rem) / 2);
+  }
+  .js .schepen::after { content: ""; display: block; height: var(--baan); }
+  .js .schepen > .vak { position: sticky; top: var(--boven); }
+  .js .bij-scrollen { display: inline; }
+  .js .schepen .scrolltip { display: flex; top: calc(100svh - var(--boven) - 3.1rem); }
+  .js .zonder-scrollen { display: none; }
+}
+
+/* Uitleg onderin het scherm: waarom de pagina even blijft staan */
+.scrolltip { position: absolute; z-index: 2; left: 50%; translate: -50% 0; align-items: center; gap: .5rem; width: max-content; color: #fff; font-size: 1.45rem; font-weight: 650; line-height: 1.3; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.duik .scrolltip { bottom: 1.4rem; margin: 0; max-width: none; font-size: 1.45rem; line-height: 1.3; }
+.is-levend .scrolltip { display: flex; }
+.js .reis .scrolltip { display: flex; bottom: 1.5rem; margin: 0; max-width: none; font-size: 1.45rem; line-height: 1.3; }
+.scrolltip.is-zichtbaar { opacity: 1; }
+.scrolltip svg { flex: none; width: 1.15em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.scrolltip.is-zichtbaar svg { animation: wijs 2s ease-in-out infinite; }
+@keyframes wijs { 50% { transform: translateY(.25rem); } }
 
 /* De duik. Zonder WebGL of met 'minder beweging': één beeld met de tekst eronder. */
 .duik { position: relative; background: var(--diep); color: #fff; }
@@ -168,11 +197,13 @@ p { max-width: 62ch; text-wrap: pretty; }
 
 /* Vroeger */
 .vissen { padding-block: var(--sectie); }
-.vissen__vroeger { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(1.75rem, 5vw, 5rem); margin-top: clamp(3rem, 6vw, 5rem); }
-.vissen__vroeger p { margin-top: .7rem; }
+.tuig { margin-top: clamp(3rem, 6vw, 5rem); }
+.tuig + .tuig { margin-top: clamp(4rem, 8vw, 7rem); }
+.tuig h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.tuig__tekst p { margin-top: .7rem; }
 
 /* Puls: de pulswing in 3D. Zonder WebGL of met 'minder beweging' blijft alleen het onderschrift. */
-.puls { margin-top: clamp(3rem, 6vw, 5rem); }
+.puls { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
 .puls__beeld { position: relative; aspect-ratio: 16 / 9; min-height: 20rem; max-height: 82svh; width: 100%; overflow: hidden; border-radius: var(--rond); background: linear-gradient(#2c6653, #0b3a2b 55%, #3c4a2f 55%, #29331f); }
 .puls__beeld canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; touch-action: pan-y pinch-zoom; cursor: grab; }
 .puls__beeld canvas:active { cursor: grabbing; }
@@ -184,25 +215,38 @@ p { max-width: 62ch; text-wrap: pretty; }
 .puls.is-stil { margin-top: 1.5rem; }
 .puls :focus-visible { outline-color: #fff; }
 
-/* Aan boord: een strook foto's van dek tot vrachtwagen */
-.boord { background: var(--mist); padding-block: var(--sectie) clamp(3rem, 6vw, 5rem); }
-.boord__kop { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
-.rail { position: relative; --zij: max(var(--rand), calc((100vw - 90rem) / 2 + var(--rand))); --tussen: 1.25rem; display: flex; gap: var(--tussen); margin-top: clamp(2rem, 4vw, 3.5rem); padding: 0 var(--zij) .5rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--zij); scrollbar-width: none; }
-.rail::-webkit-scrollbar { display: none; }
-.rail:focus-visible { outline-offset: -3px; }
-.stap { flex: 0 0 clamp(16rem, 25vw, 21rem); scroll-snap-align: start; }
-/* Een nieuw deel begint iets verder: de lijn breekt daar even */
-
-
-.stap__foto { background: #d5e3d5; overflow: hidden; border-radius: var(--rond); margin-bottom: 1.1rem; }
-.stap__foto img { width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: transform .7s var(--ease); }
+/* Aan boord: de opengewerkte kotter blijft staan, de stappen schuiven erlangs */
+.boord { background: var(--mist); padding-block: var(--sectie); }
+.reis { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.reis__schip { position: sticky; top: 5.4rem; align-self: start; height: min(44rem, calc(100svh - 7rem)); overflow: hidden; border-radius: var(--rond); background: #cfe3e2; color: #fff; }
+.reis__schip > svg { display: block; width: 100%; height: 100%; }
+.reis__schip text { font-family: inherit; }
+.reis__waar { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 4rem 1.5rem 4.4rem; background: linear-gradient(transparent, rgb(4 28 20 / .86) 48%); font-size: 1.35rem; font-weight: 650; letter-spacing: -.01em; }
+.reis__teller { font-size: 1rem; font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reis__balk { position: absolute; inset: auto 0 0; height: 6px; background: rgb(255 255 255 / .22); }
+.reis__balk i { display: block; height: 100%; background: #f2581d; transform: scaleX(0); transform-origin: 0 0; }
+.mand { visibility: hidden; }
+.mand.is-onderweg { visibility: visible; }
+.mand [data-als="doos"], .mand.is-doos [data-als="mand"] { display: none; }
+.mand.is-doos [data-als="doos"] { display: inline; }
+.reis__schip [data-kamer] { transition: opacity .6s; }
+/* De binnenruimtes waar je niet bent worden donker */
+.reis__schip[data-nu] :is([data-kamer="2"], [data-kamer="3"]):not(.is-nu) { opacity: .45; }
+@media (prefers-reduced-motion: no-preference) {
+  .reis__balk i { transition: transform .6s var(--ease); }
+  .reis__schip.is-in-beeld .straal { animation: straal .5s linear infinite; }
+}
+@keyframes straal { to { stroke-dashoffset: -8; } }
+.stappen { display: grid; gap: clamp(3.5rem, 12svh, 7rem); }
+.stap { scroll-margin-top: 6rem; }
+.stap:last-child { min-height: min(44rem, calc(100svh - 7rem)); } /* zo blijft de kotter staan tot en met de laatste stap */
+.stap__foto { background: #d5e3d5; overflow: hidden; border-radius: var(--rond); margin-bottom: 1.25rem; }
+.stap__foto img { width: 100%; max-height: 72svh; object-fit: cover; transition: transform .7s var(--ease); }
 @media (hover: hover) { .stap:hover img { transform: scale(1.03); } }
-.stap p { margin-top: .4rem; }
-
-/* Onder de strook: de teller en de pijlen */
-.boord__knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.75rem; }
-.teller { margin-left: auto; color: var(--zacht); font-variant-numeric: tabular-nums; }
-.boord__pijlen { display: flex; gap: .75rem; }
+.stap h3 { display: flex; align-items: center; gap: .75rem; font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.stap__nr { flex: none; display: grid; place-items: center; min-width: 2.5rem; height: 2.5rem; border-radius: 99px; background: var(--romp); color: #fff; font-size: 1.125rem; font-variant-numeric: tabular-nums; letter-spacing: 0; transition: background-color .3s; }
+.stap.is-nu .stap__nr { background: #c8420f; }
+.stap p { margin-top: .6rem; font-size: 1.125rem; }
 .rond { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--romp); color: #fff; transition: background-color .2s, opacity .2s, transform .2s var(--ease); }
 .rond:hover { background: var(--diep); }
 .rond:active { transform: scale(.94); }
@@ -216,7 +260,28 @@ p { max-width: 62ch; text-wrap: pretty; }
 .familie p { margin-top: 1.5rem; font-size: 1.2rem; max-width: 40ch; }
 
 /* Voet */
-.voet { background: var(--romp); color: #fff; padding-top: clamp(3rem, 6vw, 5rem); overflow: hidden; }
+.voet { background: linear-gradient(#fff 5rem, var(--romp) 0); color: #fff; overflow: hidden; }
+/* De zee bovenaan de voet, met het schip tussen twee golven */
+.voet__zee { position: relative; height: clamp(11.5rem, 20vw, 17rem); background: linear-gradient(#fff calc(100% - 1.5rem), var(--romp) 0); }
+.voet__golf { position: absolute; left: 0; bottom: -1px; width: calc(100% + 240px); height: 60px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 60' preserveAspectRatio='none'%3E%3Cpath fill='%230a5c1f' d='M0 12Q60-6 120 12T240 12V60H0z'/%3E%3C/svg%3E") 0 0 / 240px 60px repeat-x; }
+.voet__golf--achter { left: -100px; bottom: 8px; width: calc(100% + 340px); height: 69px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 60' preserveAspectRatio='none'%3E%3Cpath fill='%237db48a' d='M0 12Q60-6 120 12T240 12V60H0z'/%3E%3C/svg%3E"); background-size: 240px 69px; }
+.voet__vaart { position: absolute; right: max(var(--rand), calc((100vw - 90rem) / 2 + var(--rand))); bottom: 32px; width: clamp(13rem, 24vw, 20rem); }
+.voet__schip { display: block; width: 100%; transform-origin: 50% 85%; }
+.voet__contact { display: grid; grid-template-columns: 1fr minmax(0, 36rem); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: start; padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3.5rem, 7vw, 6rem); }
+.voet__contact p { font-size: 1.2rem; }
+.voet__knoppen { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.voet .knop { padding-block: .6rem; }
+.voet .knop[hidden] { display: none; }
+.voet .voet__adres { margin-top: 1rem; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.voet .pauze { position: static; }
+@media (prefers-reduced-motion: no-preference) {
+  .voet__golf { animation: golf 9s linear infinite paused; }
+  .voet__golf--achter { animation-duration: 15s; animation-direction: reverse; }
+  .voet__schip { animation: dein 5s ease-in-out infinite alternate paused; }
+  .voet.is-in-beeld:not(.is-stil) :is(.voet__golf, .voet__schip) { animation-play-state: running; }
+}
+@keyframes golf { to { transform: translateX(-240px); } }
+@keyframes dein { from { transform: translateY(-3px) rotate(-1.6deg); } to { transform: translateY(4px) rotate(1.6deg); } }
 .voet__nummer { max-width: none; font-size: min(23.2vw, 20.6rem); font-weight: 800; font-stretch: 125%; line-height: .74; letter-spacing: -.06em; margin-left: -.05em; white-space: nowrap; }
 .voet__nummer span { display: inline-block; }
 .voet__rij { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; padding-block: clamp(2rem, 4vw, 3rem) 1.75rem; }
@@ -256,12 +321,14 @@ button.stap__foto:focus-visible { outline: 3px solid var(--romp); outline-offset
   .groot__pijl { top: auto; bottom: max(1rem, env(safe-area-inset-bottom)); translate: none; }
   .groot { padding-bottom: 6rem; }
   .groot__foto { max-height: 56svh; }
-  .nu, .positie, .vissen__vroeger, .familie { grid-template-columns: minmax(0, 1fr); }
+  .nu, .positie, .familie { grid-template-columns: minmax(0, 1fr); }
   .nu__foto { max-width: 42rem; }
+  .voet__contact { grid-template-columns: minmax(0, 1fr); }
   /* Grote jaarknoppen boven één foto; de tekst houdt steeds dezelfde hoogte */
   .vloot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: min(.6rem, 2.6vw); max-width: 42rem; }
   .schip { display: contents; }
   .schip__jaar { min-height: 3.5rem; border-radius: .75rem; box-shadow: inset 0 0 0 1.5px #7fa888; font-size: min(1.3rem, 5.7vw); letter-spacing: -.02em; transition: background-color .2s, color .2s, transform .2s var(--ease); }
+  .schip__volgende { display: inline-flex; }
   .schip__jaar:active { transform: scale(.96); }
   .is-aan .schip__jaar { background: #fff; color: var(--diep); box-shadow: none; }
   .schip__foto { position: relative; grid-area: 3 / 1 / 4 / -1; margin-top: .9rem; }
@@ -293,7 +360,8 @@ button.stap__foto:focus-visible { outline: 3px solid var(--romp); outline-offset
   .duik.is-levend .duik__beeld { height: calc(100svh - var(--balk)); }
   .is-levend .duik__beeld::after { background: linear-gradient(to top, rgb(3 26 16 / .94) 18%, rgb(3 26 16 / .72) 34%, transparent 58%); }
   .is-levend .duik__tekst { margin-top: calc(var(--balk) - 100svh); }
-  .is-levend .duik__stuk { min-height: calc(100svh - var(--balk)); justify-content: flex-end; padding-bottom: 2.25rem; }
+  .is-levend .duik__stuk { min-height: calc(100svh - var(--balk)); justify-content: flex-end; padding-bottom: 3.5rem; }
+  .duik .scrolltip { bottom: .8rem; font-size: min(1.25rem, 5.2vw); }
   .zee__beeld { height: calc(100svh - var(--balk) - 4rem); max-height: 46rem; }
   .puls__beeld { aspect-ratio: 4 / 5; min-height: 0; max-height: calc(100svh - var(--balk) - 5rem); }
   .puls .pauze { right: .75rem; bottom: .75rem; }
@@ -309,9 +377,6 @@ button.stap__foto:focus-visible { outline: 3px solid var(--romp); outline-offset
   .hero__tekst { padding-bottom: 3.75rem; }
   .hero::after { background: linear-gradient(to bottom, rgb(4 20 11 / .5), transparent 7rem), linear-gradient(to top, var(--diep) 36%, rgb(7 51 26 / .85) 46%, transparent 64%); }
   .rond { width: 60px; height: 60px; }
-  .stap { flex-basis: 78vw; }
-  .stap__foto img { aspect-ratio: 1; }
-  .teller { margin-left: 0; margin-right: auto; display: grid; color: var(--zacht); }
   .vloot { margin-top: 1.5rem; }
 }
 
@@ -322,6 +387,17 @@ button.stap__foto:focus-visible { outline: 3px solid var(--romp); outline-offset
 @media (max-width: 719px) and (orientation: portrait) and (max-height: 780px) {
   .hero__foto { height: 56%; }
   .hero::after { background: linear-gradient(to bottom, rgb(4 20 11 / .5), transparent 6rem), linear-gradient(to top, var(--diep) 46%, rgb(7 51 26 / .88) 66%, transparent 84%); }
+}
+
+/* Smal en staand: de kotter blijft bovenaan staan, de stappen schuiven eronder */
+@media (max-width: 899px) and (min-height: 501px) {
+  .reis { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .reis__schip { z-index: 2; top: 4.2rem; height: 37svh; box-shadow: 0 0 0 .75rem var(--mist), 0 -.75rem 0 .75rem var(--mist); }
+  .reis__waar { padding: 2rem 1rem 3.1rem; font-size: 1.125rem; }
+  .js .reis .scrolltip { bottom: 1rem; font-size: min(1.25rem, 5.2vw); }
+  .stap { scroll-margin-top: calc(37svh + 5.5rem); }
+  .stap:last-child { min-height: 0; }
+  .stap__foto img { max-height: 46svh; }
 }
 
 /* Telefoon op zijn kant */
@@ -347,7 +423,7 @@ html:not(.js) .schip__foto, html:not(.js) .schip__tekst { position: static; visi
 html:not(.js) .schip__jaar { pointer-events: none; min-height: 0; padding: 0; background: none; box-shadow: none; color: #fff; transform: none; font-size: 2rem; }
 html:not(.js) .schip__foto::before { content: none; }
 html:not(.js) .zee, html:not(.js) .kaart .knop { display: none; }
-html:not(.js) .boord__knoppen { display: none; }
+html:not(.js) .reis__balk { display: none; }
 
 /* Het eerste scherm komt één keer rustig binnen */
 @media (prefers-reduced-motion: no-preference) {
