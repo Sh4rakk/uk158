@@ -142,7 +142,84 @@ export function scherpte(doek, gl, hoogste = 1.5) {
   const open = []
   let gemiddeld = 0
   let metingen = 0
-  let traag = 0
+  // Zonder klok (Firefox, Safari) zien we alleen de tijd tussen beelden. We zakken als er
+  // beelden te laat komen en klimmen weer terug na een rustige tijd, maar nooit boven
+  // de scherpte waarmee we begonnen. Zo blijft één hapering (laden, scrollen) niet
+  // voor altijd hangen, en gaat een zwakke videokaart niet steeds weer haperen.
+  const begin = s
+  const vloer = Math.min(begin, 0.45)
+  // Tijd tussen beelden als alles meezit. We gaan uit van 60 Hz: een beeld is te laat na
+  // ongeveer 29 ms. Een sneller scherm leren we bewust niet; dan telt gewone onrust
+  // (variabele verversing, een browser zonder vaste maat) al snel als te laat.
+  // Een trager scherm (30 Hz, stroombesparing) leren we pas als we al op de vloer zitten.
+  let ritme = 1 / 60
+  const tijden = [] // de laatste 30 tijden tussen beelden
+  let rij = [] // per beeld: te laat of niet, de laatste 180
+  let grens = Infinity // de scherpte die laatst te zwaar bleek
+  let geduld = 15 // seconden voor we die grens opnieuw proberen
+  let sinds = 0 // seconden sinds we zakten
+  let herkansing = false // zitten we nu op of boven de grens?
+  let opVloer = 0 // seconden te laat terwijl we al op de vloer zitten
+  let hermeten = false // het ritme opnieuw meten doen we één keer
+
+  function zonderKlok(dt) {
+    if (!(dt > 0)) return
+    sinds += dt
+    tijden.push(dt)
+    if (tijden.length > 30) tijden.shift()
+    rij.push(dt > ritme * 1.5 + 0.004)
+    if (rij.length > 180) rij.shift()
+    let laat = 0
+    for (let i = Math.max(0, rij.length - 60); i < rij.length; i++) laat += rij[i]
+
+    // Zes of meer van de laatste zestig beelden te laat: grover. Een los te laat beeld
+    // (opruimen, een foto laden, scrollen) ligt niet aan de scène; daarvoor zakken we niet.
+    if (rij.length >= 30 && laat >= 6) {
+      if (s > vloer) {
+        if (herkansing) geduld = Math.min(300, geduld * 2) // de herkansing mislukte
+        herkansing = false
+        grens = Math.min(grens, s)
+        s = Math.max(vloer, s * 0.85)
+        sinds = opVloer = 0
+        rij = []
+      } else if (!hermeten && (opVloer += dt) > 3) {
+        // Al zo grof als het gaat en nog steeds te laat: dan tekent de browser zelf
+        // trager (een 30 Hz-scherm, of de stroombesparing op een telefoon). Eén keer
+        // opnieuw meten, nooit trager dan 30 Hz, en het zakken ongedaan maken: dat lag
+        // aan het verkeerde ritme. Is de videokaart zelf zo traag, dan zakken we hierna
+        // gewoon weer en blijven we op de vloer.
+        hermeten = true
+        ritme = Math.min(1 / 30, [...tijden].sort((a, b) => a - b)[tijden.length >> 1])
+        s = begin
+        grens = Infinity
+        geduld = 15
+        herkansing = false
+        opVloer = 0
+        rij = []
+      }
+      return
+    }
+    opVloer = 0
+
+    // Drie seconden met hooguit één te laat beeld: weer wat scherper.
+    if (rij.length === 180 && rij.filter(Boolean).length <= 1) {
+      if (herkansing) {
+        // De grens loopt nu wel vlot: vergeten.
+        grens = Infinity
+        geduld = 15
+        herkansing = false
+      }
+      if (s < begin) {
+        // Tot vlak onder de grens meteen, daarboven pas na het geduld.
+        const mag = sinds > geduld ? begin : Math.min(begin, grens * 0.95)
+        if (s < mag) {
+          s = Math.min(mag, s * 1.1)
+          herkansing = s > grens * 0.95
+        }
+      }
+      rij = []
+    }
+  }
 
   function bijstellen(ms) {
     gemiddeld = metingen ? gemiddeld * 0.85 + ms * 0.15 : ms
@@ -164,14 +241,7 @@ export function scherpte(doek, gl, hoogste = 1.5) {
           gl.deleteQuery(q)
           if (!gl.getParameter(klok.GPU_DISJOINT_EXT)) bijstellen(ms)
         }
-      } else {
-        // Zonder klok: kijken of de beelden te laat komen.
-        traag = dt > 0.03 ? traag + 1 : Math.max(0, traag - 1)
-        if (traag > 20 && s > 0.6) {
-          s *= 0.8
-          traag = 0
-        }
-      }
+      } else zonderKlok(dt)
       const b = Math.max(1, Math.round(doek.clientWidth * s))
       const h = Math.max(1, Math.round(doek.clientHeight * s))
       if (doek.width !== b || doek.height !== h) Object.assign(doek, { width: b, height: h })
