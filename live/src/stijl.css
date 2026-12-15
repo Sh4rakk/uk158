@@ -284,7 +284,8 @@ p { max-width: 62ch; text-wrap: pretty; }
 @keyframes dein { from { transform: translateY(-3px) rotate(-1.6deg); } to { transform: translateY(4px) rotate(1.6deg); } }
 .voet__nummer { max-width: none; font-size: min(23.2vw, 20.6rem); font-weight: 800; font-stretch: 125%; line-height: .74; letter-spacing: -.06em; margin-left: -.05em; white-space: nowrap; }
 .voet__nummer span { display: inline-block; }
-.voet__rij { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; padding-block: clamp(2rem, 4vw, 3rem) 1.75rem; }
+/* Boven het nummer: de letters krijgen een transform van het oprijzen en hun vakken lopen tot over deze rij */
+.voet__rij { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; padding-block: clamp(2rem, 4vw, 3rem) 1.75rem; }
 .voet a { padding-block: .6rem; }
 .voet .maker { display: inline-flex; align-items: center; min-height: 2.75rem; margin-left: auto; padding: .4rem 1rem; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .45); font-size: .875rem; font-weight: 600; text-decoration: none; transition: background-color .2s, box-shadow .2s, transform .2s var(--ease); }
 .voet .maker:hover { background: rgb(255 255 255 / .12); box-shadow: inset 0 0 0 1.5px #fff; }
